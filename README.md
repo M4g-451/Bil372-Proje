@@ -1,49 +1,59 @@
 # Veritabanı Projesi
 
-Yapay zekâ modellerinin soy ağacını tarayıp bir projede kullanılan model ve dataset'lerin lisans açısından sorun çıkarıp çıkarmayacağını gösteren bir web uygulaması.
+Yapay zekâ modellerinin soy ağacını tarayıp bir projede kullanılan model ve dataset'lerin lisans açısından sorun çıkarıp çıkarmayacağını gösteren bir web uygulaması. Veritabanı Yönetim Sistemleri dersi dönem projesi.
 
 ## Ekip
 
-## Proje
-
-Hugging Face'teki modellerin çoğu başka bir modelin üzerine üretiliyor (finetune, quantize, merge) ve hem atasının hem de eğitildiği dataset'lerin lisans şartlarını devralıyor. Model sayfasında ise genelde sadece modelin kendi lisansı yazıyor.
-
-Kullanıcı bir proje açıp kullandığı model ve dataset'leri ekliyor, projenin amacını seçiyor (akademik, kişisel, ticari). Tarama yapınca sistem her birinin atalarını ve eğitim verilerini en tepeye kadar dolaşıyor, amaçla çelişen her şeyi bulgu olarak gösteriyor ve projeyi uygun, dikkat ya da riskli olarak işaretliyor. Kullanılan bir reponun lisansı ya da versiyonu sonradan değişirse etkilenen projeler için tarama isteği açılıyor.
-
-Öğrenciler, bağımsız geliştiriciler ve akademisyenler için B2C bir uygulama. Elle tarama ücretsiz, açılabilecek proje sayısı aboneliğe göre değişiyor (ücretsiz 3, standart 15, sınırsız). Otomatik tarama ayrı satılan bir ek hizmet.
-
-## Mimari
-
-| Parça | Ne yapıyor |
+| Ad Soyad | Öğrenci No |
 | --- | --- |
-| Arayüz | Tarayıcıda açılan web sayfaları |
-| Uygulama sunucusu | İş kuralları ve transaction'lar. Veritabanına ODBC/JDBC ile bağlanıyor, ORM yok |
-| Veritabanı | MySQL 8 |
-| Senkron servisi | Hugging Face API'sinden model, dataset ve lisans bilgilerini çekip katalog tablolarına yazıyor |
-| Veri üretimi | Kullanıcı tarafındaki veriler Mockaroo ve Python Faker ile üretilip CSV'den toplu yükleniyor |
+| | |
+| | |
 
-## Kullanıcılar ve menüler
+## Proje konusu
 
-| Rol | Menü | Fonksiyonlar |
-| --- | --- | --- |
-| Ziyaretçi | Giriş / Üye ol | Üyelik, giriş, paketlere bakma |
-| Kullanıcı | Keşfet | Model ve dataset arama, göreve, lisansa ve türe göre filtreleme |
-| Kullanıcı | Model / dataset sayfası | Lisans bilgileri, soy ağacı, eğitildiği dataset'ler, değişiklik geçmişi |
-| Kullanıcı | Projelerim | Proje açma, repo ekleme ve çıkarma, kullanım amacı seçme, bekleyen tarama istekleri |
-| Kullanıcı | Tarama ve rapor | Tarama başlatma, bulgular, atıf listesi, alternatif öneriler, eski taramalar |
-| Kullanıcı | Düzeltme öner | Eksik ya da yanlış soy veya lisans bilgisini bildirme |
-| Kullanıcı | Hesabım ve paketler | Profil, abonelik ve otomatik tarama satın alma, hesabı tüm verileriyle silme |
-| Moderatör | Öneri kuyruğu | Düzeltme önerilerini onaylama ya da reddetme |
-| Moderatör | Lisans kontrolü | Özellikleri belirsiz lisansları belirleme |
-| Admin | Yönetim | Kullanıcı, moderatör, lisans ve görev yönetimi, Hugging Face senkronizasyonu |
-| Admin | Raporlar | Analitik sorguların sonuçları |
-| Admin | Performans | Aynı sorgunun indeksli ve indekssiz sorgu planlarını karşılaştırma |
+Hugging Face'teki modellerin çoğu sıfırdan eğitilmiyor; başka bir modelin üzerine üretiliyor (finetune, quantize, merge) ve hem atasının hem de eğitildiği dataset'lerin lisans şartlarını devralıyor. Model sayfasında ise genelde sadece modelin kendi lisansı yazıyor. Yani serbest lisanslı görünen bir model, ticari kullanımı yasak bir dataset ile eğitilmiş bir modelden türemiş olabiliyor.
 
-Moderatörler kullanıcıların arasından seçilen, lisanslardan anlayan kişiler.
+Bizim sistemde kullanıcı bir proje açıyor, projede kullandığı model ve dataset'leri ekliyor ve projenin amacını seçiyor (akademik, kişisel, ticari). Tarama yapınca sistem her birinin atalarını ve eğitim verilerini en tepeye kadar dolaşıyor, amaçla çelişen her şeyi bulgu olarak gösteriyor ve projeyi uygun, dikkat ya da riskli olarak işaretliyor. Atıf yapılması gerekenleri listeliyor, sorunlu bir model için aynı işi yapan uyumlu bir alternatif öneriyor. Kullanılan bir reponun lisansı ya da versiyonu sonradan değişirse etkilenen projeler için tarama isteği açılıyor.
 
-## Veritabanı
+Uygulama web uygulaması olarak geliştirilecek, veritabanı olarak MySQL 8 kullanıyoruz.
 
-MySQL 8, tablolar `sql/tablolar.sql` dosyasında. 20 tablo var.
+## Domain
+
+Kendi startup fikrimiz. Dersin miniworld ölçütlerine göre:
+
+| Ölçüt | Projede |
+| --- | --- |
+| Başarılı bir alan | Hugging Face, açık yapay zekâ modellerinin ve dataset'lerin paylaşıldığı en büyük platform. Sistem bu ekosistemin kataloğu üzerine kurulu |
+| Yüksek veri hacmi | Katalog, taramalar, bulgular ve kullanıcı hareketleri milyonlarca kayda ulaşıyor. Popüler bir temel modelin lisansı değişince binlerce proje yeniden taranabiliyor |
+| Son kullanıcıya hizmet (B2C) | Kullanıcılar öğrenciler, bağımsız geliştiriciler ve akademisyenler. Herkes kendi e-postasıyla üye oluyor, kurumsal hesap yok |
+| Gelir modeli | Elle tarama ücretsiz. Proje sayısı aboneliğe göre değişiyor (ücretsiz 3, standart 15, sınırsız). Lisans değişince projeleri kendiliğinden tarayan otomatik tarama ayrı satılan bir ek hizmet |
+
+Hugging Face'te her model ve dataset bir repo olarak tutulduğu için ikisine ortak olarak repo diyoruz.
+
+## Menüler ve fonksiyonlar
+
+Sistemi normal kullanıcılar, moderatörler (kullanıcıların arasından seçilen, lisanslardan anlayan kişiler) ve admin kullanacak. Bunlara ek olarak Hugging Face'ten model, dataset ve lisans bilgilerini çeken bir senkron servisi arka planda çalışacak.
+
+| Rol | Menü | Fonksiyonlar | Kullandığı tablolar |
+| --- | --- | --- | --- |
+| Ziyaretçi | Giriş / Üye ol | Üyelik, giriş, paketlere bakma | kullanici, paket |
+| Kullanıcı | Keşfet | Model ve dataset arama, göreve, lisansa ve türe göre filtreleme | repo, lisans, gorev, yayinci |
+| Kullanıcı | Model / dataset sayfası | Lisans bilgileri, soy ağacı, eğitildiği dataset'ler, değişiklik geçmişi | repo, model, dataset, lisans, soy_agaci, model_dataset, degisiklik_gecmisi |
+| Kullanıcı | Projelerim | Proje açma, repo ekleme ve çıkarma, kullanım amacı seçme, bekleyen tarama istekleri | proje, proje_repo, tarama_istegi |
+| Kullanıcı | Tarama ve rapor | Tarama başlatma, bulgular, atıf listesi, alternatif öneriler, eski taramalar | tarama, bulgu, tarama_istegi, soy_agaci, model_dataset, lisans |
+| Kullanıcı | Düzeltme öner | Eksik ya da yanlış soy veya lisans bilgisini bildirme | oneri |
+| Kullanıcı | Hesabım ve paketler | Profil, abonelik ve otomatik tarama satın alma, paket geçmişi, hesabı tüm verileriyle silme | kullanici, abonelik, paket |
+| Moderatör | Öneri kuyruğu | Düzeltme önerilerini onaylama ya da reddetme | oneri, soy_agaci, model_dataset, degisiklik_gecmisi |
+| Moderatör | Lisans kontrolü | Özellikleri belirsiz lisansları belirleme | lisans |
+| Admin | Yönetim | Kullanıcı, moderatör, lisans ve görev yönetimi, Hugging Face senkronizasyonu | kullanici, moderator, lisans, gorev |
+| Admin | Raporlar | Lisans dağılımı, en çok türetilen modeller, proje riskleri gibi raporlar | repo, lisans, soy_agaci, proje, tarama, bulgu |
+| Admin | Performans | Sorguların indeksli ve indekssiz çalışma sürelerini karşılaştırma | Raporlardaki tablolar |
+
+Tarama tamamlama, öneri onayı ve lisans değişikliği gibi birden fazla tabloyu birlikte değiştiren işlemler transaction içinde yapılacak.
+
+## Veritabanı tasarımı
+
+Tablolar `sql/tablolar.sql` dosyasında, dosya çalıştırılınca veritabanı ve 20 tablo oluşuyor.
 
 | Grup | Tablolar |
 | --- | --- |
@@ -53,7 +63,30 @@ MySQL 8, tablolar `sql/tablolar.sql` dosyasında. 20 tablo var.
 | Öneriler ve geçmiş | oneri, degisiklik_gecmisi |
 | Projeler ve taramalar | proje, proje_repo, tarama, bulgu, tarama_istegi |
 
-Hugging Face'te her model ve dataset bir repo olarak tutulduğu için ikisinin ortak tablosuna `repo` dedik.
+### Anahtarlar
+
+| Tablo | Birincil anahtar | Yabancı anahtarlar |
+| --- | --- | --- |
+| kullanici | kullanici_id | |
+| moderator | kullanici_id | kullanici_id (kullanici) |
+| paket | paket_id | |
+| abonelik | kullanici_id, paket_id, baslangic | kullanici_id (kullanici), paket_id (paket) |
+| kullanici_log | log_id | kullanici_id (kullanici), repo_id (repo) |
+| yayinci | yayinci_id | |
+| lisans | lisans_kodu | |
+| gorev | gorev_id | |
+| repo | repo_id | yayinci_id (yayinci), lisans_kodu (lisans), gorev_id (gorev) |
+| model | repo_id | repo_id (repo) |
+| dataset | repo_id | repo_id (repo) |
+| soy_agaci | model_id, ata_model_id | model_id (model), ata_model_id (model) |
+| model_dataset | model_id, dataset_id | model_id (model), dataset_id (dataset) |
+| oneri | oneri_id | kullanici_id (kullanici), repo_id (repo), moderator_id (moderator) |
+| degisiklik_gecmisi | degisiklik_id | repo_id (repo), oneri_id (oneri) |
+| proje | proje_id | kullanici_id (kullanici) |
+| proje_repo | proje_id, repo_id | proje_id (proje), repo_id (repo) |
+| tarama | tarama_id | proje_id (proje) |
+| bulgu | tarama_id, bulgu_no | tarama_id (tarama), repo_id, sebep_repo_id, alternatif_repo_id (repo) |
+| tarama_istegi | istek_id | proje_id (proje), repo_id (repo), degisiklik_id (degisiklik_gecmisi), tarama_id (tarama) |
 
 ### Bağlantılar
 
@@ -82,7 +115,7 @@ Hugging Face'te her model ve dataset bir repo olarak tutulduğu için ikisinin o
 | oneri - degisiklik_gecmisi | 1:N | Değişiklik bir öneriden geldiyse |
 | kullanici - kullanici_log, repo - kullanici_log | 1:N | Kullanıcı hareketleri |
 
-Projede ayrıca "yeniden taranmalı" diye bir sütun yok, bekleyen tarama isteği olan proje yeniden taranmalı demek. Kullanıcının proje hakkı da kullanıcı tablosunda değil, aldığı paketten okunuyor. Tablolar BCNF'ye kadar normalize, çok büyüyecek tablolarda (tarama, bulgu, tarama_istegi, degisiklik_gecmisi, kullanici_log) anahtarlar BIGINT.
+Projede ayrıca "yeniden taranmalı" diye bir sütun yok, bekleyen tarama isteği olan proje yeniden taranmalı demek. Kullanıcının kaç proje açabileceği de kullanıcı tablosunda değil, aldığı paketten okunuyor.
 
 ### Tablolar
 
@@ -303,29 +336,5 @@ PK birincil anahtar, FK yabancı anahtar. Parantez içinde silme kuralı yazıyo
 | durum | ENUM | bekliyor, islendi |
 | tarama_id | BIGINT | FK tarama (SET NULL), isteği işleyen tarama |
 
-### Silme kuralları
-
-| Kural | Nerede | Neden |
-| --- | --- | --- |
-| CASCADE | Kullanıcı silinince projeleri, abonelikleri, logları ve moderatörlüğü; proje silinince repoları, taramaları ve istekleri; tarama silinince bulguları; repo silinince model/dataset kaydı, soy bağlantıları, önerileri ve değişiklik geçmişi | Ait olduğu kayıt olmadan anlamı yok. Hesap silme (KVKK) tek adımda oluyor |
-| RESTRICT | Bir projede ya da bulguda kullanılan repo, repoların kullandığı lisans ve görev, satılmış paket | Kullanımdaki kayıt silinemesin. Repo silinmek yerine durumu kaldirildi yapılıyor |
-| SET NULL | Yayıncı, öneriyi yapan kullanıcı, karar veren moderatör, alternatif repo, istekteki değişiklik ve tarama, logdaki repo | Kayıt kalsın, sadece bağlantı boşalsın |
-| ON UPDATE CASCADE | repo.lisans_kodu | Lisans kodu değişirse repolara da yansısın |
-
-## Sonraki aşamalar
-
-Ara raporda planladığımız şekilde:
-
-| Konu | Plan |
-| --- | --- |
-| Trigger | soy_agaci'nda bir modelin kendi atası olarak girilmesini engellemek (MySQL, silme kuralı olan yabancı anahtar sütunlarında CHECK'e izin vermiyor). Hugging Face'ten gelen lisans / versiyon değişikliklerinde tarama isteği açmak |
-| İndeks | Büyük tablolarda sık sorgulanan sütunlara bileşik indeksler, repo adında arama için tam metin indeksi |
-| View | Repo kartı, proje özeti, atıf listesi, moderasyon kuyruğu |
-| Roller | Admin, kullanıcı, moderatör ve senkron servisi için GRANT / REVOKE |
-| Veri | Ana tablolarda 250 binin üstünde satır, toplu yükleme ile |
-| Transaction | Tarama tamamlama, öneri onayı, lisans / versiyon değişikliği |
-| Sorgular | En az üç tabloyu birleştiren, alt sorgu ve GROUP BY / HAVING ya da pencere fonksiyonu içeren beş analitik sorgu, indeksli ve indekssiz sorgu planı karşılaştırması |
-
-## Kurulum
 
 MySQL 8 gerekiyor. `sql/tablolar.sql` dosyasını MySQL Workbench'te açıp çalıştırmak yeterli.
