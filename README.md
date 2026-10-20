@@ -15,7 +15,7 @@ Hugging Face'teki modellerin çoğu sıfırdan eğitilmiyor; başka bir modelin 
 
 Bizim sistemde kullanıcı bir proje açıyor, projede kullandığı model ve dataset'leri ekliyor ve projenin amacını seçiyor (akademik, kişisel, ticari). Tarama yapınca sistem her birinin atalarını ve eğitim verilerini en tepeye kadar dolaşıyor, amaçla çelişen her şeyi bulgu olarak gösteriyor ve projeyi uygun, dikkat ya da riskli olarak işaretliyor. Atıf yapılması gerekenleri listeliyor, sorunlu bir model için aynı işi yapan uyumlu bir alternatif öneriyor. Kullanılan bir reponun lisansı ya da versiyonu sonradan değişirse etkilenen projeler için tarama isteği açılıyor.
 
-Uygulama web uygulaması olarak geliştirilecek, veritabanı olarak MySQL 8 kullanıyoruz.
+Proje web uygulaması olarak geliştirilecek, veritabanı olarak MySQL 8 kullanıyoruz.
 
 ## Domain
 
@@ -23,10 +23,10 @@ Kendi startup fikrimiz. Dersin miniworld ölçütlerine göre:
 
 | Ölçüt | Projede |
 | --- | --- |
-| Başarılı bir alan | Hugging Face, açık yapay zekâ modellerinin ve dataset'lerin paylaşıldığı en büyük platform. Sistem bu ekosistemin kataloğu üzerine kurulu |
-| Yüksek veri hacmi | Katalog, taramalar, bulgular ve kullanıcı hareketleri milyonlarca kayda ulaşıyor. Popüler bir temel modelin lisansı değişince binlerce proje yeniden taranabiliyor |
-| Son kullanıcıya hizmet (B2C) | Kullanıcılar öğrenciler, bağımsız geliştiriciler ve akademisyenler. Herkes kendi e-postasıyla üye oluyor, kurumsal hesap yok |
-| Gelir modeli | Elle tarama ücretsiz. Proje sayısı aboneliğe göre değişiyor (ücretsiz 3, standart 15, sınırsız). Lisans değişince projeleri kendiliğinden tarayan otomatik tarama ayrı satılan bir ek hizmet |
+| Başarılı bir alan | Hugging Face, açık yapay zekâ modellerinin paylaşıldığı en büyük platform |
+| Yüksek veri hacmi | Katalog, taramalar ve kullanıcı hareketleri milyonlarca kayda ulaşıyor |
+| B2C | Öğrenciler, bağımsız geliştiriciler ve akademisyenler kendi e-postasıyla üye oluyor |
+| Gelir modeli | Elle tarama ücretsiz, proje sayısı aboneliğe göre (3, 15, sınırsız), otomatik tarama ek hizmet |
 
 Hugging Face'te her model ve dataset bir repo olarak tutulduğu için ikisine ortak olarak repo diyoruz.
 
@@ -34,20 +34,20 @@ Hugging Face'te her model ve dataset bir repo olarak tutulduğu için ikisine or
 
 Sistemi normal kullanıcılar, moderatörler (kullanıcıların arasından seçilen, lisanslardan anlayan kişiler) ve admin kullanacak. Bunlara ek olarak Hugging Face'ten model, dataset ve lisans bilgilerini çeken bir senkron servisi arka planda çalışacak.
 
-| Rol | Menü | Fonksiyonlar | Kullandığı tablolar |
-| --- | --- | --- | --- |
-| Ziyaretçi | Giriş / Üye ol | Üyelik, giriş, paketlere bakma | kullanici, paket |
-| Kullanıcı | Keşfet | Model ve dataset arama, göreve, lisansa ve türe göre filtreleme | repo, lisans, gorev, yayinci |
-| Kullanıcı | Model / dataset sayfası | Lisans bilgileri, soy ağacı, eğitildiği dataset'ler, değişiklik geçmişi | repo, model, dataset, lisans, soy_agaci, model_dataset, degisiklik_gecmisi |
-| Kullanıcı | Projelerim | Proje açma, repo ekleme ve çıkarma, kullanım amacı seçme, bekleyen tarama istekleri | proje, proje_repo, tarama_istegi |
-| Kullanıcı | Tarama ve rapor | Tarama başlatma, bulgular, atıf listesi, alternatif öneriler, eski taramalar | tarama, bulgu, tarama_istegi, soy_agaci, model_dataset, lisans |
-| Kullanıcı | Düzeltme öner | Eksik ya da yanlış soy veya lisans bilgisini bildirme | oneri |
-| Kullanıcı | Hesabım ve paketler | Profil, abonelik ve otomatik tarama satın alma, paket geçmişi, hesabı tüm verileriyle silme | kullanici, abonelik, paket |
-| Moderatör | Öneri kuyruğu | Düzeltme önerilerini onaylama ya da reddetme | oneri, soy_agaci, model_dataset, degisiklik_gecmisi |
-| Moderatör | Lisans kontrolü | Özellikleri belirsiz lisansları belirleme | lisans |
-| Admin | Yönetim | Kullanıcı, moderatör, lisans ve görev yönetimi, Hugging Face senkronizasyonu | kullanici, moderator, lisans, gorev |
-| Admin | Raporlar | Lisans dağılımı, en çok türetilen modeller, proje riskleri gibi raporlar | repo, lisans, soy_agaci, proje, tarama, bulgu |
-| Admin | Performans | Sorguların indeksli ve indekssiz çalışma sürelerini karşılaştırma | Raporlardaki tablolar |
+| Rol | Menü | Fonksiyonlar |
+| --- | --- | --- |
+| Ziyaretçi | Giriş / Üye ol | Üyelik, giriş, paketlere bakma |
+| Kullanıcı | Keşfet | Model ve dataset arama, göreve, lisansa ve türe göre filtreleme |
+| Kullanıcı | Model / dataset sayfası | Lisans bilgileri, soy ağacı, eğitildiği dataset'ler, değişiklik geçmişi |
+| Kullanıcı | Projelerim | Proje açma, repo ekleme ve çıkarma, kullanım amacı seçme, bekleyen tarama istekleri |
+| Kullanıcı | Tarama ve rapor | Tarama başlatma, bulgular, atıf listesi, alternatif öneriler, eski taramalar |
+| Kullanıcı | Düzeltme öner | Eksik ya da yanlış soy veya lisans bilgisini bildirme |
+| Kullanıcı | Hesabım ve paketler | Profil, abonelik ve otomatik tarama satın alma, paket geçmişi, hesabı tüm verileriyle silme |
+| Moderatör | Öneri kuyruğu | Düzeltme önerilerini onaylama ya da reddetme |
+| Moderatör | Lisans kontrolü | Özellikleri belirsiz lisansları belirleme |
+| Admin | Yönetim | Kullanıcı, moderatör, lisans ve görev yönetimi, Hugging Face senkronizasyonu |
+| Admin | Raporlar | Lisans dağılımı, en çok türetilen modeller, proje riskleri gibi raporlar |
+| Admin | Performans | Sorguların indeksli ve indekssiz çalışma sürelerini karşılaştırma |
 
 Tarama tamamlama, öneri onayı ve lisans değişikliği gibi birden fazla tabloyu birlikte değiştiren işlemler transaction içinde yapılacak.
 
@@ -63,57 +63,25 @@ Tablolar `sql/tablolar.sql` dosyasında, dosya çalıştırılınca veritabanı 
 | Öneriler ve geçmiş | oneri, degisiklik_gecmisi |
 | Projeler ve taramalar | proje, proje_repo, tarama, bulgu, tarama_istegi |
 
-### Anahtarlar
-
-| Tablo | Birincil anahtar | Yabancı anahtarlar |
-| --- | --- | --- |
-| kullanici | kullanici_id | |
-| moderator | kullanici_id | kullanici_id (kullanici) |
-| paket | paket_id | |
-| abonelik | kullanici_id, paket_id, baslangic | kullanici_id (kullanici), paket_id (paket) |
-| kullanici_log | log_id | kullanici_id (kullanici), repo_id (repo) |
-| yayinci | yayinci_id | |
-| lisans | lisans_kodu | |
-| gorev | gorev_id | |
-| repo | repo_id | yayinci_id (yayinci), lisans_kodu (lisans), gorev_id (gorev) |
-| model | repo_id | repo_id (repo) |
-| dataset | repo_id | repo_id (repo) |
-| soy_agaci | model_id, ata_model_id | model_id (model), ata_model_id (model) |
-| model_dataset | model_id, dataset_id | model_id (model), dataset_id (dataset) |
-| oneri | oneri_id | kullanici_id (kullanici), repo_id (repo), moderator_id (moderator) |
-| degisiklik_gecmisi | degisiklik_id | repo_id (repo), oneri_id (oneri) |
-| proje | proje_id | kullanici_id (kullanici) |
-| proje_repo | proje_id, repo_id | proje_id (proje), repo_id (repo) |
-| tarama | tarama_id | proje_id (proje) |
-| bulgu | tarama_id, bulgu_no | tarama_id (tarama), repo_id, sebep_repo_id, alternatif_repo_id (repo) |
-| tarama_istegi | istek_id | proje_id (proje), repo_id (repo), degisiklik_id (degisiklik_gecmisi), tarama_id (tarama) |
-
 ### Bağlantılar
 
 | Tablolar | İlişki | Açıklama |
 | --- | --- | --- |
-| repo - model, repo - dataset | 1:1, alt sınıf | model ve dataset'in anahtarı repo_id, aynı zamanda repo'ya yabancı anahtar. Her repo ya model ya dataset |
+| repo - model, repo - dataset | 1:1, alt sınıf | Her repo ya model ya dataset, anahtarları repo_id |
 | kullanici - moderator | 1:1, alt sınıf | Her kullanıcı moderatör değil |
-| lisans - repo | 1:N | Her reponun bir lisansı var, bir lisans birçok repoda kullanılıyor |
-| yayinci - repo | 1:N | Yayıncısı bilinmeyen repo olabilir |
-| gorev - repo | 1:N | Modelin ne işe yaradığı (text-generation gibi) |
-| model - model (soy_agaci) | M:N, kendine bağlı | Bir modelin birden fazla atası (merge), bir modelin birçok türevi olabiliyor |
-| model - dataset (model_dataset) | M:N | Hangi model hangi dataset'lerle eğitildi |
-| kullanici - paket (abonelik) | M:N | Başlangıç ve bitiş tarihiyle, aynı paket tekrar alınabiliyor |
+| lisans, yayinci, gorev - repo | 1:N | Her reponun bir lisansı var, yayıncı ve görev boş olabilir |
+| model - model (soy_agaci) | M:N | Bir modelin birden fazla atası olabilir (merge) |
+| model - dataset (model_dataset) | M:N | Modelin eğitildiği dataset'ler |
+| kullanici - paket (abonelik) | M:N | Aynı paket farklı tarihlerde tekrar alınabilir |
 | kullanici - proje | 1:N | Proje sadece sahibine ait |
 | proje - repo (proje_repo) | M:N | Projede kullanılan model ve dataset'ler |
 | proje - tarama | 1:N | Her tarama bir projeye ait |
-| tarama - bulgu | 1:N, tanımlayıcı | bulgu zayıf varlık, taramasız anlamı yok |
+| tarama - bulgu | 1:N, tanımlayıcı | bulgu zayıf varlık, anahtarı (tarama_id, bulgu_no) |
 | repo - bulgu | 1:N, üç ayrı sütun | Sorunlu repo, soruna yol açan repo ve önerilen alternatif |
-| proje - tarama_istegi | 1:N | Projenin yeniden taranması gerektiğinde açılan istekler |
-| repo - tarama_istegi | 1:N | Lisansı, versiyonu ya da soyu değişen repo |
-| degisiklik_gecmisi - tarama_istegi | 1:N | İsteğe yol açan değişiklik |
-| tarama - tarama_istegi | 1:N | Bir tarama, projenin bekleyen bütün isteklerini kapatabiliyor |
-| kullanici - oneri, moderator - oneri | 1:N | Öneriyi yapan ve karar veren |
-| repo - oneri | 1:N | Önerinin hangi repo hakkında olduğu |
-| repo - degisiklik_gecmisi | 1:N | Bir reponun bütün değişiklikleri |
-| oneri - degisiklik_gecmisi | 1:N | Değişiklik bir öneriden geldiyse |
-| kullanici - kullanici_log, repo - kullanici_log | 1:N | Kullanıcı hareketleri |
+| proje, repo, degisiklik_gecmisi, tarama - tarama_istegi | 1:N | Lisans, versiyon ya da soy değişince açılan istek: hangi proje ve repo için, hangi değişiklikten doğduğu, hangi taramanın kapattığı |
+| kullanici, moderator, repo - oneri | 1:N | Öneriyi yapan, karar veren ve önerinin ilgili olduğu repo |
+| repo, oneri - degisiklik_gecmisi | 1:N | Reponun değişiklikleri, varsa kaynağı olan öneri |
+| kullanici, repo - kullanici_log | 1:N | Kullanıcı hareketleri |
 
 Projede ayrıca "yeniden taranmalı" diye bir sütun yok, bekleyen tarama isteği olan proje yeniden taranmalı demek. Kullanıcının kaç proje açabileceği de kullanıcı tablosunda değil, aldığı paketten okunuyor.
 
@@ -336,5 +304,6 @@ PK birincil anahtar, FK yabancı anahtar. Parantez içinde silme kuralı yazıyo
 | durum | ENUM | bekliyor, islendi |
 | tarama_id | BIGINT | FK tarama (SET NULL), isteği işleyen tarama |
 
+## Kurulum
 
 MySQL 8 gerekiyor. `sql/tablolar.sql` dosyasını MySQL Workbench'te açıp çalıştırmak yeterli.
