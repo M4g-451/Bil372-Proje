@@ -1,0 +1,20 @@
+EXPLAIN
+-> Sort: proje_sayisi DESC, d.repo_id
+    -> Filter: (count(distinct tarama.proje_id) >= 5)
+        -> Stream results
+            -> Group aggregate: count(distinct tarama.proje_id), count(distinct tarama.proje_id)
+                -> Sort: d.repo_id, r.ad
+                    -> Stream results  (cost=95956 rows=83317)
+                        -> Nested loop inner join  (cost=95956 rows=83317)
+                            -> Nested loop inner join  (cost=66795 rows=83317)
+                                -> Nested loop inner join  (cost=37634 rows=83317)
+                                    -> Nested loop inner join  (cost=8473 rows=83317)
+                                        -> Filter: (proje.kullanim_amaci = 'ticari')  (cost=61.1 rows=200)
+                                            -> Table scan on proje  (cost=61.1 rows=601)
+                                        -> Covering index lookup on t using proje_id (proje_id=proje.proje_id)  (cost=0.609 rows=416)
+                                    -> Index lookup on b using PRIMARY (tarama_id=t.tarama_id)  (cost=0.25 rows=1)
+                                -> Filter: (d.repo_id = coalesce(b.sebep_repo_id,b.repo_id))  (cost=0.25 rows=1)
+                                    -> Single-row covering index lookup on d using PRIMARY (repo_id=coalesce(b.sebep_repo_id,b.repo_id))  (cost=0.25 rows=1)
+                            -> Filter: (r.repo_id = d.repo_id)  (cost=0.25 rows=1)
+                                -> Single-row index lookup on r using PRIMARY (repo_id=coalesce(b.sebep_repo_id,b.repo_id))  (cost=0.25 rows=1)
+

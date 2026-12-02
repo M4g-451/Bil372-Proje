@@ -1,0 +1,11 @@
+alan	deger
+mysql	8.0.41
+veritabani	bilProje
+motor	InnoDB
+isletim_sistemi	Debian 13 x86-64
+islemci	Intel Xeon Platinum 8573C
+mantiksal_cpu	9
+bellek_kib	10206468
+tarama_sayisi	250000
+bulgu_sayisi	250000
+tekrar_sayisi	3

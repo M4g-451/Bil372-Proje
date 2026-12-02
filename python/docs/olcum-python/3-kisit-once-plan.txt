@@ -1,0 +1,18 @@
+-> Sort: proje_sayisi DESC, d.repo_id
+    -> Filter: (count(distinct tarama.proje_id) >= 5)
+        -> Stream results
+            -> Group aggregate: count(distinct tarama.proje_id), count(distinct tarama.proje_id)
+                -> Sort: d.repo_id, r.ad
+                    -> Stream results  (cost=47943 rows=16204)
+                        -> Nested loop inner join  (cost=47943 rows=16204)
+                            -> Nested loop inner join  (cost=42272 rows=16204)
+                                -> Nested loop inner join  (cost=36600 rows=16204)
+                                    -> Nested loop inner join  (cost=8243 rows=81021)
+                                        -> Filter: (proje.kullanim_amaci = 'ticari')  (cost=61.1 rows=200)
+                                            -> Table scan on proje  (cost=61.1 rows=601)
+                                        -> Covering index lookup on t using proje_id (proje_id=proje.proje_id)  (cost=0.6 rows=404)
+                                    -> Filter: ((b.sorun = 'dataset_celiskisi') and (b.sebep_repo_id is not null))  (cost=0.25 rows=0.2)
+                                        -> Index lookup on b using PRIMARY (tarama_id=t.tarama_id)  (cost=0.25 rows=1)
+                                -> Single-row covering index lookup on d using PRIMARY (repo_id=b.sebep_repo_id)  (cost=0.25 rows=1)
+                            -> Single-row index lookup on r using PRIMARY (repo_id=b.sebep_repo_id)  (cost=0.25 rows=1)
+

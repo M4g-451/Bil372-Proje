@@ -1,0 +1,14 @@
+PASS Katalog arama, filtre, tam soy yolu ve proje listesi
+PASS Yönetim rolü ve proje sahipliği sınamaları
+PASS A → B → C, bir risk bulgusu, uyumlu alternatif, COMMIT ve isteğin kapanması
+PASS Akademik amaçta ticari kısıt uygulanmıyor
+PASS Dolaylı etkiyle yeniden tarama, bilinmeyen izin ve yönetim güncellemesi
+PASS İki ata üzerinden ulaşılan aynı eğitim verisinin tekilleştirilmesi
+PASS Döngü ve yanlış alt tür reddedildi
+PASS Son istek kapatılırken hata: tarama, bulgu, proje ve bekleyen istekte ROLLBACK
+PASS Atıf listesi ve eski taramanın korunması
+PASS 3, 4, 5 numaralı raporlar ve canlı indeks karşılaştırma sayfası
+PASS Küçük veri: tarama tekrarları ve akademik proje dışarıda; Q3, filtreli Q3, Q4 ve Q5 elle hesaplanan sonuçlarla aynı
+PASS Silme/güncelleme: CASCADE, SET NULL, RESTRICT ve risk puanı CHECK sınırı
+PASS Canlı Hub kartı okundu, aynı sürüm ikinci kez çekildiğinde yeni değişiklik yazılmadı.
+PASS Yetkili abonelikle bekleyen istek otomatik işlendi.

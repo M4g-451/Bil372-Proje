@@ -1,0 +1,23 @@
+EXPLAIN
+-> Sort: yuksek_risk_yuzdesi DESC, y.ad
+    -> Filter: (avg((b.risk_puani >= 80)) > (select #2))
+        -> Table scan on <temporary>
+            -> Aggregate using temporary table
+                -> Nested loop inner join  (cost=82817 rows=235614)
+                    -> Nested loop inner join  (cost=352 rows=114)
+                        -> Inner hash join (no condition)  (cost=162 rows=1599)
+                            -> Index scan on m using PRIMARY  (cost=0.966 rows=123)
+                            -> Hash
+                                -> Index scan on y using ad  (cost=1.55 rows=13)
+                        -> Filter: (r.yayinci_id = y.yayinci_id)  (cost=0.0192 rows=0.0714)
+                            -> Single-row index lookup on r using PRIMARY (repo_id=m.repo_id)  (cost=0.0192 rows=1)
+                    -> Index lookup on b using repo_id (repo_id=m.repo_id)  (cost=518 rows=2063)
+        -> Select #2 (subquery in condition; run only once)
+            -> Aggregate: avg((b2.risk_puani >= 80))  (cost=98379 rows=1)
+                -> Nested loop inner join  (cost=76529 rows=218496)
+                    -> Nested loop inner join  (cost=55.6 rows=106)
+                        -> Index scan on m2 using PRIMARY  (cost=12.6 rows=123)
+                        -> Filter: (r2.yayinci_id is not null)  (cost=0.251 rows=0.861)
+                            -> Single-row index lookup on r2 using PRIMARY (repo_id=m2.repo_id)  (cost=0.251 rows=1)
+                    -> Index lookup on b2 using repo_id (repo_id=m2.repo_id)  (cost=518 rows=2063)
+

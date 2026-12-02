@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="1193pt" height="1110pt"
+ viewBox="0.00 0.00 1193.00 1109.55" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1091.55)">
+<title>sema</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-1091.55 1175,-1091.55 1175,18 -18,18"/>
+<g id="node1" class="node">
+<title>yayinci</title>
+<polygon fill="#dbe9e3" stroke="transparent" points="934.5,-540.05 934.5,-565.05 1123.5,-565.05 1123.5,-540.05 934.5,-540.05"/>
+<polygon fill="none" stroke="black" points="934.5,-540.05 934.5,-565.05 1123.5,-565.05 1123.5,-540.05 934.5,-540.05"/>
+<text text-anchor="start" x="1001.5" y="-549.85" font-family="DejaVu Sans" font-weight="bold" font-size="14.00">yayinci</text>
+<polygon fill="none" stroke="black" points="934.5,-515.05 934.5,-540.05 1013.5,-540.05 1013.5,-515.05 934.5,-515.05"/>
+<text text-anchor="start" x="939.5" y="-523.85" font-family="DejaVu Sans" font-size="14.00">yayinci_id</text>
+<polygon fill="none" stroke="black" points="1013.5,-515.05 1013.5,-540.05 1091.5,-540.05 1091.5,-515.05 1013.5,-515.05"/>
+<text text-anchor="start" x="1040.5" y="-523.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="1091.5,-515.05 1091.5,-540.05 1123.5,-540.05 1123.5,-515.05 1091.5,-515.05"/>
+<text text-anchor="start" x="1098.5" y="-523.85" font-family="DejaVu Sans" font-size="14.00">PK</text>
+<polygon fill="none" stroke="black" points="934.5,-490.05 934.5,-515.05 1013.5,-515.05 1013.5,-490.05 934.5,-490.05"/>
+<text text-anchor="start" x="939.5" y="-498.85" font-family="DejaVu Sans" font-size="14.00">ad</text>
+<polygon fill="none" stroke="black" points="1013.5,-490.05 1013.5,-515.05 1091.5,-515.05 1091.5,-490.05 1013.5,-490.05"/>
+<text text-anchor="start" x="1018.5" y="-498.85" font-family="DejaVu Sans" font-size="14.00">VARCHAR</text>
+<polygon fill="none" stroke="black" points="1091.5,-490.05 1091.5,-515.05 1123.5,-515.05 1123.5,-490.05 1091.5,-490.05"/>
+<text text-anchor="start" x="1096.5" y="-498.85" font-family="DejaVu Sans" font-size="14.00">UQ</text>
+<polygon fill="none" stroke="black" points="934.5,-465.05 934.5,-490.05 1013.5,-490.05 1013.5,-465.05 934.5,-465.05"/>
+<text text-anchor="start" x="939.5" y="-473.85" font-family="DejaVu Sans" font-size="14.00">tur</text>
+<polygon fill="none" stroke="black" points="1013.5,-465.05 1013.5,-490.05 1091.5,-490.05 1091.5,-465.05 1013.5,-465.05"/>
+<text text-anchor="start" x="1031" y="-473.85" font-family="DejaVu Sans" font-size="14.00">ENUM</text>
+<polygon fill="none" stroke="black" points="1091.5,-465.05 1091.5,-490.05 1123.5,-490.05 1123.5,-465.05 1091.5,-465.05"/>
+</g>
+<g id="node2" class="node">
+<title>lisans</title>
+<polygon fill="#dbe9e3" stroke="transparent" points="900.5,-421.05 900.5,-446.05 1157.5,-446.05 1157.5,-421.05 900.5,-421.05"/>
+<polygon fill="none" stroke="black" points="900.5,-421.05 900.5,-446.05 1157.5,-446.05 1157.5,-421.05 900.5,-421.05"/>
+<text text-anchor="start" x="1006" y="-430.85" font-family="DejaVu Sans" font-weight="bold" font-size="14.00">lisans</text>
+<polygon fill="none" stroke="black" points="900.5,-396.05 900.5,-421.05 1050.5,-421.05 1050.5,-396.05 900.5,-396.05"/>
+<text text-anchor="start" x="905.5" y="-404.85" font-family="DejaVu Sans" font-size="14.00">lisans_kodu</text>
+<polygon fill="none" stroke="black" points="1050.5,-396.05 1050.5,-421.05 1129.5,-421.05 1129.5,-396.05 1050.5,-396.05"/>
+<text text-anchor="start" x="1056" y="-404.85" font-family="DejaVu Sans" font-size="14.00">VARCHAR</text>
+<polygon fill="none" stroke="black" points="1129.5,-396.05 1129.5,-421.05 1157.5,-421.05 1157.5,-396.05 1129.5,-396.05"/>
+<text text-anchor="start" x="1134.5" y="-404.85" font-family="DejaVu Sans" font-size="14.00">PK</text>
+<polygon fill="none" stroke="black" points="900.5,-371.05 900.5,-396.05 1050.5,-396.05 1050.5,-371.05 900.5,-371.05"/>
+<text text-anchor="start" x="905.5" y="-379.85" font-family="DejaVu Sans" font-size="14.00">ad</text>
+<polygon fill="none" stroke="black" points="1050.5,-371.05 1050.5,-396.05 1129.5,-396.05 1129.5,-371.05 1050.5,-371.05"/>
+<text text-anchor="start" x="1056" y="-379.85" font-family="DejaVu Sans" font-size="14.00">VARCHAR</text>
+<polygon fill="none" stroke="black" points="1129.5,-371.05 1129.5,-396.05 1157.5,-396.05 1157.5,-371.05 1129.5,-371.05"/>
+<polygon fill="none" stroke="black" points="900.5,-346.05 900.5,-371.05 1050.5,-371.05 1050.5,-346.05 900.5,-346.05"/>
+<text text-anchor="start" x="905.5" y="-354.85" font-family="DejaVu Sans" font-size="14.00">versiyon</text>
+<polygon fill="none" stroke="black" points="1050.5,-346.05 1050.5,-371.05 1129.5,-371.05 1129.5,-346.05 1050.5,-346.05"/>
+<text text-anchor="start" x="1056" y="-354.85" font-family="DejaVu Sans" font-size="14.00">VARCHAR</text>
+<polygon fill="none" stroke="black" points="1129.5,-346.05 1129.5,-371.05 1157.5,-371.05 1157.5,-346.05 1129.5,-346.05"/>
+<polygon fill="none" stroke="black" points="900.5,-321.05 900.5,-346.05 1050.5,-346.05 1050.5,-321.05 900.5,-321.05"/>
+<text text-anchor="start" x="905.5" y="-329.85" font-family="DejaVu Sans" font-size="14.00">ticari_kullanim</text>
+<polygon fill="none" stroke="black" points="1050.5,-321.05 1050.5,-346.05 1129.5,-346.05 1129.5,-321.05 1050.5,-321.05"/>
+<text text-anchor="start" x="1055.5" y="-329.85" font-family="DejaVu Sans" font-size="14.00">BOOLEAN</text>
+<polygon fill="none" stroke="black" points="1129.5,-321.05 1129.5,-346.05 1157.5,-346.05 1157.5,-321.05 1129.5,-321.05"/>
+<polygon fill="none" stroke="black" points="900.5,-296.05 900.5,-321.05 1050.5,-321.05 1050.5,-296.05 900.5,-296.05"/>
+<text text-anchor="start" x="905.5" y="-304.85" font-family="DejaVu Sans" font-size="14.00">turev_izni</text>
+<polygon fill="none" stroke="black" points="1050.5,-296.05 1050.5,-321.05 1129.5,-321.05 1129.5,-296.05 1050.5,-296.05"/>
+<text text-anchor="start" x="1055.5" y="-304.85" font-family="DejaVu Sans" font-size="14.00">BOOLEAN</text>
+<polygon fill="none" stroke="black" points="1129.5,-296.05 1129.5,-321.05 1157.5,-321.05 1157.5,-296.05 1129.5,-296.05"/>
+<polygon fill="none" stroke="black" points="900.5,-271.05 900.5,-296.05 1050.5,-296.05 1050.5,-271.05 900.5,-271.05"/>
+<text text-anchor="start" x="905.5" y="-279.85" font-family="DejaVu Sans" font-size="14.00">atif_zorunlu</text>
+<polygon fill="none" stroke="black" points="1050.5,-271.05 1050.5,-296.05 1129.5,-296.05 1129.5,-271.05 1050.5,-271.05"/>
+<text text-anchor="start" x="1055.5" y="-279.85" font-family="DejaVu Sans" font-size="14.00">BOOLEAN</text>
+<polygon fill="none" stroke="black" points="1129.5,-271.05 1129.5,-296.05 1157.5,-296.05 1157.5,-271.05 1129.5,-271.05"/>
+<polygon fill="none" stroke="black" points="900.5,-246.05 900.5,-271.05 1050.5,-271.05 1050.5,-246.05 900.5,-246.05"/>
+<text text-anchor="start" x="905.5" y="-254.85" font-family="DejaVu Sans" font-size="14.00">ayni_lisansla_paylas</text>
+<polygon fill="none" stroke="black" points="1050.5,-246.05 1050.5,-271.05 1129.5,-271.05 1129.5,-246.05 1050.5,-246.05"/>
+<text text-anchor="start" x="1055.5" y="-254.85" font-family="DejaVu Sans" font-size="14.00">BOOLEAN</text>
+<polygon fill="none" stroke="black" points="1129.5,-246.05 1129.5,-271.05 1157.5,-271.05 1157.5,-246.05 1129.5,-246.05"/>
+<polygon fill="none" stroke="black" points="900.5,-221.05 900.5,-246.05 1050.5,-246.05 1050.5,-221.05 900.5,-221.05"/>
+<text text-anchor="start" x="905.5" y="-229.85" font-family="DejaVu Sans" font-size="14.00">kontrol_edildi</text>
+<polygon fill="none" stroke="black" points="1050.5,-221.05 1050.5,-246.05 1129.5,-246.05 1129.5,-221.05 1050.5,-221.05"/>
+<text text-anchor="start" x="1055.5" y="-229.85" font-family="DejaVu Sans" font-size="14.00">BOOLEAN</text>
+<polygon fill="none" stroke="black" points="1129.5,-221.05 1129.5,-246.05 1157.5,-246.05 1157.5,-221.05 1129.5,-221.05"/>
+</g>
+<g id="node3" class="node">
+<title>gorev</title>
+<polygon fill="#dbe9e3" stroke="transparent" points="939.5,-178.05 939.5,-203.05 1118.5,-203.05 1118.5,-178.05 939.5,-178.05"/>
+<polygon fill="none" stroke="black" points="939.5,-178.05 939.5,-203.05 1118.5,-203.05 1118.5,-178.05 939.5,-178.05"/>
+<text text-anchor="start" x="1006" y="-187.85" font-family="DejaVu Sans" font-weight="bold" font-size="14.00">gorev</text>
+<polygon fill="none" stroke="black" points="939.5,-153.05 939.5,-178.05 1008.5,-178.05 1008.5,-153.05 939.5,-153.05"/>
+<text text-anchor="start" x="944.5" y="-161.85" font-family="DejaVu Sans" font-size="14.00">gorev_id</text>
+<polygon fill="none" stroke="black" points="1008.5,-153.05 1008.5,-178.05 1086.5,-178.05 1086.5,-153.05 1008.5,-153.05"/>
+<text text-anchor="start" x="1035.5" y="-161.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="1086.5,-153.05 1086.5,-178.05 1118.5,-178.05 1118.5,-153.05 1086.5,-153.05"/>
+<text text-anchor="start" x="1093.5" y="-161.85" font-family="DejaVu Sans" font-size="14.00">PK</text>
+<polygon fill="none" stroke="black" points="939.5,-128.05 939.5,-153.05 1008.5,-153.05 1008.5,-128.05 939.5,-128.05"/>
+<text text-anchor="start" x="944.5" y="-136.85" font-family="DejaVu Sans" font-size="14.00">ad</text>
+<polygon fill="none" stroke="black" points="1008.5,-128.05 1008.5,-153.05 1086.5,-153.05 1086.5,-128.05 1008.5,-128.05"/>
+<text text-anchor="start" x="1013.5" y="-136.85" font-family="DejaVu Sans" font-size="14.00">VARCHAR</text>
+<polygon fill="none" stroke="black" points="1086.5,-128.05 1086.5,-153.05 1118.5,-153.05 1118.5,-128.05 1086.5,-128.05"/>
+<text text-anchor="start" x="1091.5" y="-136.85" font-family="DejaVu Sans" font-size="14.00">UQ</text>
+</g>
+<g id="node4" class="node">
+<title>repo</title>
+<polygon fill="#dbe9e3" stroke="transparent" points="617.5,-622.05 617.5,-647.05 836.5,-647.05 836.5,-622.05 617.5,-622.05"/>
+<polygon fill="none" stroke="black" points="617.5,-622.05 617.5,-647.05 836.5,-647.05 836.5,-622.05 617.5,-622.05"/>
+<text text-anchor="start" x="708.5" y="-631.85" font-family="DejaVu Sans" font-weight="bold" font-size="14.00">repo</text>
+<polygon fill="none" stroke="black" points="617.5,-597.05 617.5,-622.05 726.5,-622.05 726.5,-597.05 617.5,-597.05"/>
+<text text-anchor="start" x="622.5" y="-605.85" font-family="DejaVu Sans" font-size="14.00">repo_id</text>
+<polygon fill="none" stroke="black" points="726.5,-597.05 726.5,-622.05 804.5,-622.05 804.5,-597.05 726.5,-597.05"/>
+<text text-anchor="start" x="753.5" y="-605.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="804.5,-597.05 804.5,-622.05 836.5,-622.05 836.5,-597.05 804.5,-597.05"/>
+<text text-anchor="start" x="811.5" y="-605.85" font-family="DejaVu Sans" font-size="14.00">PK</text>
+<polygon fill="none" stroke="black" points="617.5,-572.05 617.5,-597.05 726.5,-597.05 726.5,-572.05 617.5,-572.05"/>
+<text text-anchor="start" x="622.5" y="-580.85" font-family="DejaVu Sans" font-size="14.00">ad</text>
+<polygon fill="none" stroke="black" points="726.5,-572.05 726.5,-597.05 804.5,-597.05 804.5,-572.05 726.5,-572.05"/>
+<text text-anchor="start" x="731.5" y="-580.85" font-family="DejaVu Sans" font-size="14.00">VARCHAR</text>
+<polygon fill="none" stroke="black" points="804.5,-572.05 804.5,-597.05 836.5,-597.05 836.5,-572.05 804.5,-572.05"/>
+<text text-anchor="start" x="809.5" y="-580.85" font-family="DejaVu Sans" font-size="14.00">UQ</text>
+<polygon fill="none" stroke="black" points="617.5,-547.05 617.5,-572.05 726.5,-572.05 726.5,-547.05 617.5,-547.05"/>
+<text text-anchor="start" x="622.5" y="-555.85" font-family="DejaVu Sans" font-size="14.00">tur</text>
+<polygon fill="none" stroke="black" points="726.5,-547.05 726.5,-572.05 804.5,-572.05 804.5,-547.05 726.5,-547.05"/>
+<text text-anchor="start" x="744" y="-555.85" font-family="DejaVu Sans" font-size="14.00">ENUM</text>
+<polygon fill="none" stroke="black" points="804.5,-547.05 804.5,-572.05 836.5,-572.05 836.5,-547.05 804.5,-547.05"/>
+<polygon fill="none" stroke="black" points="617.5,-522.05 617.5,-547.05 726.5,-547.05 726.5,-522.05 617.5,-522.05"/>
+<text text-anchor="start" x="622.5" y="-530.85" font-family="DejaVu Sans" font-size="14.00">versiyon</text>
+<polygon fill="none" stroke="black" points="726.5,-522.05 726.5,-547.05 804.5,-547.05 804.5,-522.05 726.5,-522.05"/>
+<text text-anchor="start" x="731.5" y="-530.85" font-family="DejaVu Sans" font-size="14.00">VARCHAR</text>
+<polygon fill="none" stroke="black" points="804.5,-522.05 804.5,-547.05 836.5,-547.05 836.5,-522.05 804.5,-522.05"/>
+<polygon fill="none" stroke="black" points="617.5,-497.05 617.5,-522.05 726.5,-522.05 726.5,-497.05 617.5,-497.05"/>
+<text text-anchor="start" x="622.5" y="-505.85" font-family="DejaVu Sans" font-size="14.00">yayin_tarihi</text>
+<polygon fill="none" stroke="black" points="726.5,-497.05 726.5,-522.05 804.5,-522.05 804.5,-497.05 726.5,-497.05"/>
+<text text-anchor="start" x="747" y="-505.85" font-family="DejaVu Sans" font-size="14.00">DATE</text>
+<polygon fill="none" stroke="black" points="804.5,-497.05 804.5,-522.05 836.5,-522.05 836.5,-497.05 804.5,-497.05"/>
+<polygon fill="none" stroke="black" points="617.5,-472.05 617.5,-497.05 726.5,-497.05 726.5,-472.05 617.5,-472.05"/>
+<text text-anchor="start" x="622.5" y="-480.85" font-family="DejaVu Sans" font-size="14.00">indirme_sayisi</text>
+<polygon fill="none" stroke="black" points="726.5,-472.05 726.5,-497.05 804.5,-497.05 804.5,-472.05 726.5,-472.05"/>
+<text text-anchor="start" x="741" y="-480.85" font-family="DejaVu Sans" font-size="14.00">BIGINT</text>
+<polygon fill="none" stroke="black" points="804.5,-472.05 804.5,-497.05 836.5,-497.05 836.5,-472.05 804.5,-472.05"/>
+<polygon fill="none" stroke="black" points="617.5,-447.05 617.5,-472.05 726.5,-472.05 726.5,-447.05 617.5,-447.05"/>
+<text text-anchor="start" x="622.5" y="-455.85" font-family="DejaVu Sans" font-size="14.00">durum</text>
+<polygon fill="none" stroke="black" points="726.5,-447.05 726.5,-472.05 804.5,-472.05 804.5,-447.05 726.5,-447.05"/>
+<text text-anchor="start" x="744" y="-455.85" font-family="DejaVu Sans" font-size="14.00">ENUM</text>
+<polygon fill="none" stroke="black" points="804.5,-447.05 804.5,-472.05 836.5,-472.05 836.5,-447.05 804.5,-447.05"/>
+<polygon fill="none" stroke="black" points="617.5,-422.05 617.5,-447.05 726.5,-447.05 726.5,-422.05 617.5,-422.05"/>
+<text text-anchor="start" x="622.5" y="-430.85" font-family="DejaVu Sans" font-size="14.00">yayinci_id</text>
+<polygon fill="none" stroke="black" points="726.5,-422.05 726.5,-447.05 804.5,-447.05 804.5,-422.05 726.5,-422.05"/>
+<text text-anchor="start" x="753.5" y="-430.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="804.5,-422.05 804.5,-447.05 836.5,-447.05 836.5,-422.05 804.5,-422.05"/>
+<text text-anchor="start" x="811.5" y="-430.85" font-family="DejaVu Sans" font-size="14.00">FK</text>
+<polygon fill="none" stroke="black" points="617.5,-397.05 617.5,-422.05 726.5,-422.05 726.5,-397.05 617.5,-397.05"/>
+<text text-anchor="start" x="622.5" y="-405.85" font-family="DejaVu Sans" font-size="14.00">lisans_kodu</text>
+<polygon fill="none" stroke="black" points="726.5,-397.05 726.5,-422.05 804.5,-422.05 804.5,-397.05 726.5,-397.05"/>
+<text text-anchor="start" x="731.5" y="-405.85" font-family="DejaVu Sans" font-size="14.00">VARCHAR</text>
+<polygon fill="none" stroke="black" points="804.5,-397.05 804.5,-422.05 836.5,-422.05 836.5,-397.05 804.5,-397.05"/>
+<text text-anchor="start" x="811.5" y="-405.85" font-family="DejaVu Sans" font-size="14.00">FK</text>
+<polygon fill="none" stroke="black" points="617.5,-372.05 617.5,-397.05 726.5,-397.05 726.5,-372.05 617.5,-372.05"/>
+<text text-anchor="start" x="622.5" y="-380.85" font-family="DejaVu Sans" font-size="14.00">gorev_id</text>
+<polygon fill="none" stroke="black" points="726.5,-372.05 726.5,-397.05 804.5,-397.05 804.5,-372.05 726.5,-372.05"/>
+<text text-anchor="start" x="753.5" y="-380.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="804.5,-372.05 804.5,-397.05 836.5,-397.05 836.5,-372.05 804.5,-372.05"/>
+<text text-anchor="start" x="811.5" y="-380.85" font-family="DejaVu Sans" font-size="14.00">FK</text>
+</g>
+<g id="edge1" class="edge">
+<title>repo:e&#45;&gt;yayinci:w</title>
+<path fill="none" stroke="#4d685c" d="M727.5,-434.05C825.88,-434.05 832.6,-523.87 926.86,-527.91"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="926.95,-530.18 933.5,-528.05 927.05,-525.63 926.95,-530.18"/>
+</g>
+<g id="edge2" class="edge">
+<title>repo:e&#45;&gt;lisans:w</title>
+<path fill="none" stroke="#4d685c" d="M727.5,-409.05C801.92,-409.05 822.16,-409.05 893.41,-409.05"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="893.5,-411.32 900,-409.05 893.5,-406.77 893.5,-411.32"/>
+</g>
+<g id="edge3" class="edge">
+<title>repo:e&#45;&gt;gorev:w</title>
+<path fill="none" stroke="#4d685c" d="M727.5,-384.05C860.42,-384.05 805.26,-172.26 931.93,-165.22"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="932.06,-167.5 938.5,-165.05 931.94,-162.95 932.06,-167.5"/>
+</g>
+<g id="node5" class="node">
+<title>model</title>
+<polygon fill="#dbe9e3" stroke="transparent" points="297,-907.05 297,-932.05 553,-932.05 553,-907.05 297,-907.05"/>
+<polygon fill="none" stroke="black" points="297,-907.05 297,-932.05 553,-932.05 553,-907.05 297,-907.05"/>
+<text text-anchor="start" x="400.5" y="-916.85" font-family="DejaVu Sans" font-weight="bold" font-size="14.00">model</text>
+<polygon fill="none" stroke="black" points="297,-882.05 297,-907.05 425,-907.05 425,-882.05 297,-882.05"/>
+<text text-anchor="start" x="302" y="-890.85" font-family="DejaVu Sans" font-size="14.00">repo_id</text>
+<polygon fill="none" stroke="black" points="425,-882.05 425,-907.05 503,-907.05 503,-882.05 425,-882.05"/>
+<text text-anchor="start" x="452" y="-890.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="503,-882.05 503,-907.05 553,-907.05 553,-882.05 503,-882.05"/>
+<text text-anchor="start" x="508" y="-890.85" font-family="DejaVu Sans" font-size="14.00">PK FK</text>
+<polygon fill="none" stroke="black" points="297,-857.05 297,-882.05 425,-882.05 425,-857.05 297,-857.05"/>
+<text text-anchor="start" x="302" y="-865.85" font-family="DejaVu Sans" font-size="14.00">parametre_sayisi</text>
+<polygon fill="none" stroke="black" points="425,-857.05 425,-882.05 503,-882.05 503,-857.05 425,-857.05"/>
+<text text-anchor="start" x="439.5" y="-865.85" font-family="DejaVu Sans" font-size="14.00">BIGINT</text>
+<polygon fill="none" stroke="black" points="503,-857.05 503,-882.05 553,-882.05 553,-857.05 503,-857.05"/>
+<polygon fill="none" stroke="black" points="297,-832.05 297,-857.05 425,-857.05 425,-832.05 297,-832.05"/>
+<text text-anchor="start" x="302" y="-840.85" font-family="DejaVu Sans" font-size="14.00">mimari</text>
+<polygon fill="none" stroke="black" points="425,-832.05 425,-857.05 503,-857.05 503,-832.05 425,-832.05"/>
+<text text-anchor="start" x="430" y="-840.85" font-family="DejaVu Sans" font-size="14.00">VARCHAR</text>
+<polygon fill="none" stroke="black" points="503,-832.05 503,-857.05 553,-857.05 553,-832.05 503,-832.05"/>
+</g>
+<g id="edge4" class="edge">
+<title>model:e&#45;&gt;repo:w</title>
+<path fill="none" stroke="#4d685c" d="M426,-895.05C490.88,-895.05 512.59,-873.81 553,-823.05 613.09,-747.58 522.17,-616.38 609.87,-610.27"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="610.08,-612.54 616.5,-610.05 609.93,-607.99 610.08,-612.54"/>
+</g>
+<g id="node6" class="node">
+<title>dataset</title>
+<polygon fill="#dbe9e3" stroke="transparent" points="318,-789.05 318,-814.05 533,-814.05 533,-789.05 318,-789.05"/>
+<polygon fill="none" stroke="black" points="318,-789.05 318,-814.05 533,-814.05 533,-789.05 318,-789.05"/>
+<text text-anchor="start" x="395" y="-798.85" font-family="DejaVu Sans" font-weight="bold" font-size="14.00">dataset</text>
+<polygon fill="none" stroke="black" points="318,-764.05 318,-789.05 405,-789.05 405,-764.05 318,-764.05"/>
+<text text-anchor="start" x="323" y="-772.85" font-family="DejaVu Sans" font-size="14.00">repo_id</text>
+<polygon fill="none" stroke="black" points="405,-764.05 405,-789.05 483,-789.05 483,-764.05 405,-764.05"/>
+<text text-anchor="start" x="432" y="-772.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="483,-764.05 483,-789.05 533,-789.05 533,-764.05 483,-764.05"/>
+<text text-anchor="start" x="488" y="-772.85" font-family="DejaVu Sans" font-size="14.00">PK FK</text>
+<polygon fill="none" stroke="black" points="318,-739.05 318,-764.05 405,-764.05 405,-739.05 318,-739.05"/>
+<text text-anchor="start" x="323" y="-747.85" font-family="DejaVu Sans" font-size="14.00">satir_sayisi</text>
+<polygon fill="none" stroke="black" points="405,-739.05 405,-764.05 483,-764.05 483,-739.05 405,-739.05"/>
+<text text-anchor="start" x="419.5" y="-747.85" font-family="DejaVu Sans" font-size="14.00">BIGINT</text>
+<polygon fill="none" stroke="black" points="483,-739.05 483,-764.05 533,-764.05 533,-739.05 483,-739.05"/>
+<polygon fill="none" stroke="black" points="318,-714.05 318,-739.05 405,-739.05 405,-714.05 318,-714.05"/>
+<text text-anchor="start" x="323" y="-722.85" font-family="DejaVu Sans" font-size="14.00">dil</text>
+<polygon fill="none" stroke="black" points="405,-714.05 405,-739.05 483,-739.05 483,-714.05 405,-714.05"/>
+<text text-anchor="start" x="410" y="-722.85" font-family="DejaVu Sans" font-size="14.00">VARCHAR</text>
+<polygon fill="none" stroke="black" points="483,-714.05 483,-739.05 533,-739.05 533,-714.05 483,-714.05"/>
+</g>
+<g id="edge5" class="edge">
+<title>dataset:e&#45;&gt;repo:w</title>
+<path fill="none" stroke="#4d685c" d="M406,-777.05C479.75,-777.05 497.52,-748.65 553,-700.05 587.95,-669.43 569.66,-615.84 609.58,-610.48"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="610.16,-612.72 616.5,-610.05 609.87,-608.18 610.16,-612.72"/>
+</g>
+<g id="node7" class="node">
+<title>soy_agaci</title>
+<polygon fill="#dbe9e3" stroke="transparent" points="17.5,-983.05 17.5,-1008.05 221.5,-1008.05 221.5,-983.05 17.5,-983.05"/>
+<polygon fill="none" stroke="black" points="17.5,-983.05 17.5,-1008.05 221.5,-1008.05 221.5,-983.05 17.5,-983.05"/>
+<text text-anchor="start" x="81.5" y="-992.85" font-family="DejaVu Sans" font-weight="bold" font-size="14.00">soy_agaci</text>
+<polygon fill="none" stroke="black" points="17.5,-958.05 17.5,-983.05 118.5,-983.05 118.5,-958.05 17.5,-958.05"/>
+<text text-anchor="start" x="22.5" y="-966.85" font-family="DejaVu Sans" font-size="14.00">model_id</text>
+<polygon fill="none" stroke="black" points="118.5,-958.05 118.5,-983.05 171.5,-983.05 171.5,-958.05 118.5,-958.05"/>
+<text text-anchor="start" x="133" y="-966.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="171.5,-958.05 171.5,-983.05 221.5,-983.05 221.5,-958.05 171.5,-958.05"/>
+<text text-anchor="start" x="176.5" y="-966.85" font-family="DejaVu Sans" font-size="14.00">PK FK</text>
+<polygon fill="none" stroke="black" points="17.5,-933.05 17.5,-958.05 118.5,-958.05 118.5,-933.05 17.5,-933.05"/>
+<text text-anchor="start" x="22.5" y="-941.85" font-family="DejaVu Sans" font-size="14.00">ata_model_id</text>
+<polygon fill="none" stroke="black" points="118.5,-933.05 118.5,-958.05 171.5,-958.05 171.5,-933.05 118.5,-933.05"/>
+<text text-anchor="start" x="133" y="-941.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="171.5,-933.05 171.5,-958.05 221.5,-958.05 221.5,-933.05 171.5,-933.05"/>
+<text text-anchor="start" x="176.5" y="-941.85" font-family="DejaVu Sans" font-size="14.00">PK FK</text>
+<polygon fill="none" stroke="black" points="17.5,-908.05 17.5,-933.05 118.5,-933.05 118.5,-908.05 17.5,-908.05"/>
+<text text-anchor="start" x="22.5" y="-916.85" font-family="DejaVu Sans" font-size="14.00">iliski_turu</text>
+<polygon fill="none" stroke="black" points="118.5,-908.05 118.5,-933.05 171.5,-933.05 171.5,-908.05 118.5,-908.05"/>
+<text text-anchor="start" x="123.5" y="-916.85" font-family="DejaVu Sans" font-size="14.00">ENUM</text>
+<polygon fill="none" stroke="black" points="171.5,-908.05 171.5,-933.05 221.5,-933.05 221.5,-908.05 171.5,-908.05"/>
+</g>
+<g id="edge6" class="edge">
+<title>soy_agaci:e&#45;&gt;model:w</title>
+<path fill="none" stroke="#4d685c" d="M119.5,-971.05C202.97,-971.05 210.8,-899.15 290.14,-895.21"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="290.56,-897.48 297,-895.05 290.45,-892.93 290.56,-897.48"/>
+</g>
+<g id="edge7" class="edge">
+<title>soy_agaci:e&#45;&gt;model:w</title>
+<path fill="none" stroke="#4d685c" d="M119.5,-945.05C199.22,-945.05 214.25,-897.74 290.43,-895.16"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="290.54,-897.43 297,-895.05 290.46,-892.88 290.54,-897.43"/>
+</g>
+<g id="node8" class="node">
+<title>model_dataset</title>
+<polygon fill="#dbe9e3" stroke="transparent" points="36.5,-864.05 36.5,-889.05 202.5,-889.05 202.5,-864.05 36.5,-864.05"/>
+<polygon fill="none" stroke="black" points="36.5,-864.05 36.5,-889.05 202.5,-889.05 202.5,-864.05 36.5,-864.05"/>
+<text text-anchor="start" x="61.5" y="-873.85" font-family="DejaVu Sans" font-weight="bold" font-size="14.00">model_dataset</text>
+<polygon fill="none" stroke="black" points="36.5,-839.05 36.5,-864.05 118.5,-864.05 118.5,-839.05 36.5,-839.05"/>
+<text text-anchor="start" x="41.5" y="-847.85" font-family="DejaVu Sans" font-size="14.00">model_id</text>
+<polygon fill="none" stroke="black" points="118.5,-839.05 118.5,-864.05 152.5,-864.05 152.5,-839.05 118.5,-839.05"/>
+<text text-anchor="start" x="123.5" y="-847.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="152.5,-839.05 152.5,-864.05 202.5,-864.05 202.5,-839.05 152.5,-839.05"/>
+<text text-anchor="start" x="157.5" y="-847.85" font-family="DejaVu Sans" font-size="14.00">PK FK</text>
+<polygon fill="none" stroke="black" points="36.5,-814.05 36.5,-839.05 118.5,-839.05 118.5,-814.05 36.5,-814.05"/>
+<text text-anchor="start" x="41.5" y="-822.85" font-family="DejaVu Sans" font-size="14.00">dataset_id</text>
+<polygon fill="none" stroke="black" points="118.5,-814.05 118.5,-839.05 152.5,-839.05 152.5,-814.05 118.5,-814.05"/>
+<text text-anchor="start" x="123.5" y="-822.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="152.5,-814.05 152.5,-839.05 202.5,-839.05 202.5,-814.05 152.5,-814.05"/>
+<text text-anchor="start" x="157.5" y="-822.85" font-family="DejaVu Sans" font-size="14.00">PK FK</text>
+</g>
+<g id="edge8" class="edge">
+<title>model_dataset:e&#45;&gt;model:w</title>
+<path fill="none" stroke="#4d685c" d="M119.5,-851.05C198.55,-851.05 214.86,-892.67 290.48,-894.95"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="290.47,-897.22 297,-895.05 290.53,-892.67 290.47,-897.22"/>
+</g>
+<g id="edge9" class="edge">
+<title>model_dataset:e&#45;&gt;dataset:w</title>
+<path fill="none" stroke="#4d685c" d="M119.5,-826.05C173.42,-826.05 186.88,-818.87 239,-805.05 272.38,-796.19 279.35,-779.33 310.45,-777.26"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="310.58,-779.53 317,-777.05 310.43,-774.98 310.58,-779.53"/>
+</g>
+<g id="node9" class="node">
+<title>proje</title>
+<polygon fill="#dbe9e3" stroke="transparent" points="611.5,-179.05 611.5,-204.05 842.5,-204.05 842.5,-179.05 611.5,-179.05"/>
+<polygon fill="none" stroke="black" points="611.5,-179.05 611.5,-204.05 842.5,-204.05 842.5,-179.05 611.5,-179.05"/>
+<text text-anchor="start" x="706.5" y="-188.85" font-family="DejaVu Sans" font-weight="bold" font-size="14.00">proje</text>
+<polygon fill="none" stroke="black" points="611.5,-154.05 611.5,-179.05 734.5,-179.05 734.5,-154.05 611.5,-154.05"/>
+<text text-anchor="start" x="616.5" y="-162.85" font-family="DejaVu Sans" font-size="14.00">proje_id</text>
+<polygon fill="none" stroke="black" points="734.5,-154.05 734.5,-179.05 814.5,-179.05 814.5,-154.05 734.5,-154.05"/>
+<text text-anchor="start" x="762.5" y="-162.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="814.5,-154.05 814.5,-179.05 842.5,-179.05 842.5,-154.05 814.5,-154.05"/>
+<text text-anchor="start" x="819.5" y="-162.85" font-family="DejaVu Sans" font-size="14.00">PK</text>
+<polygon fill="none" stroke="black" points="611.5,-129.05 611.5,-154.05 734.5,-154.05 734.5,-129.05 611.5,-129.05"/>
+<text text-anchor="start" x="616.5" y="-137.85" font-family="DejaVu Sans" font-size="14.00">kullanici_id</text>
+<polygon fill="none" stroke="black" points="734.5,-129.05 734.5,-154.05 814.5,-154.05 814.5,-129.05 734.5,-129.05"/>
+<text text-anchor="start" x="762.5" y="-137.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="814.5,-129.05 814.5,-154.05 842.5,-154.05 842.5,-129.05 814.5,-129.05"/>
+<text text-anchor="start" x="819.5" y="-137.85" font-family="DejaVu Sans" font-size="14.00">FK</text>
+<polygon fill="none" stroke="black" points="611.5,-104.05 611.5,-129.05 734.5,-129.05 734.5,-104.05 611.5,-104.05"/>
+<text text-anchor="start" x="616.5" y="-112.85" font-family="DejaVu Sans" font-size="14.00">ad</text>
+<polygon fill="none" stroke="black" points="734.5,-104.05 734.5,-129.05 814.5,-129.05 814.5,-104.05 734.5,-104.05"/>
+<text text-anchor="start" x="740.5" y="-112.85" font-family="DejaVu Sans" font-size="14.00">VARCHAR</text>
+<polygon fill="none" stroke="black" points="814.5,-104.05 814.5,-129.05 842.5,-129.05 842.5,-104.05 814.5,-104.05"/>
+<polygon fill="none" stroke="black" points="611.5,-79.05 611.5,-104.05 734.5,-104.05 734.5,-79.05 611.5,-79.05"/>
+<text text-anchor="start" x="616.5" y="-87.85" font-family="DejaVu Sans" font-size="14.00">kullanim_amaci</text>
+<polygon fill="none" stroke="black" points="734.5,-79.05 734.5,-104.05 814.5,-104.05 814.5,-79.05 734.5,-79.05"/>
+<text text-anchor="start" x="753" y="-87.85" font-family="DejaVu Sans" font-size="14.00">ENUM</text>
+<polygon fill="none" stroke="black" points="814.5,-79.05 814.5,-104.05 842.5,-104.05 842.5,-79.05 814.5,-79.05"/>
+<polygon fill="none" stroke="black" points="611.5,-54.05 611.5,-79.05 734.5,-79.05 734.5,-54.05 611.5,-54.05"/>
+<text text-anchor="start" x="616.5" y="-62.85" font-family="DejaVu Sans" font-size="14.00">risk_durumu</text>
+<polygon fill="none" stroke="black" points="734.5,-54.05 734.5,-79.05 814.5,-79.05 814.5,-54.05 734.5,-54.05"/>
+<text text-anchor="start" x="753" y="-62.85" font-family="DejaVu Sans" font-size="14.00">ENUM</text>
+<polygon fill="none" stroke="black" points="814.5,-54.05 814.5,-79.05 842.5,-79.05 842.5,-54.05 814.5,-54.05"/>
+<polygon fill="none" stroke="black" points="611.5,-29.05 611.5,-54.05 734.5,-54.05 734.5,-29.05 611.5,-29.05"/>
+<text text-anchor="start" x="616.5" y="-37.85" font-family="DejaVu Sans" font-size="14.00">olusturma_tarihi</text>
+<polygon fill="none" stroke="black" points="734.5,-29.05 734.5,-54.05 814.5,-54.05 814.5,-29.05 734.5,-29.05"/>
+<text text-anchor="start" x="739.5" y="-37.85" font-family="DejaVu Sans" font-size="14.00">DATETIME</text>
+<polygon fill="none" stroke="black" points="814.5,-29.05 814.5,-54.05 842.5,-54.05 842.5,-29.05 814.5,-29.05"/>
+</g>
+<g id="node10" class="node">
+<title>proje_repo</title>
+<polygon fill="#dbe9e3" stroke="transparent" points="304,-323.05 304,-348.05 547,-348.05 547,-323.05 304,-323.05"/>
+<polygon fill="none" stroke="black" points="304,-323.05 304,-348.05 547,-348.05 547,-323.05 304,-323.05"/>
+<text text-anchor="start" x="383.5" y="-332.85" font-family="DejaVu Sans" font-weight="bold" font-size="14.00">proje_repo</text>
+<polygon fill="none" stroke="black" points="304,-298.05 304,-323.05 417,-323.05 417,-298.05 304,-298.05"/>
+<text text-anchor="start" x="309" y="-306.85" font-family="DejaVu Sans" font-size="14.00">proje_id</text>
+<polygon fill="none" stroke="black" points="417,-298.05 417,-323.05 497,-323.05 497,-298.05 417,-298.05"/>
+<text text-anchor="start" x="445" y="-306.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="497,-298.05 497,-323.05 547,-323.05 547,-298.05 497,-298.05"/>
+<text text-anchor="start" x="502" y="-306.85" font-family="DejaVu Sans" font-size="14.00">PK FK</text>
+<polygon fill="none" stroke="black" points="304,-273.05 304,-298.05 417,-298.05 417,-273.05 304,-273.05"/>
+<text text-anchor="start" x="309" y="-281.85" font-family="DejaVu Sans" font-size="14.00">repo_id</text>
+<polygon fill="none" stroke="black" points="417,-273.05 417,-298.05 497,-298.05 497,-273.05 417,-273.05"/>
+<text text-anchor="start" x="445" y="-281.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="497,-273.05 497,-298.05 547,-298.05 547,-273.05 497,-273.05"/>
+<text text-anchor="start" x="502" y="-281.85" font-family="DejaVu Sans" font-size="14.00">PK FK</text>
+<polygon fill="none" stroke="black" points="304,-248.05 304,-273.05 417,-273.05 417,-248.05 304,-248.05"/>
+<text text-anchor="start" x="309" y="-256.85" font-family="DejaVu Sans" font-size="14.00">eklenme_tarihi</text>
+<polygon fill="none" stroke="black" points="417,-248.05 417,-273.05 497,-273.05 497,-248.05 417,-248.05"/>
+<text text-anchor="start" x="422" y="-256.85" font-family="DejaVu Sans" font-size="14.00">DATETIME</text>
+<polygon fill="none" stroke="black" points="497,-248.05 497,-273.05 547,-273.05 547,-248.05 497,-248.05"/>
+</g>
+<g id="edge11" class="edge">
+<title>proje_repo:e&#45;&gt;repo:w</title>
+<path fill="none" stroke="#4d685c" d="M418,-285.05C486.21,-285.05 511.13,-304.2 553,-358.05 622.52,-447.44 505.73,-603.79 610,-609.86"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="609.94,-612.14 616.5,-610.05 610.07,-607.59 609.94,-612.14"/>
+</g>
+<g id="edge10" class="edge">
+<title>proje_repo:e&#45;&gt;proje:w</title>
+<path fill="none" stroke="#4d685c" d="M418,-311.05C486,-311.05 500.61,-282.4 553,-239.05 582.8,-214.38 571.48,-172.35 604.33,-167.5"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="604.67,-169.76 611,-167.05 604.36,-165.22 604.67,-169.76"/>
+</g>
+<g id="node11" class="node">
+<title>tarama</title>
+<polygon fill="#dbe9e3" stroke="transparent" points="331,-204.05 331,-229.05 519,-229.05 519,-204.05 331,-204.05"/>
+<polygon fill="none" stroke="black" points="331,-204.05 331,-229.05 519,-229.05 519,-204.05 331,-204.05"/>
+<text text-anchor="start" x="396" y="-213.85" font-family="DejaVu Sans" font-weight="bold" font-size="14.00">tarama</text>
+<polygon fill="none" stroke="black" points="331,-179.05 331,-204.05 411,-204.05 411,-179.05 331,-179.05"/>
+<text text-anchor="start" x="336" y="-187.85" font-family="DejaVu Sans" font-size="14.00">tarama_id</text>
+<polygon fill="none" stroke="black" points="411,-179.05 411,-204.05 491,-204.05 491,-179.05 411,-179.05"/>
+<text text-anchor="start" x="426.5" y="-187.85" font-family="DejaVu Sans" font-size="14.00">BIGINT</text>
+<polygon fill="none" stroke="black" points="491,-179.05 491,-204.05 519,-204.05 519,-179.05 491,-179.05"/>
+<text text-anchor="start" x="496" y="-187.85" font-family="DejaVu Sans" font-size="14.00">PK</text>
+<polygon fill="none" stroke="black" points="331,-154.05 331,-179.05 411,-179.05 411,-154.05 331,-154.05"/>
+<text text-anchor="start" x="336" y="-162.85" font-family="DejaVu Sans" font-size="14.00">proje_id</text>
+<polygon fill="none" stroke="black" points="411,-154.05 411,-179.05 491,-179.05 491,-154.05 411,-154.05"/>
+<text text-anchor="start" x="439" y="-162.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="491,-154.05 491,-179.05 519,-179.05 519,-154.05 491,-154.05"/>
+<text text-anchor="start" x="496" y="-162.85" font-family="DejaVu Sans" font-size="14.00">FK</text>
+<polygon fill="none" stroke="black" points="331,-129.05 331,-154.05 411,-154.05 411,-129.05 331,-129.05"/>
+<text text-anchor="start" x="336" y="-137.85" font-family="DejaVu Sans" font-size="14.00">tur</text>
+<polygon fill="none" stroke="black" points="411,-129.05 411,-154.05 491,-154.05 491,-129.05 411,-129.05"/>
+<text text-anchor="start" x="429.5" y="-137.85" font-family="DejaVu Sans" font-size="14.00">ENUM</text>
+<polygon fill="none" stroke="black" points="491,-129.05 491,-154.05 519,-154.05 519,-129.05 491,-129.05"/>
+<polygon fill="none" stroke="black" points="331,-104.05 331,-129.05 411,-129.05 411,-104.05 331,-104.05"/>
+<text text-anchor="start" x="336" y="-112.85" font-family="DejaVu Sans" font-size="14.00">baslangic</text>
+<polygon fill="none" stroke="black" points="411,-104.05 411,-129.05 491,-129.05 491,-104.05 411,-104.05"/>
+<text text-anchor="start" x="416" y="-112.85" font-family="DejaVu Sans" font-size="14.00">DATETIME</text>
+<polygon fill="none" stroke="black" points="491,-104.05 491,-129.05 519,-129.05 519,-104.05 491,-104.05"/>
+<polygon fill="none" stroke="black" points="331,-79.05 331,-104.05 411,-104.05 411,-79.05 331,-79.05"/>
+<text text-anchor="start" x="336" y="-87.85" font-family="DejaVu Sans" font-size="14.00">bitis</text>
+<polygon fill="none" stroke="black" points="411,-79.05 411,-104.05 491,-104.05 491,-79.05 411,-79.05"/>
+<text text-anchor="start" x="416" y="-87.85" font-family="DejaVu Sans" font-size="14.00">DATETIME</text>
+<polygon fill="none" stroke="black" points="491,-79.05 491,-104.05 519,-104.05 519,-79.05 491,-79.05"/>
+<polygon fill="none" stroke="black" points="331,-54.05 331,-79.05 411,-79.05 411,-54.05 331,-54.05"/>
+<text text-anchor="start" x="336" y="-62.85" font-family="DejaVu Sans" font-size="14.00">sonuc</text>
+<polygon fill="none" stroke="black" points="411,-54.05 411,-79.05 491,-79.05 491,-54.05 411,-54.05"/>
+<text text-anchor="start" x="429.5" y="-62.85" font-family="DejaVu Sans" font-size="14.00">ENUM</text>
+<polygon fill="none" stroke="black" points="491,-54.05 491,-79.05 519,-79.05 519,-54.05 491,-54.05"/>
+</g>
+<g id="edge12" class="edge">
+<title>tarama:e&#45;&gt;proje:w</title>
+<path fill="none" stroke="#4d685c" d="M412,-167.05C498.2,-167.05 521.39,-167.05 604.39,-167.05"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="604.5,-169.32 611,-167.05 604.5,-164.77 604.5,-169.32"/>
+</g>
+<g id="node12" class="node">
+<title>bulgu</title>
+<polygon fill="#dbe9e3" stroke="transparent" points="0.5,-682.05 0.5,-707.05 239.5,-707.05 239.5,-682.05 0.5,-682.05"/>
+<polygon fill="none" stroke="black" points="0.5,-682.05 0.5,-707.05 239.5,-707.05 239.5,-682.05 0.5,-682.05"/>
+<text text-anchor="start" x="98" y="-691.85" font-family="DejaVu Sans" font-weight="bold" font-size="14.00">bulgu</text>
+<polygon fill="none" stroke="black" points="0.5,-657.05 0.5,-682.05 130.5,-682.05 130.5,-657.05 0.5,-657.05"/>
+<text text-anchor="start" x="5.5" y="-665.85" font-family="DejaVu Sans" font-size="14.00">tarama_id</text>
+<polygon fill="none" stroke="black" points="130.5,-657.05 130.5,-682.05 189.5,-682.05 189.5,-657.05 130.5,-657.05"/>
+<text text-anchor="start" x="135.5" y="-665.85" font-family="DejaVu Sans" font-size="14.00">BIGINT</text>
+<polygon fill="none" stroke="black" points="189.5,-657.05 189.5,-682.05 239.5,-682.05 239.5,-657.05 189.5,-657.05"/>
+<text text-anchor="start" x="194.5" y="-665.85" font-family="DejaVu Sans" font-size="14.00">PK FK</text>
+<polygon fill="none" stroke="black" points="0.5,-632.05 0.5,-657.05 130.5,-657.05 130.5,-632.05 0.5,-632.05"/>
+<text text-anchor="start" x="5.5" y="-640.85" font-family="DejaVu Sans" font-size="14.00">bulgu_no</text>
+<polygon fill="none" stroke="black" points="130.5,-632.05 130.5,-657.05 189.5,-657.05 189.5,-632.05 130.5,-632.05"/>
+<text text-anchor="start" x="148" y="-640.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="189.5,-632.05 189.5,-657.05 239.5,-657.05 239.5,-632.05 189.5,-632.05"/>
+<text text-anchor="start" x="205.5" y="-640.85" font-family="DejaVu Sans" font-size="14.00">PK</text>
+<polygon fill="none" stroke="black" points="0.5,-607.05 0.5,-632.05 130.5,-632.05 130.5,-607.05 0.5,-607.05"/>
+<text text-anchor="start" x="5.5" y="-615.85" font-family="DejaVu Sans" font-size="14.00">repo_id</text>
+<polygon fill="none" stroke="black" points="130.5,-607.05 130.5,-632.05 189.5,-632.05 189.5,-607.05 130.5,-607.05"/>
+<text text-anchor="start" x="148" y="-615.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="189.5,-607.05 189.5,-632.05 239.5,-632.05 239.5,-607.05 189.5,-607.05"/>
+<text text-anchor="start" x="205.5" y="-615.85" font-family="DejaVu Sans" font-size="14.00">FK</text>
+<polygon fill="none" stroke="black" points="0.5,-582.05 0.5,-607.05 130.5,-607.05 130.5,-582.05 0.5,-582.05"/>
+<text text-anchor="start" x="5.5" y="-590.85" font-family="DejaVu Sans" font-size="14.00">sebep_repo_id</text>
+<polygon fill="none" stroke="black" points="130.5,-582.05 130.5,-607.05 189.5,-607.05 189.5,-582.05 130.5,-582.05"/>
+<text text-anchor="start" x="148" y="-590.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="189.5,-582.05 189.5,-607.05 239.5,-607.05 239.5,-582.05 189.5,-582.05"/>
+<text text-anchor="start" x="205.5" y="-590.85" font-family="DejaVu Sans" font-size="14.00">FK</text>
+<polygon fill="none" stroke="black" points="0.5,-557.05 0.5,-582.05 130.5,-582.05 130.5,-557.05 0.5,-557.05"/>
+<text text-anchor="start" x="5.5" y="-565.85" font-family="DejaVu Sans" font-size="14.00">alternatif_repo_id</text>
+<polygon fill="none" stroke="black" points="130.5,-557.05 130.5,-582.05 189.5,-582.05 189.5,-557.05 130.5,-557.05"/>
+<text text-anchor="start" x="148" y="-565.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="189.5,-557.05 189.5,-582.05 239.5,-582.05 239.5,-557.05 189.5,-557.05"/>
+<text text-anchor="start" x="205.5" y="-565.85" font-family="DejaVu Sans" font-size="14.00">FK</text>
+<polygon fill="none" stroke="black" points="0.5,-532.05 0.5,-557.05 130.5,-557.05 130.5,-532.05 0.5,-532.05"/>
+<text text-anchor="start" x="5.5" y="-540.85" font-family="DejaVu Sans" font-size="14.00">sorun</text>
+<polygon fill="none" stroke="black" points="130.5,-532.05 130.5,-557.05 189.5,-557.05 189.5,-532.05 130.5,-532.05"/>
+<text text-anchor="start" x="138.5" y="-540.85" font-family="DejaVu Sans" font-size="14.00">ENUM</text>
+<polygon fill="none" stroke="black" points="189.5,-532.05 189.5,-557.05 239.5,-557.05 239.5,-532.05 189.5,-532.05"/>
+<polygon fill="none" stroke="black" points="0.5,-507.05 0.5,-532.05 130.5,-532.05 130.5,-507.05 0.5,-507.05"/>
+<text text-anchor="start" x="5.5" y="-515.85" font-family="DejaVu Sans" font-size="14.00">risk_puani</text>
+<polygon fill="none" stroke="black" points="130.5,-507.05 130.5,-532.05 189.5,-532.05 189.5,-507.05 130.5,-507.05"/>
+<text text-anchor="start" x="148" y="-515.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="189.5,-507.05 189.5,-532.05 239.5,-532.05 239.5,-507.05 189.5,-507.05"/>
+<polygon fill="none" stroke="black" points="0.5,-482.05 0.5,-507.05 130.5,-507.05 130.5,-482.05 0.5,-482.05"/>
+<text text-anchor="start" x="5.5" y="-490.85" font-family="DejaVu Sans" font-size="14.00">kaynak_yolu</text>
+<polygon fill="none" stroke="black" points="130.5,-482.05 130.5,-507.05 189.5,-507.05 189.5,-482.05 130.5,-482.05"/>
+<text text-anchor="start" x="142.5" y="-490.85" font-family="DejaVu Sans" font-size="14.00">TEXT</text>
+<polygon fill="none" stroke="black" points="189.5,-482.05 189.5,-507.05 239.5,-507.05 239.5,-482.05 189.5,-482.05"/>
+</g>
+<g id="edge14" class="edge">
+<title>bulgu:e&#45;&gt;repo:w</title>
+<path fill="none" stroke="#4d685c" d="M131.5,-620.05C318.84,-620.05 366.76,-644.33 553,-624.05 579.37,-621.17 586.48,-611.78 609.83,-610.26"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="610.07,-612.52 616.5,-610.05 609.93,-607.98 610.07,-612.52"/>
+</g>
+<g id="edge15" class="edge">
+<title>bulgu:e&#45;&gt;repo:w</title>
+<path fill="none" stroke="#4d685c" d="M131.5,-594.05C344.96,-594.05 399.71,-609.72 609.92,-610.04"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="610,-612.32 616.5,-610.05 610,-607.77 610,-612.32"/>
+</g>
+<g id="edge16" class="edge">
+<title>bulgu:e&#45;&gt;repo:w</title>
+<path fill="none" stroke="#4d685c" d="M131.5,-569.05C319.14,-569.05 367.74,-563.29 553,-593.05 579.48,-597.3 586.23,-608.07 609.76,-609.81"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="609.92,-612.09 616.5,-610.05 610.08,-607.54 609.92,-612.09"/>
+</g>
+<g id="edge13" class="edge">
+<title>bulgu:e&#45;&gt;tarama:w</title>
+<path fill="none" stroke="#4d685c" d="M131.5,-670.05C336.69,-670.05 211.73,-425.68 297,-239.05 306.53,-218.19 304.97,-196.87 323.07,-192.76"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="323.77,-194.97 330,-192.05 323.3,-190.45 323.77,-194.97"/>
+</g>
+<g id="node13" class="node">
+<title>tarama_istegi</title>
+<polygon fill="#dbe9e3" stroke="transparent" points="18.5,-436.05 18.5,-461.05 221.5,-461.05 221.5,-436.05 18.5,-436.05"/>
+<polygon fill="none" stroke="black" points="18.5,-436.05 18.5,-461.05 221.5,-461.05 221.5,-436.05 18.5,-436.05"/>
+<text text-anchor="start" x="66" y="-445.85" font-family="DejaVu Sans" font-weight="bold" font-size="14.00">tarama_istegi</text>
+<polygon fill="none" stroke="black" points="18.5,-411.05 18.5,-436.05 113.5,-436.05 113.5,-411.05 18.5,-411.05"/>
+<text text-anchor="start" x="23.5" y="-419.85" font-family="DejaVu Sans" font-size="14.00">istek_id</text>
+<polygon fill="none" stroke="black" points="113.5,-411.05 113.5,-436.05 193.5,-436.05 193.5,-411.05 113.5,-411.05"/>
+<text text-anchor="start" x="129" y="-419.85" font-family="DejaVu Sans" font-size="14.00">BIGINT</text>
+<polygon fill="none" stroke="black" points="193.5,-411.05 193.5,-436.05 221.5,-436.05 221.5,-411.05 193.5,-411.05"/>
+<text text-anchor="start" x="198.5" y="-419.85" font-family="DejaVu Sans" font-size="14.00">PK</text>
+<polygon fill="none" stroke="black" points="18.5,-386.05 18.5,-411.05 113.5,-411.05 113.5,-386.05 18.5,-386.05"/>
+<text text-anchor="start" x="23.5" y="-394.85" font-family="DejaVu Sans" font-size="14.00">proje_id</text>
+<polygon fill="none" stroke="black" points="113.5,-386.05 113.5,-411.05 193.5,-411.05 193.5,-386.05 113.5,-386.05"/>
+<text text-anchor="start" x="141.5" y="-394.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="193.5,-386.05 193.5,-411.05 221.5,-411.05 221.5,-386.05 193.5,-386.05"/>
+<text text-anchor="start" x="198.5" y="-394.85" font-family="DejaVu Sans" font-size="14.00">FK</text>
+<polygon fill="none" stroke="black" points="18.5,-361.05 18.5,-386.05 113.5,-386.05 113.5,-361.05 18.5,-361.05"/>
+<text text-anchor="start" x="23.5" y="-369.85" font-family="DejaVu Sans" font-size="14.00">repo_id</text>
+<polygon fill="none" stroke="black" points="113.5,-361.05 113.5,-386.05 193.5,-386.05 193.5,-361.05 113.5,-361.05"/>
+<text text-anchor="start" x="141.5" y="-369.85" font-family="DejaVu Sans" font-size="14.00">INT</text>
+<polygon fill="none" stroke="black" points="193.5,-361.05 193.5,-386.05 221.5,-386.05 221.5,-361.05 193.5,-361.05"/>
+<text text-anchor="start" x="198.5" y="-369.85" font-family="DejaVu Sans" font-size="14.00">FK</text>
+<polygon fill="none" stroke="black" points="18.5,-336.05 18.5,-361.05 113.5,-361.05 113.5,-336.05 18.5,-336.05"/>
+<text text-anchor="start" x="23.5" y="-344.85" font-family="DejaVu Sans" font-size="14.00">degisiklik_id</text>
+<polygon fill="none" stroke="black" points="113.5,-336.05 113.5,-361.05 193.5,-361.05 193.5,-336.05 113.5,-336.05"/>
+<text text-anchor="start" x="129" y="-344.85" font-family="DejaVu Sans" font-size="14.00">BIGINT</text>
+<polygon fill="none" stroke="black" points="193.5,-336.05 193.5,-361.05 221.5,-361.05 221.5,-336.05 193.5,-336.05"/>
+<text text-anchor="start" x="198.5" y="-344.85" font-family="DejaVu Sans" font-size="14.00">FK</text>
+<polygon fill="none" stroke="black" points="18.5,-311.05 18.5,-336.05 113.5,-336.05 113.5,-311.05 18.5,-311.05"/>
+<text text-anchor="start" x="23.5" y="-319.85" font-family="DejaVu Sans" font-size="14.00">sebep</text>
+<polygon fill="none" stroke="black" points="113.5,-311.05 113.5,-336.05 193.5,-336.05 193.5,-311.05 113.5,-311.05"/>
+<text text-anchor="start" x="132" y="-319.85" font-family="DejaVu Sans" font-size="14.00">ENUM</text>
+<polygon fill="none" stroke="black" points="193.5,-311.05 193.5,-336.05 221.5,-336.05 221.5,-311.05 193.5,-311.05"/>
+<polygon fill="none" stroke="black" points="18.5,-286.05 18.5,-311.05 113.5,-311.05 113.5,-286.05 18.5,-286.05"/>
+<text text-anchor="start" x="23.5" y="-294.85" font-family="DejaVu Sans" font-size="14.00">aciklama</text>
+<polygon fill="none" stroke="black" points="113.5,-286.05 113.5,-311.05 193.5,-311.05 193.5,-286.05 113.5,-286.05"/>
+<text text-anchor="start" x="119.5" y="-294.85" font-family="DejaVu Sans" font-size="14.00">VARCHAR</text>
+<polygon fill="none" stroke="black" points="193.5,-286.05 193.5,-311.05 221.5,-311.05 221.5,-286.05 193.5,-286.05"/>
+<polygon fill="none" stroke="black" points="18.5,-261.05 18.5,-286.05 113.5,-286.05 113.5,-261.05 18.5,-261.05"/>
+<text text-anchor="start" x="23.5" y="-269.85" font-family="DejaVu Sans" font-size="14.00">olusturan</text>
+<polygon fill="none" stroke="black" points="113.5,-261.05 113.5,-286.05 193.5,-286.05 193.5,-261.05 113.5,-261.05"/>
+<text text-anchor="start" x="132" y="-269.85" font-family="DejaVu Sans" font-size="14.00">ENUM</text>
+<polygon fill="none" stroke="black" points="193.5,-261.05 193.5,-286.05 221.5,-286.05 221.5,-261.05 193.5,-261.05"/>
+<polygon fill="none" stroke="black" points="18.5,-236.05 18.5,-261.05 113.5,-261.05 113.5,-236.05 18.5,-236.05"/>
+<text text-anchor="start" x="23.5" y="-244.85" font-family="DejaVu Sans" font-size="14.00">tarih</text>
+<polygon fill="none" stroke="black" points="113.5,-236.05 113.5,-261.05 193.5,-261.05 193.5,-236.05 113.5,-236.05"/>
+<text text-anchor="start" x="118.5" y="-244.85" font-family="DejaVu Sans" font-size="14.00">DATETIME</text>
+<polygon fill="none" stroke="black" points="193.5,-236.05 193.5,-261.05 221.5,-261.05 221.5,-236.05 193.5,-236.05"/>
+<polygon fill="none" stroke="black" points="18.5,-211.05 18.5,-236.05 113.5,-236.05 113.5,-211.05 18.5,-211.05"/>
+<text text-anchor="start" x="23.5" y="-219.85" font-family="DejaVu Sans" font-size="14.00">durum</text>
+<polygon fill="none" stroke="black" points="113.5,-211.05 113.5,-236.05 193.5,-236.05 193.5,-211.05 113.5,-211.05"/>
+<text text-anchor="start" x="132" y="-219.85" font-family="DejaVu Sans" font-size="14.00">ENUM</text>
+<polygon fill="none" stroke="black" points="193.5,-211.05 193.5,-236.05 221.5,-236.05 221.5,-211.05 193.5,-211.05"/>
+<polygon fill="none" stroke="black" points="18.5,-186.05 18.5,-211.05 113.5,-211.05 113.5,-186.05 18.5,-186.05"/>
+<text text-anchor="start" x="23.5" y="-194.85" font-family="DejaVu Sans" font-size="14.00">tarama_id</text>
+<polygon fill="none" stroke="black" points="113.5,-186.05 113.5,-211.05 193.5,-211.05 193.5,-186.05 113.5,-186.05"/>
+<text text-anchor="start" x="129" y="-194.85" font-family="DejaVu Sans" font-size="14.00">BIGINT</text>
+<polygon fill="none" stroke="black" points="193.5,-186.05 193.5,-211.05 221.5,-211.05 221.5,-186.05 193.5,-186.05"/>
+<text text-anchor="start" x="198.5" y="-194.85" font-family="DejaVu Sans" font-size="14.00">FK</text>
+</g>
+<g id="edge18" class="edge">
+<title>tarama_istegi:e&#45;&gt;repo:w</title>
+<path fill="none" stroke="#4d685c" d="M114.5,-374.05C217,-374.05 203.55,-472.93 297,-515.05 402.61,-562.65 446.67,-518.08 553,-564.05 582.74,-576.9 581.95,-605.61 609.69,-609.59"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="609.86,-611.88 616.5,-610.05 610.17,-607.34 609.86,-611.88"/>
+</g>
+<g id="edge17" class="edge">
+<title>tarama_istegi:e&#45;&gt;proje:w</title>
+<path fill="none" stroke="#4d685c" d="M114.5,-399.05C291.51,-399.05 145.85,-137.17 297,-45.05 394.15,14.17 456.81,15.73 553,-45.05 601.77,-75.86 554.93,-160.11 604.47,-166.64"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="604.37,-168.92 611,-167.05 604.65,-164.37 604.37,-168.92"/>
+</g>
+<g id="edge19" class="edge">
+<title>tarama_istegi:e&#45;&gt;tarama:w</title>
+<path fill="none" stroke="#4d685c" d="M114.5,-198.05C208.07,-198.05 233.03,-192.32 323.38,-192.06"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="323.5,-194.33 330,-192.05 323.5,-189.78 323.5,-194.33"/>
+</g>
+<g id="node14" class="node">
+<title>degisiklik_gecmisi</title>
+<polygon fill="none" stroke="black" points="317.5,-367.05 317.5,-505.05 532.5,-505.05 532.5,-367.05 317.5,-367.05"/>
+<text text-anchor="middle" x="425" y="-489.85" font-family="DejaVu Sans" font-size="14.00">degisiklik_gecmisi</text>
+<polyline fill="none" stroke="black" points="317.5,-482.05 532.5,-482.05 "/>
+<text text-anchor="middle" x="425" y="-466.85" font-family="DejaVu Sans" font-size="14.00">degisiklik_id (PK)</text>
+<polyline fill="none" stroke="black" points="317.5,-459.05 532.5,-459.05 "/>
+<text text-anchor="middle" x="425" y="-443.85" font-family="DejaVu Sans" font-size="14.00">repo_id (FK)</text>
+<polyline fill="none" stroke="black" points="317.5,-436.05 532.5,-436.05 "/>
+<text text-anchor="middle" x="425" y="-420.85" font-family="DejaVu Sans" font-size="14.00">oneri_id (FK)</text>
+<polyline fill="none" stroke="black" points="317.5,-413.05 532.5,-413.05 "/>
+<text text-anchor="middle" x="425" y="-397.85" font-family="DejaVu Sans" font-size="14.00">alan, eski_deger, yeni_deger</text>
+<polyline fill="none" stroke="black" points="317.5,-390.05 532.5,-390.05 "/>
+<text text-anchor="middle" x="425" y="-374.85" font-family="DejaVu Sans" font-size="14.00">kaynak, tarih</text>
+</g>
+<g id="edge22" class="edge">
+<title>tarama_istegi:degisiklik_id&#45;&gt;degisiklik_gecmisi</title>
+<path fill="none" stroke="#4d685c" d="M17.5,-349.05C-7.5,-349.05 0.74,-443.95 18.5,-461.55 38.93,-481.8 197.97,-465.89 310.68,-451.68"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="311.2,-453.9 317.36,-450.83 310.62,-449.39 311.2,-453.9"/>
+</g>
+<g id="edge23" class="edge">
+<title>degisiklik_gecmisi&#45;&gt;repo:repo_id</title>
+<path fill="none" stroke="#4d685c" d="M532.64,-502.13C539.78,-507.89 546.64,-513.88 553,-520.05 586.35,-552.41 569.49,-604.42 609.56,-609.62"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="609.87,-611.92 616.5,-610.05 610.15,-607.38 609.87,-611.92"/>
+</g>
+<g id="node15" class="node">
+<title>katalog_kilit</title>
+<polygon fill="none" stroke="black" points="70.5,-1027.05 70.5,-1073.05 168.5,-1073.05 168.5,-1027.05 70.5,-1027.05"/>
+<text text-anchor="middle" x="119.5" y="-1057.85" font-family="DejaVu Sans" font-size="14.00">katalog_kilit</text>
+<polyline fill="none" stroke="black" points="70.5,-1050.05 168.5,-1050.05 "/>
+<text text-anchor="middle" x="119.5" y="-1034.85" font-family="DejaVu Sans" font-size="14.00">id (PK, 1)</text>
+</g>
+<g id="node16" class="node">
+<title>senkron_bag</title>
+<polygon fill="none" stroke="black" points="51,-726.55 51,-795.55 188,-795.55 188,-726.55 51,-726.55"/>
+<text text-anchor="middle" x="119.5" y="-780.35" font-family="DejaVu Sans" font-size="14.00">senkron_bag</text>
+<polyline fill="none" stroke="black" points="51,-772.55 188,-772.55 "/>
+<text text-anchor="middle" x="119.5" y="-757.35" font-family="DejaVu Sans" font-size="14.00">model_id (PK, FK)</text>
+<polyline fill="none" stroke="black" points="51,-749.55 188,-749.55 "/>
+<text text-anchor="middle" x="119.5" y="-734.35" font-family="DejaVu Sans" font-size="14.00">hedef_id (PK, FK)</text>
+</g>
+<g id="edge21" class="edge">
+<title>senkron_bag&#45;&gt;repo:repo_id</title>
+<path fill="none" stroke="#4d685c" d="M188.07,-738.46C220.81,-727.81 260.79,-715.23 297,-705.05 409.79,-673.31 443.09,-682.67 553,-642.05 580.44,-631.9 584.41,-613.11 609.93,-610.38"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="610.12,-612.65 616.5,-610.05 609.89,-608.1 610.12,-612.65"/>
+</g>
+<g id="edge20" class="edge">
+<title>senkron_bag&#45;&gt;model:repo_id</title>
+<path fill="none" stroke="#4d685c" d="M188.06,-778.4C205.84,-785.1 224.18,-794.1 239,-806.05 273.9,-834.16 252.26,-889.09 290.36,-894.6"/>
+<polygon fill="#4d685c" stroke="#4d685c" points="290.36,-896.88 297,-895.05 290.67,-892.34 290.36,-896.88"/>
+</g>
+</g>
+</svg>

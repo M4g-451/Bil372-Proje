@@ -1,0 +1,13 @@
+MySQL 8.0.41 · bilKabul · katalog_app oturumu
+
+SELECT CURRENT_ROLE();
+SELECT COUNT(*) FROM v_katalog;
+CURRENT_ROLE()
+`katalog_servisi`@`%`
+COUNT(*)
+5
+
+SELECT ad_soyad FROM kullanici LIMIT 1;
+SELECT * FROM kullanici_log LIMIT 1;
+ERROR 1143 (42000) at line 1: SELECT command denied to user 'katalog_app'@'localhost' for column 'ad_soyad' in table 'kullanici'
+ERROR 1142 (42000) at line 1: SELECT command denied to user 'katalog_app'@'localhost' for table 'kullanici_log'

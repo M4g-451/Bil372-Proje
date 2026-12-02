@@ -1,0 +1,18 @@
+EXPLAIN
+-> Sort: bulgu_sayisi DESC, b.sorun
+    -> Table scan on <temporary>
+        -> Aggregate using temporary table
+            -> Nested loop inner join  (cost=11044 rows=7486)
+                -> Filter: (son.sira = 1)  (cost=1.13..8424 rows=7486)
+                    -> Table scan on son  (cost=2.5..2.5 rows=0)
+                        -> Materialize CTE son  (cost=0..0 rows=0)
+                            -> Window aggregate: row_number() OVER (PARTITION BY p.proje_id ORDER BY t.bitis desc,t.tarama_id desc ) 
+                                -> Sort: p.proje_id, t.bitis DESC, t.tarama_id DESC
+                                    -> Stream results  (cost=103741 rows=74861)
+                                        -> Nested loop inner join  (cost=103741 rows=74861)
+                                            -> Filter: (t.bitis is not null)  (cost=25138 rows=224581)
+                                                -> Table scan on t  (cost=25138 rows=249535)
+                                            -> Filter: (p.kullanim_amaci = 'ticari')  (cost=0.25 rows=0.333)
+                                                -> Single-row index lookup on p using PRIMARY (proje_id=t.proje_id)  (cost=0.25 rows=1)
+                -> Index lookup on b using PRIMARY (tarama_id=son.tarama_id)  (cost=0.25 rows=1)
+

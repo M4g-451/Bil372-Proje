@@ -1,0 +1,62 @@
+Ortam · 2026-12-02 13:05
+  MySQL 8.0.46-0ubuntu0.24.04.5 · REPEATABLE-READ · libmyodbc9w.so 09.07.0000 · pyodbc 5.5.0 · Python 3.13.18
+
+[1] Şema, görünümler, tetikleyiciler
+PASS 22 tablo (20 temel + katalog_kilit + senkron_bag) · 22
+PASS v_katalog ve v_tarama_bulgusu · v_katalog, v_tarama_bulgusu
+PASS Yedi tetikleyici · dataset_id_sabit, dataset_tur, model_id_sabit, model_tur, repo_tur_sabit, soy_dongu, soy_uclari
+PASS Paneldeki SQLite şeması MySQL ile aynı sütunlarda · 24 nesne
+
+[2] Yabancı anahtar kuralları ve kısıtlar (denemeler ROLLBACK ile geri alınır)
+PASS Projede kullanılan repo silinemez (proje_repo RESTRICT)
+PASS Kullanılan lisans silinemez (repo → lisans RESTRICT)
+PASS Bulgunun sebep reposu silinemez (bulgu → repo RESTRICT)
+PASS Proje silinince tarama, bulgu ve istekleri CASCADE ile silinir
+PASS Yayıncı silinince repo kalır, yayinci_id SET NULL
+PASS Lisans kodu değişince repo ON UPDATE CASCADE ile güncellenir
+PASS Alternatif silinince bulgu kalır, alternatif SET NULL
+PASS risk_puani 0–100 (CHECK)
+PASS Soy döngüsü reddedilir
+PASS Dataset model alt türüne eklenemez
+PASS Repo türü değiştirilemez
+
+[3] katalog_servisi rolü · izin verilen ve reddedilen işlemler, GRANT ve REVOKE
+PASS Katalog görünümü okunur
+PASS Kullanıcının adı okunamaz (sütun yetkisi yok)
+PASS Kullanıcı logları okunamaz
+PASS Tarama geçmişi silinemez
+PASS Projenin amacı değiştirilemez
+PASS GRANT SELECT ON kullanici_log sonrası okunur
+PASS REVOKE sonrası yine reddedilir
+
+[4] Tarama akışı · Python → pyodbc → MySQL (katalog_servisi)
+PASS A → B → C: sonuç riskli, sebep C · demo/model-a → demo/model-b → demo/dataset-c
+PASS Alternatif önerisi
+PASS Bekleyen istek taramayla kapandı
+PASS Başka kullanıcı projeyi tarayamaz · Proje bulunamadı.
+PASS Başka kullanıcı sonucu göremez · Tarama bulunamadı.
+PASS C'nin izni değişince projeye yeniden tarama isteği açılır · 2
+PASS İzin bilinmiyor: sonuç dikkat, atıf listesinde C
+PASS İlk taramanın sonucu geçmişte riskli kalır
+PASS Kart eşitleme MySQL'de çalışır ve ikinci kez değişiklik üretmez
+
+[5] Transaction · sonuç ayrı bağlantıdan okunur
+PASS Kontrollü hata: tarama, bulgu, risk ve istek değişmedi · (2, 3, 'uygun', 3) · START TRANSACTION → ROLLBACK
+PASS Son isteği kapatırken MySQL hatası: bütün yazımlar geri alındı
+PASS Hatasız çalışmada COMMIT: dört değişiklik birlikte yazıldı · (3, 4, 'riskli', 0)
+
+[6] Panel işlemleri MySQL'de (katalog_servisi)
+PASS Panel durum
+PASS Panel tara
+PASS Panel katalog
+PASS Panel detay
+PASS Panel rapor 3-kisit · indeks_haric, indeks_acik
+PASS Panel rapor 5 · indeks_haric, indeks_acik
+
+[7] Q3, Q4, Q5 · elle hesaplanan küçük veri
+PASS Q3 MySQL sonucu elle hesaplananla aynı · [(201, 'kucuk/d1', 5), (202, 'kucuk/d2', 5)]
+PASS Q3-kisit MySQL sonucu elle hesaplananla aynı · [(201, 'kucuk/d1', 5)]
+PASS Q4 MySQL sonucu elle hesaplananla aynı · [('Küçük yayıncı 1', 5, 100.0)]
+PASS Q5 MySQL sonucu elle hesaplananla aynı · [('dataset_celiskisi', 6), ('atif_gerekli', 4), ('ticari_yasak', 1)]
+
+Sonuç: 44 PASS, 0 FAIL

@@ -1,0 +1,21 @@
+digraph EER {
+ graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep=0.55,ranksep=0.7];
+ node [fontname="DejaVu Sans",fontsize=11,shape=box,color="#246854"];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#51655c",dir=none];
+ repo[label="REPO\nrepo_id · ad · tür · sürüm"];
+ lisans[label="LİSANS\nkod · izinler · atıf"]; yay[label="YAYINCI\nid · ad · tür"]; gorev[label="GÖREV\nid · ad"];
+ model[label="MODEL\nparametre sayısı · mimari"]; ds[label="DATASET\nsatır sayısı · dil"];
+ isa[shape=triangle,label="d",width=.6]; ata[shape=diamond,label="türeme\nilişki türü"]; veri[shape=diamond,label="eğitimde kullanma"];
+ proje[label="PROJE\nproje_id",style=dashed]; tarama[label="TARAMA\nid · başlangıç · bitiş · sonuç"]; bulgu[label="BULGU\nkısmi anahtar: bulgu_no",peripheries=2]; bar[shape=diamond,label="içerir",peripheries=2];
+ lisans -> repo [label="1 lisans / repo\n0..N repo / lisans"]; yay->repo[label="0..1 yayıncı / repo\n0..N repo / yayıncı"];gorev->repo[label="0..1 görev / repo\n0..N repo / görev"];
+ repo->isa[label="tam ve ayrık"];isa->model;isa->ds;
+ model->ata[label="türeyen 0..N"];ata->model[label="ata 0..N"];model->veri[label="0..N"];veri->ds[label="0..N"];
+ proje->tarama[label="1 proje / tarama · 0..N tarama"];tarama->bar[label="0..N"];bar->bulgu[label="1"];
+ bulgu->repo[label="eklenen: 1\nkaynak: 0..1\nalternatif: 0..1\nher rol için 0..N bulgu / repo",constraint=false];
+
+ proje -> repo [label="kullanır · 0..N / 0..N",constraint=false];
+ deg[label="DEĞİŞİKLİK",style=dashed]; istek[label="TARAMA İSTEĞİ",style=dashed];
+ repo -> deg[label="1 repo / değişiklik\n0..N değişiklik / repo"];
+ repo -> istek[label="1 repo / istek\n0..N istek / repo"];
+ deg -> istek[label="0..1 değişiklik / istek\n0..N istek / değişiklik"]; proje -> istek[label="1 proje / istek\n0..N istek / proje"]; istek -> tarama[label="0..1 tarama / istek\n0..N istek / tarama"];
+}

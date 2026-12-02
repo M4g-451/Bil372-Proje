@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="1127pt" height="764pt"
+ viewBox="0.00 0.00 1127.20 764.08" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 742.48)">
+<title>EER</title>
+<polygon fill="white" stroke="transparent" points="-21.6,21.6 -21.6,-742.48 1105.6,-742.48 1105.6,21.6 -21.6,21.6"/>
+<g id="node1" class="node">
+<title>repo</title>
+<polygon fill="none" stroke="#246854" points="598,-614.88 444,-614.88 444,-578.88 598,-578.88 598,-614.88"/>
+<text text-anchor="middle" x="521" y="-600.08" font-family="DejaVu Sans" font-size="11.00">REPO</text>
+<text text-anchor="middle" x="521" y="-588.08" font-family="DejaVu Sans" font-size="11.00">repo_id · ad · tür · sürüm</text>
+</g>
+<g id="node7" class="node">
+<title>isa</title>
+<polygon fill="none" stroke="#246854" points="415,-508.88 387.18,-478.88 442.82,-478.88 415,-508.88"/>
+<text text-anchor="middle" x="415" y="-486.08" font-family="DejaVu Sans" font-size="11.00">d</text>
+</g>
+<g id="edge4" class="edge">
+<title>repo&#45;&gt;isa</title>
+<path fill="none" stroke="#51655c" d="M482.69,-578.7C470.9,-572.13 458.53,-563.79 449,-553.88 434.96,-539.27 425.13,-517.72 419.77,-503.74"/>
+<text text-anchor="middle" x="477.5" y="-541.68" font-family="DejaVu Sans" font-size="9.00">tam ve ayrık</text>
+</g>
+<g id="node14" class="node">
+<title>deg</title>
+<polygon fill="none" stroke="#246854" stroke-dasharray="5,2" points="559.5,-506.88 482.5,-506.88 482.5,-470.88 559.5,-470.88 559.5,-506.88"/>
+<text text-anchor="middle" x="521" y="-486.08" font-family="DejaVu Sans" font-size="11.00">DEĞİŞİKLİK</text>
+</g>
+<g id="edge16" class="edge">
+<title>repo&#45;&gt;deg</title>
+<path fill="none" stroke="#51655c" d="M519,-578.74C518.2,-571.14 517.39,-562.07 517,-553.88 516.24,-537.98 517.58,-519.87 518.91,-506.98"/>
+<text text-anchor="middle" x="563.5" y="-546.68" font-family="DejaVu Sans" font-size="9.00">1 repo / değişiklik</text>
+<text text-anchor="middle" x="563.5" y="-536.68" font-family="DejaVu Sans" font-size="9.00">0..N değişiklik / repo</text>
+</g>
+<g id="node15" class="node">
+<title>istek</title>
+<polygon fill="none" stroke="#246854" stroke-dasharray="5,2" points="705.5,-398.88 604.5,-398.88 604.5,-362.88 705.5,-362.88 705.5,-398.88"/>
+<text text-anchor="middle" x="655" y="-378.08" font-family="DejaVu Sans" font-size="11.00">TARAMA İSTEĞİ</text>
+</g>
+<g id="edge17" class="edge">
+<title>repo&#45;&gt;istek</title>
+<path fill="none" stroke="#51655c" d="M582.44,-578.71C595.06,-572.67 607.17,-564.6 616,-553.88 653.85,-507.9 656.7,-432.5 655.88,-398.93"/>
+<text text-anchor="middle" x="686.5" y="-491.68" font-family="DejaVu Sans" font-size="9.00">1 repo / istek</text>
+<text text-anchor="middle" x="686.5" y="-481.68" font-family="DejaVu Sans" font-size="9.00">0..N istek / repo</text>
+</g>
+<g id="node2" class="node">
+<title>lisans</title>
+<polygon fill="none" stroke="#246854" points="442,-720.88 332,-720.88 332,-684.88 442,-684.88 442,-720.88"/>
+<text text-anchor="middle" x="387" y="-706.08" font-family="DejaVu Sans" font-size="11.00">LİSANS</text>
+<text text-anchor="middle" x="387" y="-694.08" font-family="DejaVu Sans" font-size="11.00">kod · izinler · atıf</text>
+</g>
+<g id="edge1" class="edge">
+<title>lisans&#45;&gt;repo</title>
+<path fill="none" stroke="#51655c" d="M395.27,-684.72C402.56,-671.08 414.31,-652.3 429,-639.88 441.07,-629.68 456.02,-621.46 470.34,-615.09"/>
+<text text-anchor="middle" x="467" y="-652.68" font-family="DejaVu Sans" font-size="9.00">1 lisans / repo</text>
+<text text-anchor="middle" x="467" y="-642.68" font-family="DejaVu Sans" font-size="9.00">0..N repo / lisans</text>
+</g>
+<g id="node3" class="node">
+<title>yay</title>
+<polygon fill="none" stroke="#246854" points="560,-720.88 482,-720.88 482,-684.88 560,-684.88 560,-720.88"/>
+<text text-anchor="middle" x="521" y="-706.08" font-family="DejaVu Sans" font-size="11.00">YAYINCI</text>
+<text text-anchor="middle" x="521" y="-694.08" font-family="DejaVu Sans" font-size="11.00">id · ad · tür</text>
+</g>
+<g id="edge2" class="edge">
+<title>yay&#45;&gt;repo</title>
+<path fill="none" stroke="#51655c" d="M518.5,-684.75C517.5,-677.15 516.49,-668.09 516,-659.88 515.47,-651 515.47,-648.75 516,-639.88 516.49,-631.67 517.5,-622.6 518.5,-615"/>
+<text text-anchor="middle" x="557.5" y="-652.68" font-family="DejaVu Sans" font-size="9.00">0..1 yayıncı / repo</text>
+<text text-anchor="middle" x="557.5" y="-642.68" font-family="DejaVu Sans" font-size="9.00">0..N repo / yayıncı</text>
+</g>
+<g id="node4" class="node">
+<title>gorev</title>
+<polygon fill="none" stroke="#246854" points="677,-720.88 621,-720.88 621,-684.88 677,-684.88 677,-720.88"/>
+<text text-anchor="middle" x="649" y="-706.08" font-family="DejaVu Sans" font-size="11.00">GÖREV</text>
+<text text-anchor="middle" x="649" y="-694.08" font-family="DejaVu Sans" font-size="11.00">id · ad</text>
+</g>
+<g id="edge3" class="edge">
+<title>gorev&#45;&gt;repo</title>
+<path fill="none" stroke="#51655c" d="M640.03,-684.87C632.22,-671.33 619.83,-652.59 605,-639.88 593.36,-629.9 578.95,-621.59 565.36,-615.07"/>
+<text text-anchor="middle" x="661.5" y="-652.68" font-family="DejaVu Sans" font-size="9.00">0..1 görev / repo</text>
+<text text-anchor="middle" x="661.5" y="-642.68" font-family="DejaVu Sans" font-size="9.00">0..N repo / görev</text>
+</g>
+<g id="node5" class="node">
+<title>model</title>
+<polygon fill="none" stroke="#246854" points="304.5,-398.88 145.5,-398.88 145.5,-362.88 304.5,-362.88 304.5,-398.88"/>
+<text text-anchor="middle" x="225" y="-384.08" font-family="DejaVu Sans" font-size="11.00">MODEL</text>
+<text text-anchor="middle" x="225" y="-372.08" font-family="DejaVu Sans" font-size="11.00">parametre sayısı · mimari</text>
+</g>
+<g id="node8" class="node">
+<title>ata</title>
+<polygon fill="none" stroke="#246854" points="67,-272.88 0,-240.88 67,-208.88 134,-240.88 67,-272.88"/>
+<text text-anchor="middle" x="67" y="-244.08" font-family="DejaVu Sans" font-size="11.00">türeme</text>
+<text text-anchor="middle" x="67" y="-232.08" font-family="DejaVu Sans" font-size="11.00">ilişki türü</text>
+</g>
+<g id="edge7" class="edge">
+<title>model&#45;&gt;ata</title>
+<path fill="none" stroke="#51655c" d="M145.2,-367.23C112.51,-360.29 79.98,-350.51 70,-337.88 55.01,-318.91 56.04,-290.63 59.75,-269.67"/>
+<text text-anchor="middle" x="99" y="-315.68" font-family="DejaVu Sans" font-size="9.00">türeyen 0..N</text>
+</g>
+<g id="node9" class="node">
+<title>veri</title>
+<polygon fill="none" stroke="#246854" points="274,-258.88 173.8,-240.88 274,-222.88 374.2,-240.88 274,-258.88"/>
+<text text-anchor="middle" x="274" y="-238.08" font-family="DejaVu Sans" font-size="11.00">eğitimde kullanma</text>
+</g>
+<g id="edge9" class="edge">
+<title>model&#45;&gt;veri</title>
+<path fill="none" stroke="#51655c" d="M231.11,-362.68C240.65,-335.8 258.97,-284.21 268.27,-258.01"/>
+<text text-anchor="middle" x="263.5" y="-315.68" font-family="DejaVu Sans" font-size="9.00">0..N</text>
+</g>
+<g id="node6" class="node">
+<title>ds</title>
+<polygon fill="none" stroke="#246854" points="434.5,-144.44 333.5,-144.44 333.5,-108.44 434.5,-108.44 434.5,-144.44"/>
+<text text-anchor="middle" x="384" y="-129.64" font-family="DejaVu Sans" font-size="11.00">DATASET</text>
+<text text-anchor="middle" x="384" y="-117.64" font-family="DejaVu Sans" font-size="11.00">satır sayısı · dil</text>
+</g>
+<g id="edge5" class="edge">
+<title>isa&#45;&gt;model</title>
+<path fill="none" stroke="#51655c" d="M398.8,-478.84C367.12,-461.17 296.51,-421.77 255.71,-399.01"/>
+</g>
+<g id="edge6" class="edge">
+<title>isa&#45;&gt;ds</title>
+<path fill="none" stroke="#51655c" d="M414.47,-478.71C412.4,-443.66 404.48,-314.74 394,-208.88 391.8,-186.62 388.54,-161.03 386.34,-144.57"/>
+</g>
+<g id="edge8" class="edge">
+<title>ata&#45;&gt;model</title>
+<path fill="none" stroke="#51655c" d="M91.06,-261.62C103.9,-272.25 119.92,-285.66 134,-297.88 159.38,-319.9 188.09,-345.98 206.36,-362.71"/>
+<text text-anchor="middle" x="195.5" y="-315.68" font-family="DejaVu Sans" font-size="9.00">ata 0..N</text>
+</g>
+<g id="edge10" class="edge">
+<title>veri&#45;&gt;ds</title>
+<path fill="none" stroke="#51655c" d="M288.38,-225.18C308.65,-204.46 345.54,-166.75 367.09,-144.72"/>
+<text text-anchor="middle" x="345.5" y="-176.68" font-family="DejaVu Sans" font-size="9.00">0..N</text>
+</g>
+<g id="node10" class="node">
+<title>proje</title>
+<polygon fill="none" stroke="#246854" stroke-dasharray="5,2" points="825.5,-506.88 766.5,-506.88 766.5,-470.88 825.5,-470.88 825.5,-506.88"/>
+<text text-anchor="middle" x="796" y="-492.08" font-family="DejaVu Sans" font-size="11.00">PROJE</text>
+<text text-anchor="middle" x="796" y="-480.08" font-family="DejaVu Sans" font-size="11.00">proje_id</text>
+</g>
+<g id="edge15" class="edge">
+<title>proje&#45;&gt;repo</title>
+<path fill="none" stroke="#51655c" d="M767.23,-506.88C742.59,-520.91 705.83,-540.61 672,-553.88 647.05,-563.67 618.94,-572.14 593.81,-578.86"/>
+<text text-anchor="middle" x="758.5" y="-541.68" font-family="DejaVu Sans" font-size="9.00">kullanır · 0..N / 0..N</text>
+</g>
+<g id="node11" class="node">
+<title>tarama</title>
+<polygon fill="none" stroke="#246854" points="828.5,-258.88 661.5,-258.88 661.5,-222.88 828.5,-222.88 828.5,-258.88"/>
+<text text-anchor="middle" x="745" y="-244.08" font-family="DejaVu Sans" font-size="11.00">TARAMA</text>
+<text text-anchor="middle" x="745" y="-232.08" font-family="DejaVu Sans" font-size="11.00">id · başlangıç · bitiş · sonuç</text>
+</g>
+<g id="edge11" class="edge">
+<title>proje&#45;&gt;tarama</title>
+<path fill="none" stroke="#51655c" d="M797.74,-470.78C800.58,-436.76 803.98,-358.67 783,-297.88 778.09,-283.66 768.59,-269.66 760.32,-259.22"/>
+<text text-anchor="middle" x="867" y="-378.68" font-family="DejaVu Sans" font-size="9.00">1 proje / tarama · 0..N tarama</text>
+</g>
+<g id="edge19" class="edge">
+<title>proje&#45;&gt;istek</title>
+<path fill="none" stroke="#51655c" d="M766.39,-478.26C746.77,-470.91 721.2,-459.4 702,-443.88 686.46,-431.31 673.18,-412.55 664.74,-398.96"/>
+<text text-anchor="middle" x="739.5" y="-436.68" font-family="DejaVu Sans" font-size="9.00">1 proje / istek</text>
+<text text-anchor="middle" x="739.5" y="-426.68" font-family="DejaVu Sans" font-size="9.00">0..N istek / proje</text>
+</g>
+<g id="node13" class="node">
+<title>bar</title>
+<polygon fill="none" stroke="#246854" points="745,-144.39 707.46,-126.44 745,-108.49 782.54,-126.44 745,-144.39"/>
+<polygon fill="none" stroke="#246854" points="745,-148.82 698.21,-126.44 745,-104.06 791.79,-126.44 745,-148.82"/>
+<text text-anchor="middle" x="745" y="-123.64" font-family="DejaVu Sans" font-size="11.00">içerir</text>
+</g>
+<g id="edge12" class="edge">
+<title>tarama&#45;&gt;bar</title>
+<path fill="none" stroke="#51655c" d="M745,-222.8C745,-203.02 745,-170.4 745,-148.92"/>
+<text text-anchor="middle" x="754.5" y="-176.68" font-family="DejaVu Sans" font-size="9.00">0..N</text>
+</g>
+<g id="node12" class="node">
+<title>bulgu</title>
+<polygon fill="none" stroke="#246854" points="819,-40 671,-40 671,-4 819,-4 819,-40"/>
+<polygon fill="none" stroke="#246854" points="823,-44 667,-44 667,0 823,0 823,-44"/>
+<text text-anchor="middle" x="745" y="-25.2" font-family="DejaVu Sans" font-size="11.00">BULGU</text>
+<text text-anchor="middle" x="745" y="-13.2" font-family="DejaVu Sans" font-size="11.00">kısmi anahtar: bulgu_no</text>
+</g>
+<g id="edge14" class="edge">
+<title>bulgu&#45;&gt;repo</title>
+<path fill="none" stroke="#51655c" d="M770.93,-44.06C836.04,-99.67 997.6,-255.98 945,-398.88 913.74,-483.79 892.23,-510.17 813,-553.88 777.12,-573.67 672.03,-585.13 598.26,-590.94"/>
+<text text-anchor="middle" x="1019.5" y="-330.68" font-family="DejaVu Sans" font-size="9.00">eklenen: 1</text>
+<text text-anchor="middle" x="1019.5" y="-320.68" font-family="DejaVu Sans" font-size="9.00">kaynak: 0..1</text>
+<text text-anchor="middle" x="1019.5" y="-310.68" font-family="DejaVu Sans" font-size="9.00">alternatif: 0..1</text>
+<text text-anchor="middle" x="1019.5" y="-300.68" font-family="DejaVu Sans" font-size="9.00">her rol için 0..N bulgu / repo</text>
+</g>
+<g id="edge13" class="edge">
+<title>bar&#45;&gt;bulgu</title>
+<path fill="none" stroke="#51655c" d="M745,-103.71C745,-86.21 745,-61.74 745,-44.34"/>
+<text text-anchor="middle" x="748.5" y="-71.8" font-family="DejaVu Sans" font-size="9.00">1</text>
+</g>
+<g id="edge18" class="edge">
+<title>deg&#45;&gt;istek</title>
+<path fill="none" stroke="#51655c" d="M513.92,-470.67C509.42,-456.7 506.1,-437.21 516,-423.88 536.21,-396.65 573.56,-386.44 604.45,-382.88"/>
+<text text-anchor="middle" x="563" y="-436.68" font-family="DejaVu Sans" font-size="9.00">0..1 değişiklik / istek</text>
+<text text-anchor="middle" x="563" y="-426.68" font-family="DejaVu Sans" font-size="9.00">0..N istek / değişiklik</text>
+</g>
+<g id="edge20" class="edge">
+<title>istek&#45;&gt;tarama</title>
+<path fill="none" stroke="#51655c" d="M660.83,-362.69C667.11,-345.47 678.08,-318.63 692,-297.88 701.62,-283.54 715,-269.43 725.91,-258.96"/>
+<text text-anchor="middle" x="734.5" y="-320.68" font-family="DejaVu Sans" font-size="9.00">0..1 tarama / istek</text>
+<text text-anchor="middle" x="734.5" y="-310.68" font-family="DejaVu Sans" font-size="9.00">0..N istek / tarama</text>
+</g>
+</g>
+</svg>
