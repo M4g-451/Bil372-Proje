@@ -53,7 +53,7 @@ Tarama tamamlama, öneri onayı ve lisans değişikliği gibi birden fazla tablo
 
 ## Veritabanı tasarımı
 
-Tablolar `sql/tablolar.sql` dosyasında, dosya çalıştırılınca veritabanı ve 20 tablo oluşuyor.
+Tablolar `tablolar.sql` dosyasında, dosya çalıştırılınca veritabanı ve 20 tablo oluşuyor.
 
 | Grup | Tablolar |
 | --- | --- |
@@ -306,4 +306,18 @@ PK birincil anahtar, FK yabancı anahtar. Parantez içinde silme kuralı yazıyo
 
 ## Kurulum
 
-MySQL 8 gerekiyor. `sql/tablolar.sql` dosyasını MySQL Workbench'te açıp çalıştırmak yeterli.
+MySQL 8 gerekiyor. `tablolar.sql` dosyasını MySQL Workbench'te açıp çalıştırmak yeterli.
+
+## Güncel durum (Aralık 2026)
+
+Uygulama Python ile yazılıyor, MySQL 8'e ODBC ile (pyodbc ve MySQL Connector/ODBC) bağlanıyor. Depoda şu an katalog ve lisans taraması kısmı var. Kullanıcı ve proje yönetimi kısmı ayrıca eklenecek, sonra ikisi aynı uygulamada birleşecek.
+
+| Klasör | İçerik |
+| --- | --- |
+| `python/katalog/` | Katalog, soy ağacı, Hugging Face senkronu ve lisans taraması |
+| `python/mysql/` | `tablolar.sql`'in aynısı, katalog eklemeleri (görünümler, tetikleyiciler), demo verisi, indeks ve katalog servis rolü |
+| `python/sql/` | Q3, Q4, Q5 ve indeks deneyi için filtreli Q3 |
+| `python/tools/` | MySQL kurulumu, toplu yükleme ve ölçüm, MySQL'de kabul denemeleri |
+| `python/docs/` | Rapor bölümü, diyagramlar, eski ve yeni ölçümler |
+
+Kurulum gerektirmeden denemek için `cd python` ve `python panel.py` yeterli, SQLite ile açılıyor. Testler `python -m unittest test_katalog test_sorgular` ile çalışıyor. MySQL kurulumu ve ölçüm komutları `python/README.md` içinde.
