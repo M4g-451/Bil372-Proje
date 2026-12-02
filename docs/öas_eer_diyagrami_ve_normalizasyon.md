@@ -1,13 +1,13 @@
-# BIL372 — EER Diyagramları ve Normalizasyon Analizi (`bilProje`)
+# BIL372 (ÖAS) — EER Diyagramları ve Normalizasyon Analizi (`bilProje`)
 
-Bu belge, ortak `tablolar.sql` şemasına (%100 birebir) uygun olarak klasik **Chen / Elmasri-Navathe EER notasyonunda** (varlıklar dikdörtgen, ilişkiler baklava kutusu, alt sınıflar daire, uçlarda şekil olmadan yalnızca `1`, `N`, `M`) hazırlanmıştır.
+Bu belge, ÖAS sorumluluk alanı için ortak `tablolar.sql` şemasına (%100 birebir) uygun olarak klasik **Chen / Elmasri-Navathe EER notasyonunda** (varlıklar dikdörtgen, ilişkiler baklava kutusu, alt sınıflar daire, uçlarda şekil olmadan yalnızca `1`, `N`, `M`) hazırlanmıştır.
 
 > [!TIP]
-> Word/PDF raporuna yüksek çözünürlüklü PNG/SVG olarak eklemek için aşağıdaki `mermaid` kodlarını [mermaid.live](https://mermaid.live) veya **draw.io** (`Arrange → Insert → Advanced → Mermaid`) üzerinden dışa aktarabilirsin.
+> Word/PDF raporuna yüksek çözünürlüklü PNG/SVG olarak eklemek için aşağıdaki `mermaid` kodlarını [mermaid.live](https://mermaid.live) veya **draw.io** (`Arrange → Insert → Advanced → Mermaid`) üzerinden dışa aktarabilirsiniz.
 
 ---
 
-## 1. Senin Kısmın: Kullanıcı, Abonelik, Proje ve Moderasyon EER Diyagramı
+## 1. ÖAS Bölümü: Kullanıcı, Abonelik, Proje ve Moderasyon EER Diyagramı
 
 ```mermaid
 flowchart TD
@@ -162,7 +162,7 @@ flowchart TD
 
 ---
 
-## 3. Anahtarlar ve Normalizasyon Özeti (Senin Kısmın — 3NF / BCNF)
+## 3. Anahtarlar ve Normalizasyon Özeti (ÖAS — 3NF / BCNF)
 
 | Tablo | Birincil Anahtar (PK) | Aday / Tekil Anahtar | Fonksiyonel Bağımlılıklar | Normal Form |
 |---|---|---|---|---|

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- BIL372 Veritabanı Yönetim Sistemleri Dönem Projesi
--- Dosya: sql/03_views.sql (bilProje şemasına %100 uyumlu View'lar)
+-- Dosya: sql/öas_03_views.sql (ÖAS — bilProje View'ları)
 -- ============================================================================
 
 USE bilProje;

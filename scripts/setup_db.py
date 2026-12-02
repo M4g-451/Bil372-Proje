@@ -24,10 +24,10 @@ load_dotenv(ROOT_DIR / ".env")
 
 SQL_PATHS = [
     ROOT_DIR / "tablolar.sql",
-    SQL_DIR / "02_triggers.sql",
-    SQL_DIR / "03_views.sql",
-    SQL_DIR / "04_stored_procedures.sql",
-    SQL_DIR / "05_roles_grants.sql",
+    SQL_DIR / "öas_02_triggers.sql",
+    SQL_DIR / "öas_03_views.sql",
+    SQL_DIR / "öas_04_stored_procedures.sql",
+    SQL_DIR / "öas_05_roles_grants.sql",
 ]
 
 

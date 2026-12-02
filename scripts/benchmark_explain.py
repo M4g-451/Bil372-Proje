@@ -226,9 +226,9 @@ def main() -> None:
         print(f"Sorgu 2: {q2_no_ms:.2f} ms -> {q2_idx_ms:.2f} ms ({q2_no_ms / max(q2_idx_ms, 0.01):.2f}x)")
 
         DOCS_DIR.mkdir(parents=True, exist_ok=True)
-        report_path = DOCS_DIR / "indeks_performans_raporu.md"
+        report_path = DOCS_DIR / "öas_indeks_performans_raporu.md"
         report_path.write_text(
-            f"""# BIL372 İndeks Performans Karşılaştırma Raporu (`bilProje`)
+            f"""# BIL372 (ÖAS) — İndeks Performans Karşılaştırma Raporu (`bilProje`)
 
 - **Ölçüm Tarihi:** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
 - **`kullanici_log` Satır Sayısı:** {log_count:,}

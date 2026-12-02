@@ -1,6 +1,6 @@
 -- ============================================================================
 -- BIL372 Veritabanı Yönetim Sistemleri Dönem Projesi
--- Dosya: sql/05_roles_grants.sql (Roller, Yetkiler ve Demo DB Kullanıcıları)
+-- Dosya: sql/öas_05_roles_grants.sql (ÖAS — Roller, Yetkiler ve Demo DB Kullanıcıları)
 -- ============================================================================
 
 USE bilProje;

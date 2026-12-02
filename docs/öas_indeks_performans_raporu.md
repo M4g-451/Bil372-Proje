@@ -1,4 +1,4 @@
-# BIL372 İndeks Performans Karşılaştırma Raporu (`bilProje`)
+# BIL372 (ÖAS) — İndeks Performans Karşılaştırma Raporu (`bilProje`)
 
 - **Ölçüm Tarihi:** 2026-11-29 20:57:22
 - **`kullanici_log` Satır Sayısı:** 300,000

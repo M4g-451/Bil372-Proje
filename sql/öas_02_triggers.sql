@@ -1,6 +1,6 @@
 -- ============================================================================
 -- BIL372 Veritabanı Yönetim Sistemleri Dönem Projesi
--- Dosya: sql/02_triggers.sql (bilProje şemasına %100 uyumlu Trigger'lar)
+-- Dosya: sql/öas_02_triggers.sql (ÖAS — bilProje Trigger'ları)
 -- ============================================================================
 
 USE bilProje;

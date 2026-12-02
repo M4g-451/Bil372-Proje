@@ -1,6 +1,6 @@
 -- ============================================================================
 -- BIL372 Veritabanı Yönetim Sistemleri Dönem Projesi
--- Dosya: sql/06_analitik_sorgular.sql (İlk 2 Karmaşık Analitik Sorgu - bilProje)
+-- Dosya: sql/öas_06_analitik_sorgular.sql (ÖAS — İlk 2 Karmaşık Analitik Sorgu)
 -- Gereksinimler: En az 3 tablo JOIN + Subquery + GROUP BY / HAVING + Window Function
 -- ============================================================================
 

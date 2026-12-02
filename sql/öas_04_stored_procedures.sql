@@ -1,6 +1,6 @@
 -- ============================================================================
 -- BIL372 Veritabanı Yönetim Sistemleri Dönem Projesi
--- Dosya: sql/04_stored_procedures.sql (bilProje için Transaction Güvenli SP'ler)
+-- Dosya: sql/öas_04_stored_procedures.sql (ÖAS — bilProje Transaction Güvenli SP'ler)
 -- Not: pyodbc üzerinden CALL sp_... ile doğrudan çağrılır (ORM kullanılmaz).
 -- ============================================================================
 

@@ -1,6 +1,6 @@
 # Yapay zekâ modelleri için lisans kontrol sistemi
 
-BİL372 · Veritabanı Yönetim Sistemleri · Kullanıcı, abonelik, proje ve moderasyon
+BİL372 · Veritabanı Yönetim Sistemleri · ÖAS — Kullanıcı, abonelik, proje ve moderasyon
 
 ## 1. Problem ve kapsam
 
@@ -25,7 +25,7 @@ Bu bölüm, B2C kullanıcıların (öğrenciler, bağımsız geliştiriciler ve 
 
 ## 3. EER modelinden tablolara
 
-Kullanıcı, abonelik, proje ve moderasyon tasarımı ortak `tablolar.sql` şemasıyla birebir uyumludur (diyagramlar `docs/eer_diyagrami_ve_normalizasyon.md` içindedir):
+Kullanıcı, abonelik, proje ve moderasyon tasarımı ortak `tablolar.sql` şemasıyla birebir uyumludur (diyagramlar `docs/öas_eer_diyagrami_ve_normalizasyon.md` içindedir):
 
 - **Alt sınıf / Özelleşme (Partial Specialization):** Her moderatör aynı zamanda bir kullanıcıdır (`moderator.kullanici_id` hem PK hem FK’dir ve `kullanici` tablosuna `ON DELETE CASCADE` ile bağlıdır). Her kullanıcı moderatör olmadığı için `uzmanlik` ve `atanma_tarihi` alanları `kullanici` tablosunda boş (`NULL`) bırakılmak yerine alt sınıf tablosuna ayrılmıştır.
 - **Çoktan çoğa ilişkisel varlıklar:** Bir kullanıcı aynı paketi farklı tarihlerde yeniden alabileceği için `abonelik` tablosunun birincil anahtarı `(kullanici_id, paket_id, baslangic)` üçlüsüdür. Bir projede kullanılan model ve veri kümeleri `proje_repo(proje_id, repo_id)` ile tutulur; aynı reponun aynı projeye iki kez eklenmesi doğrudan birincil anahtarla engellenir.
@@ -62,10 +62,10 @@ Kullanıcı, abonelik, proje ve moderasyon tasarımı ortak `tablolar.sql` şema
 | `RESTRICT` | Aboneliklerde kullanılan bir paket veya projelerde kullanılan bir repo doğrudan silinemez; tarihsel veri tutarlılığı korunur. |
 | `SET NULL` | Öneriyi gönderen kullanıcı veya kararı veren moderatör silinse bile öneri ve değişiklik geçmişi kaydı korunur, yalnızca ilgili kimlik sütunu boşalır. |
 | `CHECK` kısıtları | `paket.aylik_fiyat >= 0`, `paket.proje_limiti IS NULL OR proje_limiti > 0` ve `abonelik.bitis IS NULL OR bitis > baslangic` kısıtları veritabanı düzeyinde zorlanır. |
-| Tetikleyiciler (`sql/02_triggers.sql`) | `trg_yeni_kullanici_ucretsiz_paket`, `trg_tek_aktif_abonelik` (+ UPDATE koruması), `trg_proje_limit_kontrol` (`SQLSTATE '45000'`), `trg_proje_amac_degisimi`. |
-| Görünümler (`sql/03_views.sql`) | `vw_kullanici_proje_ozeti` (aktif paket, limit, mevcut proje, ek hizmetle gelen otomatik tarama) ve `vw_moderator_oneri_kuyrugu` (`durum = 'bekliyor'` öneriler). |
-| Saklı yordamlar (`sql/04_stored_procedures.sql`) | `sp_kullanici_kayit`, `sp_paket_satin_al`, `sp_proje_olustur`, `sp_projeye_repo_ekle`, `sp_oneri_degerlendir` — her biri `START TRANSACTION` / `COMMIT` ve `EXIT HANDLER FOR SQLEXCEPTION` ile `ROLLBACK` içerir. |
-| Roller ve yetkiler (`sql/05_roles_grants.sql`) | En az yetki ilkesiyle `rol_kullanici`, `rol_moderator` ve `rol_admin` rolleri ile bunlara atanmış `app_kullanici`, `app_moderator`, `app_admin` veritabanı hesapları tanımlanmıştır. |
+| Tetikleyiciler (`sql/öas_02_triggers.sql`) | `trg_yeni_kullanici_ucretsiz_paket`, `trg_tek_aktif_abonelik` (+ UPDATE koruması), `trg_proje_limit_kontrol` (`SQLSTATE '45000'`), `trg_proje_amac_degisimi`. |
+| Görünümler (`sql/öas_03_views.sql`) | `vw_kullanici_proje_ozeti` (aktif paket, limit, mevcut proje, ek hizmetle gelen otomatik tarama) ve `vw_moderator_oneri_kuyrugu` (`durum = 'bekliyor'` öneriler). |
+| Saklı yordamlar (`sql/öas_04_stored_procedures.sql`) | `sp_kullanici_kayit`, `sp_paket_satin_al`, `sp_proje_olustur`, `sp_projeye_repo_ekle`, `sp_oneri_degerlendir` — her biri `START TRANSACTION` / `COMMIT` ve `EXIT HANDLER FOR SQLEXCEPTION` ile `ROLLBACK` içerir. |
+| Roller ve yetkiler (`sql/öas_05_roles_grants.sql`) | En az yetki ilkesiyle `rol_kullanici`, `rol_moderator` ve `rol_admin` rolleri ile bunlara atanmış `app_kullanici`, `app_moderator`, `app_admin` veritabanı hesapları tanımlanmıştır. |
 
 # Uygulama ve veri yükleme
 
@@ -80,16 +80,16 @@ Uygulama Python (Flask) ile **3 katmanlı mimari** olarak geliştirilmiştir ve 
 
 # Sorgular ve indeks deneyi
 
-**1. Proje kullanımı ve kullanıcı hareketleri analizi (`sql/06_analitik_sorgular.sql` — Sorgu 1).** Beş tabloyu (`kullanici`, `proje`, `proje_repo`, `repo`, `kullanici_log`) birleştirir. Son 180 günde `tarama_baslatma`, `projeye_ekle` veya `repo_goruntule` işlemi yapmış kullanıcıların projelerinde kullandıkları benzersiz repo ve ilgili log sayılarını kullanım amacına göre gruplar; `HAVING` içindeki alt sorgu ile ortalama kullanıcı aktivitesinin belirli eşiğinin üzerinde kalanları süzer ve `RANK() OVER (...)` ile `SUM(...) OVER (...)` pencere fonksiyonlarıyla her kullanım amacı grubu içindeki aktivite sırasını ve toplam payını hesaplar.
+**1. Proje kullanımı ve kullanıcı hareketleri analizi (`sql/öas_06_analitik_sorgular.sql` — Sorgu 1).** Beş tabloyu (`kullanici`, `proje`, `proje_repo`, `repo`, `kullanici_log`) birleştirir. Son 180 günde `tarama_baslatma`, `projeye_ekle` veya `repo_goruntule` işlemi yapmış kullanıcıların projelerinde kullandıkları benzersiz repo ve ilgili log sayılarını kullanım amacına göre gruplar; `HAVING` içindeki alt sorgu ile ortalama kullanıcı aktivitesinin belirli eşiğinin üzerinde kalanları süzer ve `RANK() OVER (...)` ile `SUM(...) OVER (...)` pencere fonksiyonlarıyla her kullanım amacı grubu içindeki aktivite sırasını ve toplam payını hesaplar.
 
-**2. Bekleyen tarama istekleri ve abonelik paketleri analizi (`sql/06_analitik_sorgular.sql` — Sorgu 2).** Beş tabloyu (`tarama_istegi`, `proje`, `kullanici`, `abonelik`, `paket`) birleştirir. Aktif aboneliğe sahip (`tur = 'abonelik'`) kullanıcıların son 120 gündeki bekleyen (`durum = 'bekliyor'`) tarama isteklerini paket ve kullanım amacı bazında gruplar; `HAVING` içindeki ilişkili alt sorgu ile kendi paketindeki kullanıcı ortalamasının üzerinde bekleyen isteği bulunan proje sahiplerini süzer ve `DENSE_RANK() OVER (...)`, `SUM(...) OVER (...)` ve `COUNT(*) OVER (...)` ile paket içi tarama öncelik sırasını belirler.
+**2. Bekleyen tarama istekleri ve abonelik paketleri analizi (`sql/öas_06_analitik_sorgular.sql` — Sorgu 2).** Beş tabloyu (`tarama_istegi`, `proje`, `kullanici`, `abonelik`, `paket`) birleştirir. Aktif aboneliğe sahip (`tur = 'abonelik'`) kullanıcıların son 120 gündeki bekleyen (`durum = 'bekliyor'`) tarama isteklerini paket ve kullanım amacı bazında gruplar; `HAVING` içindeki ilişkili alt sorgu ile kendi paketindeki kullanıcı ortalamasının üzerinde bekleyen isteği bulunan proje sahiplerini süzer ve `DENSE_RANK() OVER (...)`, `SUM(...) OVER (...)` ve `COUNT(*) OVER (...)` ile paket içi tarama öncelik sırasını belirler.
 
 | Sorgu | Ek indeks yok | Ek indeks var | Hızlanma / Plan değişimi |
 | --- | ---: | ---: | --- |
 | **Sorgu 1** (Proje kullanımı & 300.000 `kullanici_log`) | `1537,33 ms` | **`410,80 ms`** | **3,74 kat hızlandı** (`Table scan` → `Covering index lookup`) |
 | **Sorgu 2** (Bekleyen tarama istekleri & paketler — 5.000 istek) | `173,06 ms` | `188,48 ms` | `Table scan on ti` → `Covering index range scan` (ana maliyet ilişkili alt sorguda kaldı) |
 
-**Nasıl ölçüldü?** `scripts/benchmark_explain.py` betiği önce `sql/07_indeksler.sql` içindeki özel indeksleri kaldırıp `ANALYZE TABLE` sonrası iki sorguyu `EXPLAIN ANALYZE` ile çalıştırdı; ardından 5 birleşik indeksi (`idx_kullanici_log_islem_tarih_kul_repo`, `idx_kullanici_log_kul_repo_islem_tarih`, `idx_proje_kul_amac`, `idx_tarama_istegi_durum_tarih_proje`, `idx_abonelik_kul_bitis_paket`) oluşturup `ANALYZE TABLE` sonrasında aynı sorguları tekrar ölçtü. Ham yürütme planları `docs/indeks_performans_raporu.md` dosyasındadır.
+**Nasıl ölçüldü?** `scripts/benchmark_explain.py` betiği önce `sql/öas_07_indeksler.sql` içindeki özel indeksleri kaldırıp `ANALYZE TABLE` sonrası iki sorguyu `EXPLAIN ANALYZE` ile çalıştırdı; ardından 5 birleşik indeksi (`idx_kullanici_log_islem_tarih_kul_repo`, `idx_kullanici_log_kul_repo_islem_tarih`, `idx_proje_kul_amac`, `idx_tarama_istegi_durum_tarih_proje`, `idx_abonelik_kul_bitis_paket`) oluşturup `ANALYZE TABLE` sonrasında aynı sorguları tekrar ölçtü. Ham yürütme planları `docs/öas_indeks_performans_raporu.md` dosyasındadır.
 
 **Plan yorumu.** Sorgu 1’de ek indeks yokken MySQL, 300.000 satırlık `kullanici_log` tablosunda tam tablo taraması (`Table scan on kl`) ve alt sorguda `fk_kullanici_log_kullanici` üzerinden 300.000 satırlık tarama yapıyordu. `idx_kullanici_log_kul_repo_islem_tarih` eklendikten sonra hem ana birleşimde `Covering index lookup`, hem de alt sorguda `Covering index scan` seçildi ve süre **1.537 ms’den 410 ms’ye** düştü. Sorgu 2’de ise `tarama_istegi` 5.000 satır olup `durum = 'bekliyor'` koşulu satırların %60’ını seçtiği için tablo taraması `Covering index range scan` planına dönse de toplam süreyi belirleyen kısım ilişkili alt sorgu oldu; bu durum indekslerin yalnızca yüksek seçicilik ve büyük veri hacminde belirgin hızlanma sağladığını göstermektedir.
 
@@ -110,7 +110,7 @@ Bu modülde oluşturulan her proje (`proje_id`) ve projeye eklenen her model/dat
 
 ## 8. Kaynaklar
 
-- Ekip deposu tasarım belgeleri ve fiziksel şema: `README.md`, `tablolar.sql`, `docs/eer_diyagrami_ve_normalizasyon.md`.
+- Ekip deposu tasarım belgeleri ve fiziksel şema: `README.md`, `tablolar.sql`, `docs/öas_eer_diyagrami_ve_normalizasyon.md`.
 - MySQL 8.4 Reference Manual — Triggers, Stored Programs, Views, Roles & Privileges (`GRANT`/`REVOKE`), Transactions (`START TRANSACTION` / `COMMIT` / `ROLLBACK`), `EXPLAIN ANALYZE` ve `LOAD DATA INFILE`. https://dev.mysql.com/doc/refman/8.4/en/
 - MySQL Connector/ODBC Developer Guide ve `pyodbc` dokümantasyonu. https://dev.mysql.com/doc/connector-odbc/en/ ve https://github.com/mkleehammer/pyodbc/wiki
 - Flask Web Framework dokümantasyonu. https://flask.palletsprojects.com/

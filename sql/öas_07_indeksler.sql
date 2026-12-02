@@ -1,6 +1,6 @@
 -- ============================================================================
 -- BIL372 Veritabanı Yönetim Sistemleri Dönem Projesi
--- Dosya: sql/07_indeksler.sql (Sorgu 1 ve Sorgu 2 Performans İndeksleri)
+-- Dosya: sql/öas_07_indeksler.sql (ÖAS — Sorgu 1 ve Sorgu 2 Performans İndeksleri)
 -- ============================================================================
 
 USE bilProje;
