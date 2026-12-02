@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Katalog{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Katalog</h1>
+        <p>Modelleri ve veri kümelerini ada, türe, göreve veya lisansa göre arayabilirsiniz.</p>
+    </div>
+</div>
+
+<div class="card">
+    <form method="GET" class="inline-form">
+        <input type="text" name="ad" value="{{ secim.ad }}" placeholder="Repo adı" style="flex:1; min-width:200px;">
+        <select name="tur">
+            <option value="">Tür</option>
+            {% for t in ["model", "dataset"] %}
+            <option value="{{ t }}" {% if secim.tur == t %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+        </select>
+        <select name="gorev">
+            <option value="">Görev</option>
+            {% for g in secenekler.gorevler %}
+            <option value="{{ g }}" {% if secim.gorev == g %}selected{% endif %}>{{ g }}</option>
+            {% endfor %}
+        </select>
+        <select name="lisans">
+            <option value="">Lisans</option>
+            {% for l in secenekler.lisanslar %}
+            <option value="{{ l.lisans_kodu }}" {% if secim.lisans == l.lisans_kodu %}selected{% endif %}>{{ l.lisans_kodu }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary">Ara</button>
+    </form>
+</div>
+
+<div class="card">
+    {% if sonuclar %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Ad</th><th>Tür</th><th>Görev</th><th>Yayıncı</th><th>Lisans</th><th>Ticari kullanım</th></tr>
+            </thead>
+            <tbody>
+                {% for r in sonuclar %}
+                <tr>
+                    <td><a href="{{ url_for('katalog.repo', rid=r.repo_id) }}">{{ r.ad }}</a></td>
+                    <td>{{ r.tur }}</td>
+                    <td>{{ r.gorev or '-' }}</td>
+                    <td>{{ r.yayinci or '-' }}</td>
+                    <td>{{ r.lisans_kodu }}</td>
+                    <td>
+                        {% if r.ticari_kullanim is none %}<span class="badge badge-warning">bilinmiyor</span>
+                        {% elif r.ticari_kullanim %}<span class="badge badge-success">evet</span>
+                        {% else %}<span class="badge badge-danger">hayır</span>{% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="muted">İlk 25 sonuç gösteriliyor.</p>
+    {% else %}
+    <div class="empty-state">Bu filtrelerle sonuç bulunamadı.</div>
+    {% endif %}
+</div>
+{% endblock %}

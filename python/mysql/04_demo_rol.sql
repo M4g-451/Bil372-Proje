@@ -38,5 +38,6 @@ GRANT INSERT,UPDATE ON bilProje.tarama_istegi TO 'katalog_servisi';
 GRANT INSERT,UPDATE ON bilProje.tarama TO 'katalog_servisi';
 GRANT INSERT ON bilProje.bulgu TO 'katalog_servisi';
 GRANT UPDATE(risk_durumu) ON bilProje.proje TO 'katalog_servisi';
+GRANT INSERT(kullanici_id,repo_id,islem) ON bilProje.kullanici_log TO 'katalog_servisi';
 GRANT 'katalog_servisi' TO 'katalog_app'@'%';
 SET DEFAULT ROLE 'katalog_servisi' TO 'katalog_app'@'%';

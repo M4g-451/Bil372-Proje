@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Lisans taraması{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Lisans taraması</h1>
+        <p>Tarama, projedeki her model ve veri kümesinin atalarını ve eğitim verilerini de kontrol eder. Bekleyen istekler tarama bitince kapanır.</p>
+    </div>
+</div>
+
+<div class="card">
+    {% if projeler %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Proje</th><th>Amaç</th><th>Repo</th><th>Bekleyen istek</th><th>Risk durumu</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for p in projeler %}
+                <tr>
+                    <td><a href="{{ url_for('proje.proje_detay', proje_id=p.proje_id) }}">{{ p.ad }}</a></td>
+                    <td>{{ p.kullanim_amaci }}</td>
+                    <td>{{ p.repo_sayisi }}</td>
+                    <td>{% if p.bekleyen %}<span class="badge badge-warning">{{ p.bekleyen }}</span>{% else %}0{% endif %}</td>
+                    <td>
+                        <span class="badge {% if p.risk_durumu == 'riskli' %}badge-danger{% elif p.risk_durumu == 'dikkat' %}badge-warning{% elif p.risk_durumu == 'uygun' %}badge-success{% else %}badge-muted{% endif %}">
+                            {{ p.risk_durumu or 'taranmadı' }}
+                        </span>
+                        {% if p.son_tarama %}<a href="{{ url_for('katalog.sonuc_sayfasi', sid=p.son_tarama) }}" class="muted">son sonuç</a>{% endif %}
+                    </td>
+                    <td>
+                        <form method="POST" action="{{ url_for('katalog.baslat', pid=p.proje_id) }}">
+                            <button type="submit" class="btn btn-primary btn-sm" {% if not p.repo_sayisi %}disabled{% endif %}>Tara</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">Henüz projeniz yok. Projelerim sayfasından proje açıp model veya veri kümesi ekleyebilirsiniz.</div>
+    {% endif %}
+</div>
+{% endblock %}

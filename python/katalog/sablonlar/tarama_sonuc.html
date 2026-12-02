@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Tarama sonucu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <a href="{{ url_for('katalog.projeler') }}" class="muted">&larr; Taramalara dön</a>
+        <h1 style="margin-top:0.35rem;">{{ proje.ad }} · tarama {{ s.tarama.tarama_id }}</h1>
+        <p>
+            Amaç: <strong>{{ proje.kullanim_amaci }}</strong> &nbsp;·&nbsp; Sonuç:
+            <span class="badge {% if s.tarama.sonuc == 'riskli' %}badge-danger{% elif s.tarama.sonuc == 'dikkat' %}badge-warning{% else %}badge-success{% endif %}">{{ s.tarama.sonuc }}</span>
+            &nbsp;·&nbsp; {{ s.tarama.bitis }}
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Bulgular ({{ s.bulgular|length }})</h2>
+    {% if s.bulgular %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>#</th><th>Eklenen repo</th><th>Sebep</th><th>Sorun</th><th>Puan</th><th>Kaynak yolu</th><th>Alternatif</th></tr></thead>
+            <tbody>
+                {% for b in s.bulgular %}
+                <tr>
+                    <td>{{ b.bulgu_no }}</td>
+                    <td>{{ b.eklenen }}</td>
+                    <td>{{ b.kaynak or '-' }}</td>
+                    <td><span class="badge {% if b.risk_puani >= 80 %}badge-danger{% else %}badge-warning{% endif %}">{{ b.sorun }}</span></td>
+                    <td>{{ b.risk_puani }}</td>
+                    <td><code>{{ b.kaynak_yolu or '-' }}</code></td>
+                    <td>{{ b.alternatif or '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">Bulgu yok, proje bu amaçla kullanılabilir görünüyor.</div>
+    {% endif %}
+    {% if s.atiflar %}
+    <p><strong>Atıf verilmesi gerekenler:</strong> {{ s.atiflar|join(', ') }}</p>
+    {% endif %}
+</div>
+{% endblock %}

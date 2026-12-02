@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ d.repo.ad }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <a href="{{ url_for('katalog.katalog') }}" class="muted">&larr; Kataloğa dön</a>
+        <h1 style="margin-top:0.35rem;">{{ d.repo.ad }}</h1>
+        <p>
+            <span class="badge badge-primary">{{ d.repo.tur }}</span>
+            &nbsp;·&nbsp; Lisans: <strong>{{ d.repo.lisans_kodu }}</strong> ({{ d.repo.lisans }})
+            &nbsp;·&nbsp; Görev: {{ d.repo.gorev or '-' }}
+        </p>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <h2>Lisans izinleri</h2>
+        <table>
+            {% for alan, etiket in [("ticari_kullanim", "Ticari kullanım"), ("turev_izni", "Türev"), ("atif_zorunlu", "Atıf zorunlu"), ("ayni_lisansla_paylas", "Aynı lisansla paylaşım")] %}
+            <tr>
+                <td>{{ etiket }}</td>
+                <td>{% if d.repo[alan] is none %}bilinmiyor{% elif d.repo[alan] %}evet{% else %}hayır{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Soy ağacı</h2>
+        {% if d.atalar or d.egitim_verileri %}
+        <ul>
+            {% for a in d.atalar %}<li>Ata model: <a href="{{ url_for('katalog.repo', rid=a.repo_id) }}">{{ a.ad }}</a> ({{ a.iliski_turu }})</li>{% endfor %}
+            {% for e in d.egitim_verileri %}<li>Eğitim verisi: <a href="{{ url_for('katalog.repo', rid=e.repo_id) }}">{{ e.ad }}</a></li>{% endfor %}
+        </ul>
+        {% else %}
+        <div class="empty-state">Bu repo için kayıtlı ata veya eğitim verisi yok.</div>
+        {% endif %}
+        {% if d.yollar|length > 1 %}
+        <p class="muted">Taramada izlenen yollar:</p>
+        <ul>{% for y in d.yollar %}<li><code>{{ y|join(' → ') }}</code></li>{% endfor %}</ul>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card">
+    <h2>Değişiklik geçmişi</h2>
+    {% if d.gecmis %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Tarih</th><th>Alan</th><th>Eski</th><th>Yeni</th><th>Kaynak</th></tr></thead>
+            <tbody>
+                {% for g in d.gecmis %}
+                <tr><td>{{ g.tarih }}</td><td>{{ g.alan }}</td><td>{{ g.eski_deger or '-' }}</td><td>{{ g.yeni_deger or '-' }}</td><td>{{ g.kaynak }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">Henüz değişiklik kaydı yok.</div>
+    {% endif %}
+</div>
+{% endblock %}

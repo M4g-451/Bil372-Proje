@@ -310,14 +310,40 @@ MySQL 8 gerekiyor. `tablolar.sql` dosyasını MySQL Workbench'te açıp çalış
 
 ## Güncel durum (Aralık 2026)
 
-Uygulama Python ile yazılıyor, MySQL 8'e ODBC ile (pyodbc ve MySQL Connector/ODBC) bağlanıyor. Depoda şu an katalog ve lisans taraması kısmı var. Kullanıcı ve proje yönetimi kısmı ayrıca eklenecek, sonra ikisi aynı uygulamada birleşecek.
+Uygulama Python ve Flask ile yazıldı, MySQL 8'e ODBC ile (pyodbc ve MySQL Connector/ODBC) bağlanıyor. Kullanıcı, paket, proje ve moderasyon kısmı `app/`, `sql/`, `scripts/` ve `docs/` klasörlerinde, katalog ve lisans taraması kısmı `python/` klasöründe.
 
 | Klasör | İçerik |
 | --- | --- |
-| `python/katalog/` | Katalog, soy ağacı, Hugging Face senkronu ve lisans taraması |
-| `python/mysql/` | `tablolar.sql`'in aynısı, katalog eklemeleri (görünümler, tetikleyiciler), demo verisi, indeks ve katalog servis rolü |
+| `app/` | Flask uygulaması: giriş, paketler, projelerim, moderasyon |
+| `sql/` | Tetikleyiciler, görünümler, saklı yordamlar, roller, Q1, Q2 ve indeksleri |
+| `scripts/` | Veritabanı kurulumu, örnek veri ve 300.000 satırlık log yüklemesi, Q1 ve Q2 ölçümü, uçtan uca test |
+| `docs/` | Kullanıcı ve proje bölümünün raporu, EER ve normalizasyon, indeks raporu |
+| `python/katalog/` | Katalog, soy ağacı, Hugging Face senkronu, lisans taraması, uygulamadaki Katalog ve Tarama sayfaları |
+| `python/mysql/` | Katalog eklemeleri (görünümler, tetikleyiciler), demo verisi, indeks ve katalog servis rolü |
 | `python/sql/` | Q3, Q4, Q5 ve indeks deneyi için filtreli Q3 |
-| `python/tools/` | MySQL kurulumu, toplu yükleme ve ölçüm, MySQL'de kabul denemeleri |
-| `python/docs/` | Rapor bölümü, diyagramlar, eski ve yeni ölçümler |
+| `python/tools/` | Katalog betiklerinin kurulumu, 250.000'er satırlık tarama ve bulgu yüklemesi, ölçüm, MySQL'de kabul denemeleri |
+| `python/docs/` | Katalog ve tarama bölümünün raporu, diyagramlar, ölçümler |
 
-Kurulum gerektirmeden denemek için `cd python` ve `python panel.py` yeterli, SQLite ile açılıyor. Testler `python -m unittest test_katalog test_sorgular` ile çalışıyor. MySQL kurulumu ve ölçüm komutları `python/README.md` içinde.
+### Çalıştırma
+
+```
+pip install -r requirements.txt
+copy .env.example .env
+python scripts/setup_db.py --reset
+python scripts/seed_and_bulk_load.py
+python python/tools/kurulum.py --dosyalar 01_katalog 02_demo 03_indeks 04_demo_rol
+python python/uygulama.py
+```
+
+`.env` içinde `DB_DRIVER`, `DB_USER` ve `DB_PASSWORD` kendi MySQL kurulumuna göre düzenlenmeli. Sunucuda `LOAD DATA LOCAL INFILE` kapalıysa yükleme `python scripts/seed_and_bulk_load.py --method batch` ile yapılabilir. Katalog betikleri örnek veriden sonra çalıştırılmalı, çünkü demo kullanıcısına ücretsiz paket tetikleyiciyle atanıyor.
+
+Uygulama http://127.0.0.1:5000 adresinde açılıyor. Menüdeki Katalog ve Tarama sayfaları `python/` tarafından, diğer sayfalar `app/` tarafından geliyor. `python run.py` yalnız kullanıcı ve proje ekranlarını açıyor.
+
+Demo akışı: Projelerim'de ticari amaçlı bir proje aç, `demo/model-a` reposunu ekle, Tarama sayfasında Tara'ya bas. Model A'nın temel modeli B, ticari kullanımı kısıtlı C verisiyle eğitildiği için sonuç riskli çıkıyor ve `demo/alternatif` öneriliyor. Projenin amacı akademik yapılıp tekrar taranınca sonuç uygun oluyor.
+
+### Testler
+
+- `python scripts/test_e2e.py`: üyelik, paket, proje limiti, repo ekleme ve moderasyon kuralları
+- `cd python`, sonra `python -m unittest test_katalog test_sorgular test_birlesik`: tarama kuralları, küçük veride Q3–Q5 sonuçları ve ortak uygulamada proje açıp tarama akışı (`test_birlesik` `.env` ile MySQL'e bağlanıyor)
+
+Kurulum gerektirmeden yalnız tarama tarafını denemek için `cd python` ve `python panel.py` yeterli, SQLite ile açılıyor.

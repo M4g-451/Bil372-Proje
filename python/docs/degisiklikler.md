@@ -1,6 +1,6 @@
 # Bu güncellemede değişenler
 
-Katalog ve lisans taraması tarafını 2 Aralık 2026'da yapay zekâ desteğiyle baştan gözden geçirdim. Bulduğum hataları düzelttim, eksik kalan birkaç işlevi ve testi ekledim, MySQL ölçümünü Python ve ODBC ile tekrar aldım. Değişikliklerden sonra testleri ve MySQL denemelerini yeniden çalıştırdım.
+Katalog ve lisans taraması tarafını 2 Aralık 2026'da baştan gözden geçirdim. Bulduğum hataları düzelttim, eksik kalan birkaç işlevi ve testi ekledim. MySQL ölçümü Python ve ODBC ile tekrar alındı. Değişikliklerden sonra testler ve MySQL denemeleri yeniden çalıştırıldı.
 
 ## Düzeltilen hatalar
 
@@ -23,3 +23,15 @@ Katalog ve lisans taraması tarafını 2 Aralık 2026'da yapay zekâ desteğiyle
 ## Yorumlar
 
 Kod dosyalarındaki açıklama yorumlarını ve docstring'leri kaldırdım. panel.html'deki yorum gibi görünen yer tutucular {{PANEL_CSS}} ve {{PANEL_JS}} oldu. Davranışın değişmediğini testlerle ve panel çıktılarını eskisiyle karşılaştırarak kontrol ettim. docs/olcum altındaki eski ölçüm dosyalarına dokunmadım.
+
+## Birleştirme
+
+Kullanıcı ve proje tarafı (app/, sql/, scripts/, docs/) depoya eklendikten sonra iki kısmı aynı uygulamada çalıştırdım. Onların dosyalarında değişiklik yok, bağlantı python/ tarafında kuruldu.
+
+- **katalog/web.py ve katalog/sablonlar/:** Katalog (arama, filtre, repo detayı) ve Tarama (proje listesi, Tara düğmesi, sonuç) sayfaları. Sayfalar app/ uygulamasının base.html şablonunu ve oturumunu kullanıyor.
+- **uygulama.py:** app/ uygulamasını açıp bu sayfaları ekliyor, menüye Katalog ve Tarama bağlantılarını koyuyor.
+- **mysql/04_demo_rol.sql:** katalog_servisi rolü kullanici_log tablosuna yalnız ekleme yapabiliyor (kullanici_id, repo_id, islem). Tarama başlatılınca Q1'in saydığı tarama_baslatma kaydı yazılıyor, log okunamıyor.
+- **tools/kurulum.py:** Bağlantıyı ana klasördeki .env dosyasından da okuyabiliyor.
+- **test_birlesik.py:** Ortak uygulamada üye olma, proje açma, repo ekleme, tarama, yeniden tarama ve başka kullanıcının sonucu görememesi.
+
+Ortak veritabanı sıfırdan kurulup (setup_db.py, seed_and_bulk_load.py, sonra katalog betikleri) iki tarafın testleri birlikte çalıştırıldı: test_e2e.py 8/8, test_katalog ve test_sorgular 14 test, test_birlesik 3 test geçti. test_birlesik katalog_app hesabıyla da geçti.

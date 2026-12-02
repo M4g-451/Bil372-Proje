@@ -1,4 +1,4 @@
-Ortam · 2026-12-02 13:05
+Ortam · 2026-12-02 20:07
   MySQL 8.0.46-0ubuntu0.24.04.5 · REPEATABLE-READ · libmyodbc9w.so 09.07.0000 · pyodbc 5.5.0 · Python 3.13.18
 
 [1] Şema, görünümler, tetikleyiciler
