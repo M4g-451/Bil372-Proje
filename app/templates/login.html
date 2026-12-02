@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Giriş Yap{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="card">
+        <h1 style="font-size:1.45rem; margin-bottom:0.35rem;">Giriş Yap</h1>
+        <p class="muted" style="margin-bottom:1.25rem;">
+            Kayıtlı e-posta adresinizle oturum açın (ortak <code>bilProje</code> şeması ile tam uyumlu).
+        </p>
+
+        <form method="POST" action="{{ url_for('auth.login') }}">
+            <div class="form-group">
+                <label for="email">E-posta Adresi</label>
+                <input type="email" id="email" name="email" placeholder="ornek@bil372.edu.tr" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Oturum Aç</button>
+        </form>
+
+        <p class="muted" style="margin-top:1rem; text-align:center;">
+            Henüz hesabınız yok mu? <a href="{{ url_for('auth.register') }}">Üye Olun</a> (Ücretsiz paket otomatik atanır)
+        </p>
+
+        <div class="demo-box">
+            <strong>Hızlı Demo Hesapları (Tek Tıkla Doldur)</strong>
+            <div class="demo-btn-row">
+                <button type="button" class="btn btn-outline btn-sm" onclick="fillDemo('ogrenci@bil372.edu.tr')">Öğrenci (Ücretsiz · Limit 3)</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="fillDemo('gelistirici@bil372.edu.tr')">Geliştirici (Standart · Limit 15)</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="fillDemo('moderator@bil372.edu.tr')">Moderatör</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function fillDemo(email) {
+    document.getElementById('email').value = email;
+}
+</script>
+{% endblock %}

@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block title %}Projelerim{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Projelerim</h1>
+        <p>Projelerinizi oluşturun, model/dataset ekleyin ve bekleyen lisans tarama isteklerini takip edin.</p>
+    </div>
+    <a href="{{ url_for('paket.paketler') }}" class="btn btn-outline">Paketimi Değiştir</a>
+</div>
+
+{% if ozet %}
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+        <div>
+            <strong>Aktif Paket:</strong> {{ ozet.paket_adi or 'Yok' }}
+            &nbsp;·&nbsp;
+            <strong>Proje Kullanımı:</strong>
+            {{ ozet.mevcut_proje_sayisi }} / {{ ozet.proje_limiti if ozet.proje_limiti is not none else 'Sınırsız' }}
+            {% if ozet.limit_doldu_mu %}
+                <span class="badge badge-danger" style="margin-left:0.4rem;">Limit Dolu</span>
+            {% else %}
+                <span class="badge badge-success" style="margin-left:0.4rem;">Yeni Proje Açılabilir</span>
+            {% endif %}
+        </div>
+        <span class="muted">Kaynak: <code>vw_kullanici_proje_ozeti</code></span>
+    </div>
+    {% if ozet.proje_limiti is not none %}
+        {% set pct = (ozet.mevcut_proje_sayisi / ozet.proje_limiti * 100) | round(0) %}
+        <div class="progress">
+            <div class="progress-bar {% if ozet.limit_doldu_mu %}full{% endif %}" style="width: {{ [pct, 100] | min }}%;"></div>
+        </div>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="grid-2">
+    <div class="card">
+        <h2>Yeni Proje Oluştur</h2>
+        <p class="muted" style="margin-bottom:0.9rem;">
+            Paket limitiniz dolduğunda yeni proje açma isteği <code>trg_proje_limit_kontrol</code> (SQLSTATE 45000) tarafından veritabanı düzeyinde engellenir.
+        </p>
+        <form method="POST" action="{{ url_for('proje.proje_olustur') }}">
+            <div class="form-group">
+                <label for="ad">Proje Adı</label>
+                <input type="text" id="ad" name="ad" placeholder="Örn. Türkçe Hukuk Asistanı LLM" required>
+            </div>
+            <div class="form-group">
+                <label for="kullanim_amaci">Kullanım Amacı</label>
+                <select id="kullanim_amaci" name="kullanim_amaci" required>
+                    <option value="akademik">Akademik (Araştırma / Ders)</option>
+                    <option value="kisisel">Kişisel (Bireysel Deneme)</option>
+                    <option value="ticari">Ticari (Ürün / SaaS / Gelir Amaçlı)</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Proje Oluştur</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Bekleyen Tarama İsteklerim <span class="badge badge-warning">{{ bekleyen_istekler|length }}</span></h2>
+        {% if bekleyen_istekler %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Proje</th>
+                        <th>Sebep</th>
+                        <th>Repo / Açıklama</th>
+                        <th>Tarih</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ti in bekleyen_istekler %}
+                    <tr>
+                        <td><a href="{{ url_for('proje.proje_detay', proje_id=ti.proje_id) }}"><strong>{{ ti.proje_adi }}</strong></a></td>
+                        <td><span class="badge badge-warning">{{ ti.sebep }}</span></td>
+                        <td>
+                            <code>{{ ti.repo_adi }}</code><br>
+                            <span class="muted">{{ ti.aciklama }}</span>
+                        </td>
+                        <td class="muted">{{ ti.tarih.strftime('%d.%m.%Y %H:%M') if ti.tarih else '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">Şu anda bekleyen tarama isteğiniz yok.</div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card">
+    <h2>Kayıtlı Projelerim ({{ projeler|length }})</h2>
+    {% if projeler %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Proje Adı</th>
+                    <th>Kullanım Amacı</th>
+                    <th>Risk Durumu</th>
+                    <th>Ekli Repo</th>
+                    <th>Bekleyen Tarama</th>
+                    <th>Oluşturma</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in projeler %}
+                <tr>
+                    <td>
+                        <a href="{{ url_for('proje.proje_detay', proje_id=p.proje_id) }}">
+                            <strong>{{ p.ad }}</strong>
+                        </a>
+                    </td>
+                    <td>
+                        <span class="badge {% if p.kullanim_amaci == 'ticari' %}badge-danger{% elif p.kullanim_amaci == 'akademik' %}badge-primary{% else %}badge-muted{% endif %}">
+                            {{ p.kullanim_amaci }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if p.risk_durumu == 'riskli' %}
+                            <span class="badge badge-danger">riskli</span>
+                        {% elif p.risk_durumu == 'dikkat' %}
+                            <span class="badge badge-warning">dikkat</span>
+                        {% elif p.risk_durumu == 'uygun' %}
+                            <span class="badge badge-success">uygun</span>
+                        {% else %}
+                            <span class="badge badge-muted">taranmadı</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ p.repo_sayisi }}</td>
+                    <td>{{ p.bekleyen_istek_sayisi }}</td>
+                    <td class="muted">{{ p.olusturma_tarihi.strftime('%d.%m.%Y') if p.olusturma_tarihi else '-' }}</td>
+                    <td>
+                        <div class="inline-form">
+                            <a href="{{ url_for('proje.proje_detay', proje_id=p.proje_id) }}" class="btn btn-primary btn-sm">Yönet</a>
+                            <form method="POST" action="{{ url_for('proje.proje_sil', proje_id=p.proje_id) }}" onsubmit="return confirm('Bu projeyi silmek istediğinize emin misiniz?');">
+                                <button type="submit" class="btn btn-danger btn-sm">Sil</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">Henüz bir projeniz yok. Yukarıdaki formdan ilk projenizi oluşturabilirsiniz.</div>
+    {% endif %}
+</div>
+{% endblock %}

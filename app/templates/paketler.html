@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Paketler ve Abonelik{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Paketler &amp; Abonelik Yönetimi</h1>
+        <p>Aynı türde (<code>abonelik</code> veya <code>ek_hizmet</code>) aynı anda yalnızca 1 aktif kaydınız olabilir (<code>trg_tek_aktif_abonelik</code>).</p>
+    </div>
+</div>
+
+{% if ozet %}
+<div class="grid-4" style="margin-bottom:1.25rem;">
+    <div class="stat-card">
+        <div class="stat-label">Aktif Abonelik</div>
+        <div class="stat-value">{{ ozet.paket_adi or 'Yok' }}</div>
+        <div class="stat-sub">Aylık: ₺{{ '%.2f'|format(ozet.aylik_fiyat or 0) }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Proje Kotası</div>
+        <div class="stat-value">
+            {{ ozet.mevcut_proje_sayisi }} / {{ ozet.proje_limiti if ozet.proje_limiti is not none else '∞' }}
+        </div>
+        <div class="stat-sub">
+            {% if ozet.proje_limiti is none %}Sınırsız proje hakkı{% else %}Kalan: {{ ozet.kalan_proje_hakki }}{% endif %}
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Otomatik Tarama</div>
+        <div class="stat-value">{{ 'Aktif' if ozet.otomatik_tarama else 'Pasif' }}</div>
+        <div class="stat-sub">Paket veya ek hizmet ile açılır</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Abonelik Bitiş</div>
+        <div class="stat-value" style="font-size:1.1rem;">
+            {{ ozet.abonelik_bitis.strftime('%d.%m.%Y') if ozet.abonelik_bitis else 'Süresiz' }}
+        </div>
+        <div class="stat-sub">Başlangıç: {{ ozet.abonelik_baslangic.strftime('%d.%m.%Y') if ozet.abonelik_baslangic else '-' }}</div>
+    </div>
+</div>
+{% endif %}
+
+<div class="grid-4" style="margin-bottom:1.5rem;">
+    {% for p in paketler %}
+    {% set is_current = p.paket_id in aktif_paket_idler %}
+    <div class="pkg-card {% if is_current %}active-pkg{% endif %}">
+        <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+                <h2 style="margin:0;">{{ p.ad }}</h2>
+                {% if is_current %}
+                    <span class="badge badge-success">Aktif</span>
+                {% else %}
+                    <span class="badge {% if p.tur == 'ek_hizmet' %}badge-warning{% else %}badge-muted{% endif %}">{{ p.tur }}</span>
+                {% endif %}
+            </div>
+            <div class="pkg-price">
+                {% if p.aylik_fiyat == 0 %}
+                    Ücretsiz
+                {% else %}
+                    ₺{{ '%.2f'|format(p.aylik_fiyat) }} <span class="muted" style="font-size:0.82rem; font-weight:400;">/ ay</span>
+                {% endif %}
+            </div>
+            <ul class="pkg-features">
+                {% if p.tur == 'abonelik' %}
+                <li>Proje Limiti: <strong>{{ p.proje_limiti if p.proje_limiti is not none else 'Sınırsız' }}</strong></li>
+                <li>Otomatik Tarama: <strong>{{ 'Dahil' if p.otomatik_tarama else 'Elle Tarama' }}</strong></li>
+                {% else %}
+                <li>Ek Hizmet: <strong>Otomatik Tarama</strong></li>
+                <li>Mevcut proje limitinizi korur, otomatik taramayı aktif eder.</li>
+                {% endif %}
+            </ul>
+        </div>
+
+        <form method="POST" action="{{ url_for('paket.paket_satin_al') }}">
+            <input type="hidden" name="paket_id" value="{{ p.paket_id }}">
+            <input type="hidden" name="sure_gun" value="{{ 0 if p.aylik_fiyat == 0 else 30 }}">
+            {% if is_current %}
+                <button type="button" class="btn btn-outline" style="width:100%;" disabled>Aktif Kullanımda</button>
+            {% else %}
+                <button type="submit" class="btn {% if p.aylik_fiyat > 0 %}btn-primary{% else %}btn-outline{% endif %}" style="width:100%;">
+                    {% if p.tur == 'ek_hizmet' %}Ek Hizmeti Ekle (30 Gün){% elif p.aylik_fiyat > 0 %}Bu Pakete Geç (30 Gün){% else %}Ücretsiz Pakete Düşür{% endif %}
+                </button>
+            {% endif %}
+        </form>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="card">
+    <h2>Abonelik Geçmişim <span class="muted" style="font-weight:400;">(abonelik tablosu)</span></h2>
+    {% if abonelik_gecmisi %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Paket</th>
+                    <th>Tür</th>
+                    <th>Limit</th>
+                    <th>Aylık Fiyat</th>
+                    <th>Başlangıç</th>
+                    <th>Bitiş</th>
+                    <th>Durum</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ab in abonelik_gecmisi %}
+                <tr>
+                    <td><strong>{{ ab.paket_adi }}</strong></td>
+                    <td><span class="badge badge-muted">{{ ab.paket_turu }}</span></td>
+                    <td>{{ ab.proje_limiti if ab.proje_limiti is not none else ('Ek Hizmet' if ab.paket_turu == 'ek_hizmet' else 'Sınırsız') }}</td>
+                    <td>₺{{ '%.2f'|format(ab.aylik_fiyat) }}</td>
+                    <td>{{ ab.baslangic.strftime('%d.%m.%Y') if ab.baslangic else '-' }}</td>
+                    <td>{{ ab.bitis.strftime('%d.%m.%Y') if ab.bitis else 'Süresiz (NULL)' }}</td>
+                    <td>
+                        {% if ab.aktif_mi %}
+                            <span class="badge badge-success">Aktif</span>
+                        {% else %}
+                            <span class="badge badge-muted">Sona Erdi</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">Abonelik kaydı bulunamadı.</div>
+    {% endif %}
+</div>
+{% endblock %}

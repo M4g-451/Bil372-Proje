@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}{{ proje.ad }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <a href="{{ url_for('proje.projelerim') }}" class="muted">&larr; Projelerime Dön</a>
+        <h1 style="margin-top:0.35rem;">{{ proje.ad }}</h1>
+        <p>
+            Kullanım Amacı:
+            <span class="badge {% if proje.kullanim_amaci == 'ticari' %}badge-danger{% elif proje.kullanim_amaci == 'akademik' %}badge-primary{% else %}badge-muted{% endif %}">
+                {{ proje.kullanim_amaci }}
+            </span>
+            &nbsp;·&nbsp;
+            Risk Durumu:
+            <span class="badge {% if proje.risk_durumu == 'riskli' %}badge-danger{% elif proje.risk_durumu == 'dikkat' %}badge-warning{% elif proje.risk_durumu == 'uygun' %}badge-success{% else %}badge-muted{% endif %}">
+                {{ proje.risk_durumu or 'taranmadı' }}
+            </span>
+        </p>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <h2>Kullanım Amacını Değiştir</h2>
+        <p class="muted" style="margin-bottom:0.9rem;">
+            Amaç değiştiğinde <code>trg_proje_amac_degisimi</code> trigger'ı projedeki her repo için otomatik <code>tarama_istegi</code> oluşturur.
+        </p>
+        <form method="POST" action="{{ url_for('proje.amac_guncelle', proje_id=proje.proje_id) }}" class="inline-form">
+            <select name="kullanim_amaci" style="flex:1; min-width:200px;">
+                <option value="akademik" {% if proje.kullanim_amaci == 'akademik' %}selected{% endif %}>akademik</option>
+                <option value="kisisel" {% if proje.kullanim_amaci == 'kisisel' %}selected{% endif %}>kisisel</option>
+                <option value="ticari" {% if proje.kullanim_amaci == 'ticari' %}selected{% endif %}>ticari</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Amacı Güncelle</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Projeye Model / Dataset Ekle</h2>
+        <p class="muted" style="margin-bottom:0.9rem;">
+            Aynı repo iki kez eklenemez (<code>proje_repo</code> birleşik PK). Ekleme işlemi <code>sp_projeye_repo_ekle</code> üzerinden çalışır.
+        </p>
+        <form method="POST" action="{{ url_for('proje.repo_ekle', proje_id=proje.proje_id) }}" class="inline-form">
+            <select name="repo_id" style="flex:1; min-width:220px;" required>
+                <option value="">-- Hugging Face Repo Seçiniz --</option>
+                {% for r in katalog_repolar %}
+                <option value="{{ r.repo_id }}">
+                    [{{ r.tur|upper }}] {{ r.ad }} ({{ r.lisans_kodu }})
+                </option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-success">Projeye Ekle</button>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Projeye Ekli Model ve Dataset'ler ({{ ekli_repolar|length }})</h2>
+    {% if ekli_repolar %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Repo Adı</th>
+                    <th>Tür</th>
+                    <th>Yayıncı</th>
+                    <th>Lisans</th>
+                    <th>Ticari İzin</th>
+                    <th>Eklenme</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in ekli_repolar %}
+                <tr>
+                    <td><strong><code>{{ r.ad }}</code></strong></td>
+                    <td><span class="badge {% if r.tur == 'model' %}badge-primary{% else %}badge-muted{% endif %}">{{ r.tur }}</span></td>
+                    <td>{{ r.yayinci_adi or '-' }}</td>
+                    <td>
+                        <code>{{ r.lisans_kodu }}</code>
+                        <div class="muted">{{ r.lisans_adi or '' }}</div>
+                    </td>
+                    <td>
+                        {% if r.ticari_kullanim is none %}
+                            <span class="badge badge-warning">Belirsiz</span>
+                        {% elif r.ticari_kullanim %}
+                            <span class="badge badge-success">Evet</span>
+                        {% else %}
+                            <span class="badge badge-danger">Hayır (NC / Kısıtlı)</span>
+                        {% endif %}
+                    </td>
+                    <td class="muted">{{ r.eklenme_tarihi.strftime('%d.%m.%Y %H:%M') if r.eklenme_tarihi else '-' }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('proje.repo_cikar', proje_id=proje.proje_id, repo_id=r.repo_id) }}">
+                            <button type="submit" class="btn btn-danger btn-sm">Çıkar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">Bu projeye henüz model veya dataset eklenmedi.</div>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Bu Projenin Tarama İstekleri ({{ tarama_istekleri|length }})</h2>
+    {% if tarama_istekleri %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Sebep</th>
+                    <th>İlgili Repo</th>
+                    <th>Açıklama</th>
+                    <th>Oluşturan</th>
+                    <th>Tarih</th>
+                    <th>Durum</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ti in tarama_istekleri %}
+                <tr>
+                    <td>{{ ti.istek_id }}</td>
+                    <td><span class="badge badge-primary">{{ ti.sebep }}</span></td>
+                    <td><code>{{ ti.repo_adi }}</code></td>
+                    <td class="muted">{{ ti.aciklama }}</td>
+                    <td><code>{{ ti.olusturan }}</code></td>
+                    <td class="muted">{{ ti.tarih.strftime('%d.%m.%Y %H:%M') if ti.tarih else '-' }}</td>
+                    <td>
+                        <span class="badge {% if ti.durum == 'bekliyor' %}badge-warning{% else %}badge-success{% endif %}">
+                            {{ ti.durum }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">Henüz tarama isteği oluşturulmadı.</div>
+    {% endif %}
+</div>
+{% endblock %}

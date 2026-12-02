@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Üye Ol{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="card">
+        <h1 style="font-size:1.45rem; margin-bottom:0.35rem;">Yeni Hesap Oluştur</h1>
+        <p class="muted" style="margin-bottom:1.25rem;">
+            Üye olduğunuzda <code>trg_yeni_kullanici_ucretsiz_paket</code> trigger'ı tarafından <strong>Ücretsiz (3 Proje)</strong> aboneliği otomatik başlatılır.
+        </p>
+
+        <form method="POST" action="{{ url_for('auth.register') }}">
+            <div class="form-group">
+                <label for="ad_soyad">Ad Soyad</label>
+                <input type="text" id="ad_soyad" name="ad_soyad" placeholder="Örn. Ayşe Demir" required>
+            </div>
+            <div class="form-group">
+                <label for="email">E-posta Adresi</label>
+                <input type="email" id="email" name="email" placeholder="ayse@universite.edu.tr" required>
+            </div>
+            <div class="form-group">
+                <label for="meslek">Meslek</label>
+                <select id="meslek" name="meslek" required>
+                    <option value="ogrenci">Öğrenci (ogrenci)</option>
+                    <option value="gelistirici">Bağımsız Geliştirici (gelistirici)</option>
+                    <option value="akademisyen">Akademisyen (akademisyen)</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Üye Ol ve Başla</button>
+        </form>
+
+        <p class="muted" style="margin-top:1rem; text-align:center;">
+            Zaten hesabınız var mı? <a href="{{ url_for('auth.login') }}">Giriş Yapın</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

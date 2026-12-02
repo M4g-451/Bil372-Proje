@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}YZ Lisans Kontrol Sistemi{% endblock %} | BIL372</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-inner">
+            <a href="{{ url_for('index') }}" class="brand">
+                YZ Lisans Kontrol
+                <span class="tag">BIL372 · bilProje (MySQL 8 + pyodbc)</span>
+            </a>
+
+            {% if current_user %}
+            <nav class="nav-links">
+                <a href="{{ url_for('proje.projelerim') }}" class="{% if request.blueprint == 'proje' %}active{% endif %}">Projelerim</a>
+                <a href="{{ url_for('paket.paketler') }}" class="{% if request.blueprint == 'paket' %}active{% endif %}">Paketler &amp; Abonelik</a>
+                <a href="{{ url_for('moderasyon.moderasyon_sayfasi') }}" class="{% if request.blueprint == 'moderasyon' %}active{% endif %}">
+                    Moderasyon{% if current_user.rol == 'moderator' %} (Kuyruk){% endif %}
+                </a>
+            </nav>
+
+            <div class="user-pill">
+                <span><strong>{{ current_user.ad_soyad }}</strong></span>
+                <span class="badge {% if current_user.rol == 'moderator' %}badge-warning{% else %}badge-primary{% endif %}">
+                    {{ current_user.rol }}
+                </span>
+                <span class="badge badge-muted">{{ current_user.paket_adi or 'Ücretsiz' }}</span>
+                <a href="{{ url_for('auth.logout') }}" class="btn btn-outline btn-sm">Çıkış</a>
+            </div>
+            {% else %}
+            <nav class="nav-links">
+                <a href="{{ url_for('auth.login') }}" class="{% if request.endpoint == 'auth.login' %}active{% endif %}">Giriş Yap</a>
+                <a href="{{ url_for('auth.register') }}" class="{% if request.endpoint == 'auth.register' %}active{% endif %}">Üye Ol</a>
+            </nav>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="alerts">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

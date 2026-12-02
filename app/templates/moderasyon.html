@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block title %}Moderasyon ve Öneriler{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Moderasyon &amp; Düzeltme Önerileri</h1>
+        <p>Kullanıcılar katalogdaki eksik veya hatalı lisans/soy ağacı bilgileri için öneri açabilir; moderatörler kuyruktan onaylayıp değişiklik geçmişine işleyebilir.</p>
+    </div>
+</div>
+
+{% if is_moderator %}
+<div class="card" style="border-color: rgba(245, 158, 11, 0.5);">
+    <h2>
+        Moderatör Öneri Kuyruğu
+        <span class="badge badge-warning">{{ moderator_kuyrugu|length }} Bekliyor · vw_moderator_oneri_kuyrugu</span>
+    </h2>
+
+    {% if moderator_kuyrugu %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Repo &amp; Mevcut Lisans</th>
+                    <th>Öneri Türü &amp; Açıklama</th>
+                    <th>Öneren</th>
+                    <th>Bekleme</th>
+                    <th>Karar (sp_oneri_degerlendir)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in moderator_kuyrugu %}
+                <tr>
+                    <td><strong>#{{ item.oneri_id }}</strong></td>
+                    <td>
+                        <strong><code>{{ item.repo_adi }}</code></strong>
+                        <div class="muted">{{ item.yayinci_adi or '-' }} · Mevcut: <code>{{ item.mevcut_lisans_kodu }}</code></div>
+                    </td>
+                    <td>
+                        <span class="badge badge-primary">{{ item.oneri_turu }}</span>
+                        <div style="margin-top:0.3rem;">{{ item.aciklama }}</div>
+                    </td>
+                    <td>
+                        {{ item.oneriyi_yapan_ad }}
+                        <div class="muted">{{ item.oneriyi_yapan_email or '' }}</div>
+                    </td>
+                    <td class="muted">{{ item.bekleme_saati }} saat</td>
+                    <td style="min-width:260px;">
+                        <form method="POST" action="{{ url_for('moderasyon.oneri_degerlendir', oneri_id=item.oneri_id) }}">
+                            <div style="margin-bottom:0.45rem;">
+                                <select name="yeni_lisans_kodu" style="padding:0.38rem 0.5rem; font-size:0.82rem;">
+                                    <option value="">(Opsiyonel) Yeni lisans uygula...</option>
+                                    {% for l in lisanslar %}
+                                    <option value="{{ l.lisans_kodu }}">{{ l.lisans_kodu }} — {{ l.ad }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="inline-form">
+                                <button type="submit" name="karar" value="onaylandi" class="btn btn-success btn-sm">Onayla</button>
+                                <button type="submit" name="karar" value="reddedildi" class="btn btn-danger btn-sm">Reddet</button>
+                            </div>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">Bekleyen moderasyon önerisi bulunmuyor.</div>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="grid-2">
+    <div class="card">
+        <h2>Yeni Düzeltme Önerisi Gönder</h2>
+        <form method="POST" action="{{ url_for('moderasyon.oneri_olustur') }}">
+            <div class="form-group">
+                <label for="repo_id">İlgili Model / Dataset</label>
+                <select id="repo_id" name="repo_id" required>
+                    <option value="">-- Repo Seçiniz --</option>
+                    {% for r in katalog_repolar %}
+                    <option value="{{ r.repo_id }}">[{{ r.tur|upper }}] {{ r.ad }} (mevcut: {{ r.lisans_kodu }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="tur">Öneri Türü</label>
+                <select id="tur" name="tur" required>
+                    <option value="lisans_duzelt">Lisans Düzelt (lisans_duzelt)</option>
+                    <option value="soy_ekle">Eksik Soy Ağacı Ekle (soy_ekle)</option>
+                    <option value="soy_sil">Hatalı Soy Ağacı Sil (soy_sil)</option>
+                    <option value="dataset_ekle">Eksik Dataset Ekle (dataset_ekle)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="aciklama">Açıklama / Kaynak Bağlantısı</label>
+                <textarea id="aciklama" name="aciklama" rows="3" minlength="10" placeholder="Hatanın detayını ve Hugging Face model kartı referansını yazınız..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Öneriyi Gönder</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Gönderdiğim Öneriler ({{ kullanici_onerileri|length }})</h2>
+        {% if kullanici_onerileri %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Repo</th>
+                        <th>Tür</th>
+                        <th>Durum</th>
+                        <th>Tarih</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for o in kullanici_onerileri %}
+                    <tr>
+                        <td>
+                            <code>{{ o.repo_adi }}</code>
+                            <div class="muted">{{ o.aciklama[:80] }}{% if o.aciklama|length > 80 %}...{% endif %}</div>
+                        </td>
+                        <td><span class="badge badge-muted">{{ o.tur }}</span></td>
+                        <td>
+                            <span class="badge {% if o.durum == 'onaylandi' %}badge-success{% elif o.durum == 'reddedildi' %}badge-danger{% else %}badge-warning{% endif %}">
+                                {{ o.durum }}
+                            </span>
+                            {% if o.moderator_adi %}<div class="muted">{{ o.moderator_adi }}</div>{% endif %}
+                        </td>
+                        <td class="muted">{{ o.tarih.strftime('%d.%m.%Y') if o.tarih else '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">Henüz düzeltme önerisi göndermediniz.</div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card">
+    <h2>Son Katalog Değişiklik Geçmişi <span class="muted" style="font-weight:400;">(degisiklik_gecmisi)</span></h2>
+    {% if son_degisiklikler %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Repo</th>
+                    <th>Alan</th>
+                    <th>Eski Değer</th>
+                    <th>Yeni Değer</th>
+                    <th>Kaynak</th>
+                    <th>Tarih</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in son_degisiklikler %}
+                <tr>
+                    <td><code>{{ d.repo_adi }}</code></td>
+                    <td>{{ d.alan }}</td>
+                    <td><span class="badge badge-muted">{{ d.eski_deger or '-' }}</span></td>
+                    <td><span class="badge badge-success">{{ d.yeni_deger or '-' }}</span></td>
+                    <td><code>{{ d.kaynak }}</code></td>
+                    <td class="muted">{{ d.tarih.strftime('%d.%m.%Y %H:%M') if d.tarih else '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">Henüz kaydedilmiş katalog değişikliği bulunmuyor. Bir lisans önerisi onaylandığında burada görünür.</div>
+    {% endif %}
+</div>
+{% endblock %}
