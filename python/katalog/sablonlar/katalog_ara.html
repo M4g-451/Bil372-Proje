@@ -35,6 +35,19 @@
 </div>
 
 <div class="card">
+    <h2>Hugging Face'ten ekle</h2>
+    <p class="muted" style="margin-bottom:0.9rem;">Katalogda olmayan bir model veya veri kümesinin adını yazın. Kartındaki lisans, görev, temel model ve eğitim verileri okunup kataloğa eklenir. İnternet bağlantısı gerekir.</p>
+    <form method="POST" action="{{ url_for('katalog.hf_ekle') }}" class="inline-form">
+        <select name="tur">
+            <option value="model">model</option>
+            <option value="dataset">dataset</option>
+        </select>
+        <input type="text" name="ad" placeholder="örnek: distilbert/distilbert-base-uncased" style="flex:1; min-width:240px;" required>
+        <button type="submit" class="btn btn-success">Getir</button>
+    </form>
+</div>
+
+<div class="card">
     {% if sonuclar %}
     <div class="table-wrap">
         <table>

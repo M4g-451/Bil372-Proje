@@ -1,7 +1,9 @@
 import os
+from urllib.error import HTTPError, URLError
 from flask import Blueprint, flash, redirect, render_template, request, session, url_for
 from .db import connect
 from .katalog import ara, detay, filtre_secenekleri, sonuc
+from .senkron import kart_getir, uygula
 from .tarama import tara
 
 bp = Blueprint("katalog", __name__, template_folder="sablonlar")
@@ -42,6 +44,31 @@ def repo(rid):
         return redirect(url_for("katalog.katalog"))
     finally:
         db.connection.close()
+
+@bp.route("/katalog/ekle", methods=["POST"])
+def hf_ekle():
+    tur, ad = request.form.get("tur","model"), request.form.get("ad","").strip()
+    try:
+        kart = kart_getir(tur,ad)
+    except ValueError as e:
+        flash(str(e),"danger")
+        return redirect(url_for("katalog.katalog"))
+    except HTTPError as e:
+        flash("Hugging Face'te bu adla erişilebilen bir "+tur+" bulunamadı." if e.code in (401,403,404) else "Hugging Face isteği başarısız oldu ("+str(e.code)+").","danger")
+        return redirect(url_for("katalog.katalog"))
+    except (URLError, OSError):
+        flash("Hugging Face'e ulaşılamadı, internet bağlantısını kontrol edin.","danger")
+        return redirect(url_for("katalog.katalog"))
+    db = baglan()
+    try:
+        rid = uygula(db,tur,ad,kart)
+    except ValueError as e:
+        flash(str(e),"danger")
+        return redirect(url_for("katalog.katalog"))
+    finally:
+        db.connection.close()
+    flash(ad+" Hugging Face'ten okundu ve kataloğa eklendi. Projelerine ekleyip tarayabilirsin.","success")
+    return redirect(url_for("katalog.repo",rid=rid))
 
 @bp.route("/tarama")
 def projeler():

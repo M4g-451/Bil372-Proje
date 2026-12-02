@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Sistem{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Sistem</h1>
+        <p>Veritabanının şu anki durumu, analitik sorgular ve testler. Sitede gezerken sağ alttaki <strong>Nasıl çalıştı?</strong> düğmesi her sayfanın hangi Python fonksiyonlarını ve hangi SQL'leri çalıştırdığını gösterir.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Uygulama nasıl çalışıyor?</h2>
+    <div class="grid-3">
+        <div class="stat-card">
+            <div class="stat-label">1. Tarayıcı ve Flask</div>
+            <div class="stat-sub">Her sayfa bir route fonksiyonuna gider. Giriş, paketler, projelerim ve moderasyon <code>app/routes</code> içinde, katalog ve tarama <code>python/katalog/web.py</code> içinde.</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">2. İş kuralları ve SQL</div>
+            <div class="stat-sub">Route'lar <code>app/services</code> ve <code>app/dal</code> katmanını ya da <code>tarama.py</code> ve <code>katalog.py</code> fonksiyonlarını çağırır. SQL'ler pyodbc ve MySQL Connector/ODBC ile gider, ORM yok.</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">3. MySQL</div>
+            <div class="stat-sub">Kuralların bir kısmı veritabanında çalışır: proje limiti ve abonelik tetikleyicileri, saklı yordamlar, görünümler, roller ve yabancı anahtar kuralları.</div>
+        </div>
+    </div>
+</div>
+
+{% if d.hata %}
+<div class="alert alert-danger">Veritabanına bağlanılamadı: {{ d.hata }}</div>
+{% else %}
+<div class="grid-2">
+    <div class="card">
+        <h2>Bağlantı</h2>
+        <table>
+            <tr><td>MySQL</td><td>{{ d.bilgi.surum }}</td></tr>
+            <tr><td>Veritabanı</td><td>{{ d.bilgi.veritabani }}</td></tr>
+            <tr><td>Bağlanan hesap</td><td>{{ d.bilgi.kullanici }}</td></tr>
+            {% for n in d.nesne %}<tr><td>{{ n.tur|capitalize }} sayısı</td><td>{{ n.n }}</td></tr>{% endfor %}
+            {% if d.roller %}<tr><td>Roller</td><td>{{ d.roller|join(', ') }}</td></tr>{% endif %}
+        </table>
+    </div>
+    <div class="card">
+        <h2>Tablolardaki satır sayıları</h2>
+        <table>
+            {% for s in d.sayilar %}
+            <tr><td><code>{{ s.tablo }}</code></td><td>{{ "{:,}".format(s.sayi).replace(",", ".") }}</td></tr>
+            {% endfor %}
+        </table>
+        <p class="muted">250.000'er satırlık tarama ve bulgu ölçümü ayrı bilOlcum veritabanında yapıldı, sonuçları <code>python/docs/olcum-python</code> içinde.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Tetikleyiciler</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Ad</th><th>Tablo</th><th>Ne zaman</th></tr></thead>
+            <tbody>
+                {% for t in d.tetik %}
+                <tr><td><code>{{ t.ad }}</code></td><td>{{ t.tablo }}</td><td>{{ t.zaman }} {{ t.olay }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<div class="card">
+    <h2>Analitik sorgular</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Sorgu</th><th>Dosya</th><th>Bölüm</th><th></th></tr></thead>
+            <tbody>
+                {% for no, s in sorgular.items() %}
+                <tr>
+                    <td>Q{{ no|replace('-kisit', ' (filtreli)') }}</td>
+                    <td><code>{{ s.dosya }}</code></td>
+                    <td>{{ s.sahip }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('sunum.sorgu', no=no) }}" class="inline-form">
+                            <button type="submit" class="btn btn-primary btn-sm">Çalıştır</button>
+                            <button type="submit" name="plan" value="1" class="btn btn-outline btn-sm">Plan ile</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if sonuc %}
+    <h2 style="margin-top:1rem;">Q{{ sonuc.no }} · {{ sonuc.toplam }} satır · {{ sonuc.ms }} ms</h2>
+    <details><summary class="muted">SQL ({{ sonuc.dosya }})</summary><pre style="white-space:pre-wrap;">{{ sonuc.sql }}</pre></details>
+    {% if sonuc.satirlar %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr>{% for k in sonuc.satirlar[0].keys() %}<th>{{ k }}</th>{% endfor %}</tr></thead>
+            <tbody>
+                {% for r in sonuc.satirlar %}<tr>{% for v in r.values() %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if sonuc.toplam > sonuc.satirlar|length %}<p class="muted">İlk {{ sonuc.satirlar|length }} satır gösteriliyor.</p>{% endif %}
+    {% else %}
+    <div class="empty-state">Bu veride sorgunun koşulunu sağlayan satır yok.</div>
+    {% endif %}
+    {% if sonuc.plan %}<h2 style="margin-top:1rem;">EXPLAIN ANALYZE</h2><pre style="white-space:pre-wrap; font-size:0.8rem;">{{ sonuc.plan }}</pre>{% endif %}
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Testler</h2>
+    <p class="muted">İki tarafın testlerini bu bilgisayarda çalıştırır. Testler kendi deneme kullanıcılarını açıp siler, birkaç saniye sürer.</p>
+    <form method="POST" action="{{ url_for('sunum.test') }}">
+        <button type="submit" class="btn btn-success">Testleri çalıştır</button>
+    </form>
+    {% if testler %}
+    {% for t in testler %}
+    <details style="margin-top:0.8rem;" {% if not t.basari %}open{% endif %}>
+        <summary>
+            <span class="badge {% if t.basari %}badge-success{% else %}badge-danger{% endif %}">{{ 'geçti' if t.basari else 'hata' }}</span>
+            {{ t.ad }} <span class="muted">({{ t.sn }} sn)</span>
+        </summary>
+        <pre style="white-space:pre-wrap; font-size:0.8rem;">{{ t.cikti }}</pre>
+    </details>
+    {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}

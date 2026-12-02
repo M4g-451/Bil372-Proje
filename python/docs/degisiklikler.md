@@ -32,6 +32,8 @@ Kullanıcı ve proje tarafı (app/, sql/, scripts/, docs/) depoya eklendikten so
 - **uygulama.py:** app/ uygulamasını açıp bu sayfaları ekliyor, menüye Katalog ve Tarama bağlantılarını koyuyor.
 - **mysql/04_demo_rol.sql:** katalog_servisi rolü kullanici_log tablosuna yalnız ekleme yapabiliyor (kullanici_id, repo_id, islem). Tarama başlatılınca Q1'in saydığı tarama_baslatma kaydı yazılıyor, log okunamıyor.
 - **tools/kurulum.py:** Bağlantıyı ana klasördeki .env dosyasından da okuyabiliyor.
-- **test_birlesik.py:** Ortak uygulamada üye olma, proje açma, repo ekleme, tarama, yeniden tarama ve başka kullanıcının sonucu görememesi.
+- **katalog/sunum.py, katalog/statik/, katalog/sablonlar/sunum.html:** Sunum paneli. Her istekte çalışan Python fonksiyonlarını ve satırları, veritabanına giden SQL'leri, devreye giren saklı yordam ve tetikleyicileri kaydedip sayfadaki “Nasıl çalıştı?” panelinde gösteriyor. Sistem sayfası tablo sayılarını, tetikleyicileri, Q1–Q5'i ve iki tarafın testlerini çalıştırıyor.
+- **Proje sayfası ve katalog:** Proje sayfasına “Bu projeyi tara” kutusu, katalog sayfasına Hugging Face'ten ekleme formu geldi. Demo verisinin eksi kimlikli projesi app/ sayfalarında 404 veriyordu, uygulama.py eksi kimlik kabul eden route kopyalarını ekliyor.
+- **test_birlesik.py:** Ortak uygulamada üye olma, proje açma, repo ekleme, tarama, yeniden tarama, başka kullanıcının sonucu görememesi, sunum paneli, Sistem sayfası, eksi kimlikli demo projesi ve Hugging Face ekleme.
 
-Ortak veritabanı sıfırdan kurulup (setup_db.py, seed_and_bulk_load.py, sonra katalog betikleri) iki tarafın testleri birlikte çalıştırıldı: test_e2e.py 8/8, test_katalog ve test_sorgular 14 test, test_birlesik 3 test geçti. test_birlesik katalog_app hesabıyla da geçti.
+Ortak veritabanı sıfırdan kurulup (setup_db.py, seed_and_bulk_load.py, sonra katalog betikleri) iki tarafın testleri birlikte çalıştırıldı: test_e2e.py 8/8, test_katalog ve test_sorgular 14 test, test_birlesik 7 test geçti.

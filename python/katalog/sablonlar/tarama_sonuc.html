@@ -5,6 +5,7 @@
 <div class="page-header">
     <div>
         <a href="{{ url_for('katalog.projeler') }}" class="muted">&larr; Taramalara dön</a>
+        &nbsp;·&nbsp; <a href="{{ url_for('proje.proje_detay', proje_id=proje.proje_id) }}" class="muted">Proje sayfası</a>
         <h1 style="margin-top:0.35rem;">{{ proje.ad }} · tarama {{ s.tarama.tarama_id }}</h1>
         <p>
             Amaç: <strong>{{ proje.kullanim_amaci }}</strong> &nbsp;·&nbsp; Sonuç:
