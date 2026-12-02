@@ -1,4 +1,4 @@
-# BIL372 (ÖAS) — EER Diyagramları ve Normalizasyon Analizi (`bilProje`)
+# BIL372 (ÖAS) — EER Diyagramı ve Normalizasyon Analizi (`bilProje`)
 
 Bu belge, ÖAS sorumluluk alanı için ortak `tablolar.sql` şemasına (%100 birebir) uygun olarak klasik **Chen / Elmasri-Navathe EER notasyonunda** (varlıklar dikdörtgen, ilişkiler baklava kutusu, alt sınıflar daire, uçlarda şekil olmadan yalnızca `1`, `N`, `M`) hazırlanmıştır.
 
@@ -69,100 +69,7 @@ flowchart TD
 
 ---
 
-## 2. Birleştirilmiş Tam Sistem EER Diyagramı (Tüm 20 Tablo)
-
-```mermaid
-flowchart TD
-    KULLANICI["KULLANICI (PK: kullanici_id)"]
-    MODERATOR["MODERATOR (PK/FK: kullanici_id)"]
-    PAKET["PAKET (PK: paket_id)"]
-    KULLANICI_LOG["KULLANICI_LOG (PK: log_id)"]
-
-    YAYINCI["YAYINCI (PK: yayinci_id)"]
-    LISANS["LISANS (PK: lisans_kodu)"]
-    GOREV["GOREV (PK: gorev_id)"]
-    REPO["REPO (PK: repo_id)"]
-    MODEL["MODEL (PK/FK: repo_id)"]
-    DATASET["DATASET (PK/FK: repo_id)"]
-
-    ONERI["ONERI (PK: oneri_id)"]
-    DEGISIKLIK["DEGISIKLIK_GECMISI (PK: degisiklik_id)"]
-
-    PROJE["PROJE (PK: proje_id)"]
-    TARAMA["TARAMA (PK: tarama_id)"]
-    BULGU[["BULGU (Zayif Varlik — PK: tarama_id, bulgu_no)"]]
-    TARAMA_ISTEGI["TARAMA_ISTEGI (PK: istek_id)"]
-
-    SP_MOD(("IS-A / kismi"))
-    SP_REPO(("d / tam"))
-
-    R_ABONE{"ABONELIK (baslangic, bitis)"}
-    R_LOG_K{"yapar"}
-    R_LOG_R{"ilgili"}
-    R_YAY{"yayinlar"}
-    R_LIS{"lisanslar"}
-    R_GOR{"gorev"}
-    R_SOY{"SOY_AGACI (iliski_turu)"}
-    R_MD{"MODEL_DATASET"}
-    R_ONERI_K{"onerir"}
-    R_ONERI_M{"karar verir"}
-    R_ONERI_R{"hedef"}
-    R_DEG_R{"gecmis"}
-    R_DEG_O{"kaynak"}
-    R_PROJE{"sahiptir"}
-    R_PR{"PROJE_REPO (eklenme_tarihi)"}
-    R_TAR{"taranir"}
-    R_BUL{"bulgu uretir"}
-    R_BUL_R{"sorunlu / sebep / alternatif"}
-    R_TI_P{"ister"}
-    R_TI_R{"degisen"}
-    R_TI_D{"dogurur"}
-    R_TI_T{"kapatir"}
-
-    KULLANICI --- SP_MOD --- MODERATOR
-    KULLANICI ---|"M"| R_ABONE ---|"N"| PAKET
-    KULLANICI ---|"1"| R_LOG_K ---|"N"| KULLANICI_LOG
-    REPO ---|"1"| R_LOG_R ---|"N"| KULLANICI_LOG
-
-    YAYINCI ---|"1"| R_YAY ---|"N"| REPO
-    LISANS ---|"1"| R_LIS ---|"N"| REPO
-    GOREV ---|"1"| R_GOR ---|"N"| REPO
-    REPO --- SP_REPO --- MODEL
-    SP_REPO --- DATASET
-
-    MODEL ---|"M (tureyen)"| R_SOY ---|"N (ata)"| MODEL
-    MODEL ---|"M"| R_MD ---|"N"| DATASET
-
-    KULLANICI ---|"1"| R_ONERI_K ---|"N"| ONERI
-    MODERATOR ---|"1"| R_ONERI_M ---|"N"| ONERI
-    REPO ---|"1"| R_ONERI_R ---|"N"| ONERI
-    REPO ---|"1"| R_DEG_R ---|"N"| DEGISIKLIK
-    ONERI ---|"1"| R_DEG_O ---|"N"| DEGISIKLIK
-
-    KULLANICI ---|"1"| R_PROJE ---|"N"| PROJE
-    PROJE ---|"M"| R_PR ---|"N"| REPO
-    PROJE ---|"1"| R_TAR ---|"N"| TARAMA
-    TARAMA ---|"1"| R_BUL ---|"N"| BULGU
-    REPO ---|"1"| R_BUL_R ---|"N"| BULGU
-    PROJE ---|"1"| R_TI_P ---|"N"| TARAMA_ISTEGI
-    REPO ---|"1"| R_TI_R ---|"N"| TARAMA_ISTEGI
-    DEGISIKLIK ---|"1"| R_TI_D ---|"N"| TARAMA_ISTEGI
-    TARAMA ---|"1"| R_TI_T ---|"N"| TARAMA_ISTEGI
-
-    classDef entity fill:#1e293b,stroke:#60a5fa,stroke-width:2px,color:#f8fafc
-    classDef weak fill:#451a03,stroke:#f59e0b,stroke-width:3px,color:#fef3c7
-    classDef rel fill:#312e81,stroke:#a78bfa,stroke-width:2px,color:#f5f3ff
-    classDef spec fill:#0f766e,stroke:#2dd4bf,stroke-width:2px,color:#f0fdfa
-
-    class KULLANICI,MODERATOR,PAKET,KULLANICI_LOG,YAYINCI,LISANS,GOREV,REPO,MODEL,DATASET,ONERI,DEGISIKLIK,PROJE,TARAMA,TARAMA_ISTEGI entity
-    class BULGU weak
-    class R_ABONE,R_LOG_K,R_LOG_R,R_YAY,R_LIS,R_GOR,R_SOY,R_MD,R_ONERI_K,R_ONERI_M,R_ONERI_R,R_DEG_R,R_DEG_O,R_PROJE,R_PR,R_TAR,R_BUL,R_BUL_R,R_TI_P,R_TI_R,R_TI_D,R_TI_T rel
-    class SP_MOD,SP_REPO spec
-```
-
----
-
-## 3. Anahtarlar ve Normalizasyon Özeti (ÖAS — 3NF / BCNF)
+## 2. Anahtarlar ve Normalizasyon Özeti (ÖAS — 3NF / BCNF)
 
 | Tablo | Birincil Anahtar (PK) | Aday / Tekil Anahtar | Fonksiyonel Bağımlılıklar | Normal Form |
 |---|---|---|---|---|
