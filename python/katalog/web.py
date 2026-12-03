@@ -1,4 +1,3 @@
-import os
 from urllib.error import HTTPError, URLError
 from flask import Blueprint, flash, redirect, render_template, request, session, url_for
 from .db import connect
@@ -9,12 +8,7 @@ from .tarama import tara
 bp = Blueprint("katalog", __name__, template_folder="sablonlar")
 
 def baglan():
-    dsn = os.environ.get("KATALOG_ODBC")
-    if not dsn:
-        dsn = "DRIVER={%s};SERVER=%s;PORT=%s;DATABASE=%s;UID=%s;PWD=%s;CHARSET=utf8mb4" % (
-            os.getenv("DB_DRIVER","MySQL ODBC 8.4 Unicode Driver"), os.getenv("DB_HOST","127.0.0.1"), os.getenv("DB_PORT","3306"),
-            os.getenv("DB_NAME","bilProje"), os.getenv("DB_USER","root"), os.getenv("DB_PASSWORD",""))
-    return connect(dsn=dsn)
+    return connect()
 
 @bp.before_request
 def giris():

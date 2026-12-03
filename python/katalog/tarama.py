@@ -1,22 +1,14 @@
-from collections import deque
-
 def yollar(db, root):
-    queue = deque([(root, [], "kendi")])
-    seen = set()
-    while queue:
-        rid, names, role = queue.popleft()
-        if rid in seen:
-            continue
-        seen.add(rid)
-        r = db.rows("""SELECT r.repo_id,r.ad,r.tur,r.gorev_id,r.lisans_kodu,l.ticari_kullanim,l.turev_izni,l.atif_zorunlu
-                       FROM repo r JOIN lisans l ON l.lisans_kodu=r.lisans_kodu WHERE r.repo_id=?""", (rid,))[0]
-        path = names + [r["ad"]]
-        yield r, role, path
-        if r["tur"] == "model":
-            for row in db.rows("SELECT ata_model_id FROM soy_agaci WHERE model_id=? ORDER BY ata_model_id", (rid,)):
-                queue.append((row["ata_model_id"], path, "ata"))
-            for row in db.rows("SELECT dataset_id FROM model_dataset WHERE model_id=? ORDER BY dataset_id", (rid,)):
-                queue.append((row["dataset_id"], path, "egitim"))
+    rows = db.rows("""SELECT z.repo_id,z.rol,z.yol,r.ad,r.tur,r.gorev_id,r.lisans_kodu,
+                             l.ticari_kullanim,l.turev_izni,l.atif_zorunlu
+                      FROM (SELECT v.*, ROW_NUMBER() OVER (PARTITION BY v.repo_id ORDER BY v.derinlik, v.yol) AS sira
+                            FROM v_soy_zinciri v WHERE v.kok_id=?) z
+                      JOIN repo r ON r.repo_id=z.repo_id
+                      JOIN lisans l ON l.lisans_kodu=r.lisans_kodu
+                      WHERE z.sira=1
+                      ORDER BY z.derinlik, z.yol""", (root,))
+    for r in rows:
+        yield r, r["rol"], r["yol"].split(" → ")
 
 def ticari_bulgu(kaynak, rol):
     izin = kaynak["ticari_kullanim"]
@@ -58,12 +50,11 @@ def alternatif(db, root, purpose):
 def tara(db, project_id, owner, *, automatic=False, fail=False):
     with db.transaction():
         db.lock_catalog()
-        lock = " FOR UPDATE" if db.mysql else ""
-        project = db.rows("SELECT proje_id,kullanim_amaci FROM proje WHERE proje_id=? AND kullanici_id=?" + lock, (project_id, owner))
+        project = db.rows("SELECT proje_id,kullanim_amaci FROM proje WHERE proje_id=? AND kullanici_id=? FOR UPDATE", (project_id, owner))
         if not project:
             raise ValueError("Proje bulunamadı.")
         purpose = project[0]["kullanim_amaci"]
-        pending = db.rows("SELECT istek_id FROM tarama_istegi WHERE proje_id=? AND durum='bekliyor'" + lock, (project_id,))
+        pending = db.rows("SELECT istek_id FROM tarama_istegi WHERE proje_id=? AND durum='bekliyor' FOR UPDATE", (project_id,))
         if automatic:
             active = db.rows("""SELECT 1 FROM abonelik a JOIN paket p ON p.paket_id=a.paket_id
                 WHERE a.kullanici_id=? AND p.otomatik_tarama=1 AND a.baslangic<=CURRENT_DATE

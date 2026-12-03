@@ -1,6 +1,6 @@
 import os
 import sys
-from katalog.db import ROOT, connect, sqlite_hazirla
+from katalog.db import connect
 from katalog.tarama import tara
 from katalog.senkron import kart_getir, uygula
 
@@ -24,7 +24,6 @@ def tur(db):
             print(p["proje_id"],exc,file=sys.stderr)
     return done
 if __name__=="__main__":
-    if not os.environ.get("KATALOG_ODBC"):sqlite_hazirla(ROOT/"kisisel-demo.sqlite")
     db=connect()
     try:print("Otomatik tarama:",tur(db) or "bekleyen iş yok")
     finally:db.connection.close()

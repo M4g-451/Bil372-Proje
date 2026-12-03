@@ -1,4 +1,3 @@
-from .tarama import yollar
 
 IZIN_ALANLARI = ("ticari_kullanim","turev_izni","atif_zorunlu","ayni_lisansla_paylas")
 
@@ -25,7 +24,10 @@ def detay(db, rid):
         raise ValueError("Repo bulunamadı.")
     table = "model" if row[0]["tur"]=="model" else "dataset"
     return {"repo":row[0], "ozellikler":db.rows("SELECT * FROM "+table+" WHERE repo_id=?",(rid,)),
-            "yollar":[path for _,_,path in yollar(db,rid)],
+            "zincir":db.rows("""SELECT z.derinlik,z.rol,z.yol,r.repo_id,r.ad,r.lisans_kodu,l.ticari_kullanim
+                                FROM v_soy_zinciri z JOIN repo r ON r.repo_id=z.repo_id
+                                JOIN lisans l ON l.lisans_kodu=r.lisans_kodu
+                                WHERE z.kok_id=? ORDER BY z.derinlik,z.yol""",(rid,)),
             "atalar":db.rows("SELECT r.repo_id,r.ad,s.iliski_turu FROM soy_agaci s JOIN repo r ON r.repo_id=s.ata_model_id WHERE s.model_id=? ORDER BY r.ad",(rid,)),
             "egitim_verileri":db.rows("SELECT r.repo_id,r.ad FROM model_dataset m JOIN repo r ON r.repo_id=m.dataset_id WHERE m.model_id=? ORDER BY r.ad",(rid,)),
             "gecmis":db.rows("SELECT alan,eski_deger,yeni_deger,kaynak,tarih FROM degisiklik_gecmisi WHERE repo_id=? ORDER BY degisiklik_id DESC LIMIT 50",(rid,))}
@@ -39,15 +41,10 @@ def sonuc(db, sid, owner):
     return {"tarama":rows[0],"bulgular":findings,"atiflar":sorted({f["kaynak"] for f in findings if f["sorun"]=="atif_gerekli" and f["kaynak"]})}
 
 def etkilenen_projeler(db, rid):
-    queue, seen, projects = [rid],set(),set()
-    while queue:
-        current=queue.pop()
-        if current in seen:
-            continue
-        seen.add(current)
-        projects.update(r["proje_id"] for r in db.rows("SELECT proje_id FROM proje_repo WHERE repo_id=?",(current,)))
-        queue.extend(r["model_id"] for r in db.rows("SELECT model_id FROM soy_agaci WHERE ata_model_id=? UNION SELECT model_id FROM model_dataset WHERE dataset_id=?",(current,current)))
-    return sorted(projects)
+    rows = db.rows("""SELECT DISTINCT pr.proje_id FROM v_soy_zinciri z
+                      JOIN proje_repo pr ON pr.repo_id=z.kok_id
+                      WHERE z.repo_id=? ORDER BY pr.proje_id""", (rid,))
+    return [r["proje_id"] for r in rows]
 
 def degisiklik(db, rid, field, before, after, reason, actor, oneri_id=None):
     if before == after:

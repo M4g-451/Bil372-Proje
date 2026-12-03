@@ -319,8 +319,8 @@ Uygulama Python ve Flask ile yazıldı, MySQL 8'e ODBC ile (pyodbc ve MySQL Conn
 | `scripts/` | Veritabanı kurulumu, örnek veri ve 300.000 satırlık log yüklemesi, Q1 ve Q2 ölçümü, uçtan uca test |
 | `docs/` | Kullanıcı ve proje bölümünün raporu, EER ve normalizasyon, indeks raporu |
 | `python/katalog/` | Katalog, soy ağacı, Hugging Face senkronu, lisans taraması, uygulamadaki Katalog ve Tarama sayfaları |
-| `python/mysql/` | Katalog eklemeleri (görünümler, tetikleyiciler), demo verisi, indeks ve katalog servis rolü |
-| `python/sql/` | Q3, Q4, Q5 ve indeks deneyi için filtreli Q3 |
+| `python/mysql/` | Katalog eklemeleri (görünümler, tetikleyiciler), demo verisi, indeks, katalog servis rolü ve WITH RECURSIVE ile soy zinciri görünümü |
+| `python/sql/` | Q3, Q4, Q5, Q6 ve indeks deneyi için filtreli Q3 |
 | `python/tools/` | Katalog betiklerinin kurulumu, 250.000'er satırlık tarama ve bulgu yüklemesi, ölçüm, MySQL'de kabul denemeleri |
 | `python/docs/` | Katalog ve tarama bölümünün raporu, diyagramlar, ölçümler |
 
@@ -331,7 +331,7 @@ pip install -r requirements.txt
 copy .env.example .env
 python scripts/setup_db.py --reset
 python scripts/seed_and_bulk_load.py
-python python/tools/kurulum.py --dosyalar 01_katalog 02_demo 03_indeks 04_demo_rol
+python python/tools/kurulum.py --dosyalar 01_katalog 02_demo 03_indeks 04_demo_rol 05_soy_zinciri
 python python/uygulama.py
 ```
 
@@ -348,4 +348,4 @@ Sağ alttaki "Nasıl çalıştı?" düğmesi son isteklerde hangi Python fonksiy
 ### Testler
 
 - `python scripts/test_e2e.py`: üyelik, paket, proje limiti, repo ekleme ve moderasyon kuralları
-- `cd python`, sonra `python -m unittest test_katalog test_sorgular test_birlesik`: tarama kuralları, küçük veride Q3-Q5 sonuçları ve ortak uygulamada proje açıp tarama akışı, sunum paneli, Sistem sayfası ve Hugging Face ekleme (`test_birlesik` `.env` ile MySQL'e bağlanıyor)
+- `cd python`, sonra `python -m unittest test_katalog test_sorgular test_birlesik`: tarama kuralları, soy zinciri görünümü, küçük veride Q3-Q6 sonuçları ve ortak uygulamada proje açıp tarama akışı, sunum paneli, Sistem sayfası ve Hugging Face ekleme (hepsi `.env` ile MySQL'e bağlanıyor, test_katalog ve test_sorgular kendi bilTest veritabanını kuruyor)

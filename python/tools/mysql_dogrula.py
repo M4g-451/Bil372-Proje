@@ -3,13 +3,12 @@ import os
 import platform
 import re
 import secrets
-import sqlite3
 from datetime import datetime
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import pyodbc
-from katalog.db import DB,ROOT,connect,init_demo
+from katalog.db import ROOT,connect
 from katalog.katalog import sonuc,lisans_duzenle,ara,detay
 from katalog.tarama import tara
 from katalog.senkron import uygula
@@ -53,7 +52,8 @@ class Kabul:
         v=cur.execute("SELECT VERSION(),@@transaction_isolation").fetchone()
         yaz("Ortam - "+datetime.now().strftime("%Y-%m-%d %H:%M"))
         yaz("  MySQL "+v[0]+" - "+v[1]+" - "+cn.getinfo(pyodbc.SQL_DRIVER_NAME)+" "+cn.getinfo(pyodbc.SQL_DRIVER_VER)+" - pyodbc "+pyodbc.version+" - Python "+platform.python_version())
-        for database,files in ((self.db,["tablolar","01_katalog","02_demo","03_indeks","04_demo_rol"]),(self.sorgu_db,["tablolar","01_katalog","02_demo","03_indeks"])):
+        for database,files in ((self.db,["tablolar","01_katalog","02_demo","03_indeks","04_demo_rol","05_soy_zinciri"]),
+                               (self.sorgu_db,["tablolar","01_katalog","02_demo","03_indeks","05_soy_zinciri"])):
             cur.execute("DROP DATABASE IF EXISTS `"+database+"`")
             for name in files:betik(cn,name,database)
         cur.execute("DROP USER IF EXISTS 'kabul_servis'@'%'")
@@ -72,14 +72,11 @@ class Kabul:
         tables=[r[0] for r in cur.execute("SELECT table_name FROM information_schema.tables WHERE table_schema=? AND table_type='BASE TABLE' ORDER BY 1",self.db)]
         kontrol("22 tablo (20 temel + katalog_kilit + senkron_bag)",len(tables)==22,len(tables))
         views=[r[0] for r in cur.execute("SELECT table_name FROM information_schema.views WHERE table_schema=? ORDER BY 1",self.db)]
-        kontrol("v_katalog ve v_tarama_bulgusu",views==["v_katalog","v_tarama_bulgusu"],", ".join(views))
+        kontrol("v_katalog, v_soy_zinciri ve v_tarama_bulgusu",views==["v_katalog","v_soy_zinciri","v_tarama_bulgusu"],", ".join(views))
         triggers=[r[0] for r in cur.execute("SELECT trigger_name FROM information_schema.triggers WHERE trigger_schema=? ORDER BY 1",self.db)]
         kontrol("Yedi tetikleyici",len(triggers)==7,", ".join(triggers))
-        lite=DB(sqlite3.connect(":memory:",isolation_level=None))
-        init_demo(lite)
-        diff=[t for t in tables+views if [r[0] for r in cur.execute("SELECT column_name FROM information_schema.columns WHERE table_schema=? AND table_name=? ORDER BY ordinal_position",self.db,t)]
-              !=[r[1] for r in lite.connection.execute("PRAGMA table_info("+t+")")]]
-        kontrol("Paneldeki SQLite şeması MySQL ile aynı sütunlarda",not diff,", ".join(diff) or "24 nesne")
+        zincir=[tuple(r) for r in cur.execute("SELECT repo_id,rol,derinlik FROM v_soy_zinciri WHERE kok_id=-1 ORDER BY derinlik")]
+        kontrol("v_soy_zinciri (WITH RECURSIVE): A -> B -> C",zincir==[(-1,"kendi",0),(-2,"ata",1),(-3,"egitim",2)],zincir)
         cn.close()
 
     def kisitlar(self):

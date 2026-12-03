@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from katalog.db import ROOT
+from katalog.db import ROOT,env_dsn
 
 def ifadeler(text):
     delim,part,out=";",[],[]
@@ -33,18 +33,6 @@ def uygula(cn,name,database="bilProje"):
                 for row in cur.fetchall():print("   ",dict(zip(cols,row)))
             if not cur.nextset():break
     cur.close()
-
-def env_dsn():
-    ayar=dict(os.environ)
-    env=ROOT.parent/".env"
-    if env.exists():
-        for line in env.read_text(encoding="utf-8").splitlines():
-            if "=" in line and not line.lstrip().startswith("#"):
-                k,v=line.split("=",1)
-                ayar.setdefault(k.strip(),v.strip())
-    if not ayar.get("DB_USER"):return None
-    return "DRIVER={%s};SERVER=%s;PORT=%s;UID=%s;PWD=%s;CHARSET=utf8mb4"%(ayar.get("DB_DRIVER","MySQL ODBC 8.4 Unicode Driver"),
-        ayar.get("DB_HOST","127.0.0.1"),ayar.get("DB_PORT","3306"),ayar["DB_USER"],ayar.get("DB_PASSWORD",""))
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description="MySQL betiklerini ODBC üzerinden sırayla uygular.")

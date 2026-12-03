@@ -1,11 +1,11 @@
-Ortam - 2026-12-03 16:26
+Ortam - 2026-12-03 16:55
   MySQL 8.0.46-0ubuntu0.24.04.5 - REPEATABLE-READ - libmyodbc9w.so 09.07.0000 - pyodbc 5.5.0 - Python 3.13.18
 
 [1] Şema, görünümler, tetikleyiciler
 PASS 22 tablo (20 temel + katalog_kilit + senkron_bag) - 22
-PASS v_katalog ve v_tarama_bulgusu - v_katalog, v_tarama_bulgusu
+PASS v_katalog, v_soy_zinciri ve v_tarama_bulgusu - v_katalog, v_soy_zinciri, v_tarama_bulgusu
 PASS Yedi tetikleyici - dataset_id_sabit, dataset_tur, model_id_sabit, model_tur, repo_tur_sabit, soy_dongu, soy_uclari
-PASS Paneldeki SQLite şeması MySQL ile aynı sütunlarda - 24 nesne
+PASS v_soy_zinciri (WITH RECURSIVE): A -> B -> C - [(-1, 'kendi', 0), (-2, 'ata', 1), (-3, 'egitim', 2)]
 
 [2] Yabancı anahtar kuralları ve kısıtlar (denemeler ROLLBACK ile geri alınır)
 PASS Projede kullanılan repo silinemez (proje_repo RESTRICT)
@@ -58,5 +58,6 @@ PASS Q3 MySQL sonucu elle hesaplananla aynı - [(201, 'kucuk/d1', 5), (202, 'kuc
 PASS Q3-kisit MySQL sonucu elle hesaplananla aynı - [(201, 'kucuk/d1', 5)]
 PASS Q4 MySQL sonucu elle hesaplananla aynı - [('Küçük yayıncı 1', 5, 100.0)]
 PASS Q5 MySQL sonucu elle hesaplananla aynı - [('dataset_celiskisi', 6), ('atif_gerekli', 4), ('ticari_yasak', 1)]
+PASS Q6 MySQL sonucu elle hesaplananla aynı - [(-1, 'Model seçimi', 3, 2, 1)]
 
-Sonuç: 44 PASS, 0 FAIL
+Sonuç: 45 PASS, 0 FAIL

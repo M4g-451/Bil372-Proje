@@ -1,7 +1,7 @@
 import unittest
-import sqlite3
 from decimal import Decimal
-from katalog.db import DB,ROOT,init_demo
+from katalog.db import ROOT
+from deneme_db import kur
 
 def kucuk_veri(db):
     def ekle(table,cols,rows):
@@ -26,10 +26,12 @@ def kucuk_veri(db):
         ekle("bulgu","tarama_id,bulgu_no,repo_id,sebep_repo_id,sorun,risk_puani",[(1000+t,n,r,c,k,p) for t,n,r,c,k,p in findings])
 
 BEKLENEN={"3":[(201,"kucuk/d1",5),(202,"kucuk/d2",5)],"3-kisit":[(201,"kucuk/d1",5)],
-          "4":[("Küçük yayıncı 1",5,100.0)],"5":[("dataset_celiskisi",6),("atif_gerekli",4),("ticari_yasak",1)]}
+          "4":[("Küçük yayıncı 1",5,100.0)],"5":[("dataset_celiskisi",6),("atif_gerekli",4),("ticari_yasak",1)],
+          "6":[(-1,"Model seçimi",3,2,1)]}
 
 def ozet(no,rows):
     if no in ("3","3-kisit"):return [(int(r["repo_id"]),r["veri_kumesi"],int(r["proje_sayisi"])) for r in rows]
+    if no=="6":return [(int(r["proje_id"]),r["proje"],int(r["kaynak_sayisi"]),int(r["en_derin"]),int(r["sorunlu_kaynak"])) for r in rows]
     if no=="4":return [(r["yayinci"],int(r["bulgu_sayisi"]),round(float(Decimal(str(r["yuksek_risk_yuzdesi"]))),2)) for r in rows]
     return [(r["sorun"],int(r["bulgu_sayisi"])) for r in rows]
 
@@ -38,9 +40,7 @@ def sorgu(no):
 
 class SorguTesti(unittest.TestCase):
     def setUp(self):
-        self.db=DB(sqlite3.connect(":memory:",isolation_level=None))
-        self.db.connection.execute("PRAGMA foreign_keys=ON")
-        init_demo(self.db)
+        self.db=kur()
         kucuk_veri(self.db)
     def tearDown(self):self.db.connection.close()
     def test_elle_hesaplanan_sonuclar(self):
@@ -48,7 +48,7 @@ class SorguTesti(unittest.TestCase):
             with self.subTest(sorgu=no):
                 self.assertEqual(ozet(no,self.db.rows(sorgu(no))),beklenen)
     def test_sorgu_kosullari(self):
-        for no in ("3","4","5"):
+        for no in ("3","4","5","6"):
             sql=sorgu(no).upper()
             with self.subTest(sorgu=no):
                 self.assertGreaterEqual(sql.count("JOIN"),2)

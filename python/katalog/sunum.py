@@ -214,7 +214,7 @@ def sorgular():
     secim = [s.strip() for s in metin.split(";") if s.strip().upper().startswith("SELECT")]
     for no, s in zip(("1","2"), secim):
         out[no] = {"dosya":"sql/öas_06_analitik_sorgular.sql", "sql":s, "sahip":"Kullanıcı ve proje"}
-    for no in ("3","3-kisit","4","5"):
+    for no in ("3","3-kisit","4","5","6"):
         out[no] = {"dosya":"python/sql/"+no+".sql", "sql":(PY/"sql"/(no+".sql")).read_text(encoding="utf-8").strip().rstrip(";"), "sahip":"Katalog ve tarama"}
     return out
 

@@ -37,12 +37,32 @@
         {% else %}
         <div class="empty-state">Bu repo için kayıtlı ata veya eğitim verisi yok.</div>
         {% endif %}
-        {% if d.yollar|length > 1 %}
-        <p class="muted">Taramada izlenen yollar:</p>
-        <ul>{% for y in d.yollar %}<li><code>{{ y|join(' → ') }}</code></li>{% endfor %}</ul>
-        {% endif %}
     </div>
 </div>
+
+{% if d.zincir|length > 1 %}
+<div class="card">
+    <h2>Soy zinciri</h2>
+    <p class="muted">MySQL'deki v_soy_zinciri görünümünden geliyor. Görünüm WITH RECURSIVE ile önce ataları, sonra onların eğitim verilerini buluyor. Tarama da aynı görünümü kullanıyor.</p>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Derinlik</th><th>Rol</th><th>Repo</th><th>Lisans</th><th>Ticari kullanım</th><th>Yol</th></tr></thead>
+            <tbody>
+                {% for z in d.zincir %}
+                <tr>
+                    <td>{{ z.derinlik }}</td>
+                    <td>{{ {"kendi": "kendisi", "ata": "ata model", "egitim": "eğitim verisi"}[z.rol] }}</td>
+                    <td><a href="{{ url_for('katalog.repo', rid=z.repo_id) }}">{{ z.ad }}</a></td>
+                    <td>{{ z.lisans_kodu }}</td>
+                    <td>{% if z.ticari_kullanim is none %}bilinmiyor{% elif z.ticari_kullanim %}evet{% else %}hayır{% endif %}</td>
+                    <td><code>{{ z.yol }}</code></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
 
 <div class="card">
     <h2>Değişiklik geçmişi</h2>
