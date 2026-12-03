@@ -314,15 +314,15 @@ Uygulama Python ve Flask ile yazıldı, MySQL 8'e ODBC ile (pyodbc ve MySQL Conn
 
 | Klasör | İçerik |
 | --- | --- |
-| `app/` | Flask uygulaması: giriş, paketler, projelerim, moderasyon |
-| `sql/` | Tetikleyiciler, görünümler, saklı yordamlar, roller, Q1, Q2 ve indeksleri |
-| `scripts/` | Veritabanı kurulumu, örnek veri ve 300.000 satırlık log yüklemesi, Q1 ve Q2 ölçümü, uçtan uca test |
-| `docs/` | Kullanıcı ve proje bölümünün raporu, EER ve normalizasyon, indeks raporu |
+| `app/` | 3 katmanlı Flask + saf `pyodbc` uygulaması (ORM yok): giriş/üye ol, paketler, projelerim, moderasyon |
+| `sql/` | ÖAS veritabanı nesneleri (`öas_02_triggers.sql` .. `öas_07_indeksler.sql`): tetikleyiciler, görünümler, saklı yordamlar, roller (`rol_kullanici`, `rol_moderator`, `rol_admin`), Q1, Q2 ve indeksleri |
+| `scripts/` | Veritabanı kurulumu (`setup_db.py`), örnek veri ve 300.000 satırlık `kullanici_log` yüklemesi (`seed_and_bulk_load.py`), Q1 ve Q2 `EXPLAIN ANALYZE` ölçümü (`benchmark_explain.py`), uçtan uca ve rollback testi (`test_e2e.py`) |
+| `docs/` | ÖAS final raporu (`öas_son_rapor_kullanici_proje.md`), EER & 1NF–BCNF normalizasyon (`öas_eer_diyagrami_ve_normalizasyon.md`), Graphviz diyagramlar (`docs/diyagram/oas_eer.{dot,svg,pdf}`, `oas_iliskisel.{dot,svg,pdf}`), 5 canlı ekran görüntüsü (`docs/ekranlar/`), Q1–Q2 indeks raporu (`öas_indeks_performans_raporu.md`) ve teslim kontrolü (`öas_teslim_kontrolu.md`) |
 | `python/katalog/` | Katalog, soy ağacı, Hugging Face senkronu, lisans taraması, uygulamadaki Katalog ve Tarama sayfaları |
-| `python/mysql/` | Katalog eklemeleri (görünümler, tetikleyiciler), demo verisi, indeks, katalog servis rolü ve WITH RECURSIVE ile soy zinciri görünümü |
+| `python/mysql/` | Katalog eklemeleri (görünümler, tetikleyiciler), demo verisi, indeks, katalog servis rolü ve `WITH RECURSIVE` ile soy zinciri görünümü |
 | `python/sql/` | Q3, Q4, Q5, Q6 ve indeks deneyi için filtreli Q3 |
 | `python/tools/` | Katalog betiklerinin kurulumu, 250.000'er satırlık tarama ve bulgu yüklemesi, ölçüm, MySQL'de kabul denemeleri |
-| `python/docs/` | Katalog ve tarama bölümünün raporu, diyagramlar, ölçümler |
+| `python/docs/` | Katalog ve tarama bölümünün diyagramları (`katalog-eer.{dot,svg,pdf}`, `iliskisel.{dot,svg,pdf}`), gereksinim belgesi ve ölçüm sonuçları |
 
 ### Çalıştırma
 
@@ -339,13 +339,29 @@ python python/uygulama.py
 
 Uygulama http://127.0.0.1:5000 adresinde açılıyor. Menüdeki Katalog, Tarama ve Sistem sayfaları ile proje sayfasındaki "Bu projeyi tara" kutusu `python/` tarafından, diğer sayfalar `app/` tarafından geliyor. `python run.py` yalnız kullanıcı ve proje ekranlarını açıyor.
 
-Demo akışı: Projelerim'de ticari amaçlı bir proje aç, `demo/model-a` reposunu ekle, proje sayfasında "Bu projeyi tara"'ya bas. Model A'nın temel modeli B, ticari kullanımı kısıtlı C verisiyle eğitildiği için sonuç riskli çıkıyor ve `demo/alternatif` öneriliyor. Projenin amacı akademik yapılıp tekrar taranınca sonuç uygun oluyor. Katalog sayfasından Hugging Face'teki bir model adı yazılıp (örneğin `distilbert/distilbert-base-uncased`, internet gerekir) kataloğa eklenebiliyor; bu model projeye eklenip taranınca eğitim verilerinin lisansı katalogda bilinmediği için sonuç dikkat çıkıyor.
+**Demo hesapları (şifresiz e-posta girişi):** `ogrenci@bil372.edu.tr` (Ücretsiz · limit 3), `gelistirici@bil372.edu.tr` (Standart · limit 15), `moderator@bil372.edu.tr` (Moderatör · Sınırsız), `demo@example.invalid` (A → B → C demo örneği).
+
+Demo akışı:
+1. `ogrenci@bil372.edu.tr` ile giriş yapıp 4. proje denemesinde `trg_proje_limit_kontrol` (SQLSTATE 45000) engelini, Paketler sayfasında Standart pakete geçişi (`sp_paket_satin_al` + `trg_tek_aktif_abonelik`) ve Moderasyon kuyruğunda öneri onayını (`vw_moderator_oneri_kuyrugu`, `sp_oneri_degerlendir`) göster.
+2. Projelerim'de ticari amaçlı bir proje aç, `demo/model-a` reposunu ekle, proje sayfasında "Bu projeyi tara"'ya bas. Model A'nın temel modeli B, ticari kullanımı kısıtlı C verisiyle eğitildiği için sonuç riskli çıkıyor ve `demo/alternatif` öneriliyor. Projenin amacı akademik yapılıp tekrar taranınca sonuç uygun oluyor (ve amaç değişimi `trg_proje_amac_degisimi` ile otomatik `tarama_istegi` açıyor).
+3. Katalog sayfasından Hugging Face'teki bir model adı yazılıp (örneğin `distilbert/distilbert-base-uncased`, internet gerekir) kataloğa eklenebiliyor; bu model projeye eklenip taranınca eğitim verilerinin lisansı katalogda bilinmediği için sonuç dikkat çıkıyor.
 
 ### Sunumda
 
 Sağ alttaki "Nasıl çalıştı?" düğmesi son isteklerde hangi Python fonksiyonlarının çalıştığını (tıklanınca kodu açılıyor, çalışan satırlar yeşil), hangi SQL'lerin veritabanına gittiğini ve hangi saklı yordam, görünüm ve tetikleyicilerin devreye girdiğini gösteriyor. Veritabanı bir işlemi reddederse (örneğin proje limiti) hata mesajı da orada görünüyor. Menüdeki Sistem sayfası tablo sayılarını ve tetikleyicileri listeliyor, Q1-Q5'i istenirse EXPLAIN ANALYZE ile çalıştırıyor ve iki tarafın testlerini tek düğmeyle çalıştırıyor.
 
+### Diyagramlar, Ölçümler ve Raporlar
+
+- **Kullanıcı, Abonelik, Proje ve Moderasyon (ÖAS):**
+  - Final Raporu (ekran görüntüleri dahil): `docs/öas_son_rapor_kullanici_proje.md`
+  - EER & İlişkisel Şema (Graphviz PDF/SVG/DOT): `docs/diyagram/oas_eer.pdf`, `docs/diyagram/oas_iliskisel.pdf`, `docs/öas_eer_diyagrami_ve_normalizasyon.md`
+  - Q1–Q2 İndeks Performans Raporu (`kullanici_log` 300.000 satır, Q1: `1537,33 ms → 410,80 ms` · 3,74x): `docs/öas_indeks_performans_raporu.md` (`python scripts/benchmark_explain.py`)
+  - Web Ekran Görüntüleri: `docs/ekranlar/oas_01_giris.png` .. `oas_05_moderasyon.jpg`
+- **Katalog ve Lisans Taraması:**
+  - EER & İlişkisel Şema (Graphviz PDF/SVG/DOT): `python/docs/diyagram/katalog-eer.pdf`, `python/docs/diyagram/iliskisel.pdf`
+  - Q3–Q5 Ölçüm Karşılaştırması (`tarama` ve `bulgu` 250.000'er satır, filtreli Q3: ~13x hızlanma): `python/docs/olcum-karsilastirma.md`
+
 ### Testler
 
-- `python scripts/test_e2e.py`: üyelik, paket, proje limiti, repo ekleme ve moderasyon kuralları
-- `cd python`, sonra `python -m unittest test_katalog test_sorgular test_birlesik`: tarama kuralları, soy zinciri görünümü, küçük veride Q3-Q6 sonuçları ve ortak uygulamada proje açıp tarama akışı, sunum paneli, Sistem sayfası ve Hugging Face ekleme (hepsi `.env` ile MySQL'e bağlanıyor, test_katalog ve test_sorgular kendi bilTest veritabanını kuruyor)
+- `python scripts/test_e2e.py`: üyelik, otomatik ücretsiz paket, paket yükseltme/düşürme, ek hizmet limit koruması, proje limiti (`SQLSTATE 45000`), repo ekleme PK engeli, amaç değişimi tetikleyicisi ve moderasyon `ROLLBACK` testi (8/8).
+- `cd python`, sonra `python -m unittest test_katalog test_sorgular test_birlesik`: tarama kuralları, soy zinciri görünümü, küçük veride Q3-Q6 sonuçları ve ortak uygulamada proje açıp tarama akışı, sunum paneli, Sistem sayfası ve Hugging Face ekleme (hepsi `.env` ile MySQL'e bağlanıyor, `test_katalog` ve `test_sorgular` kendi `bilTest` veritabanını kuruyor).
