@@ -4,10 +4,10 @@ Yapay zekâ modellerinin soy ağacını tarayıp bir projede kullanılan model v
 
 ## Ekip
 
-| Ad Soyad | Öğrenci No |
-| --- | --- |
-| | |
-| | |
+| Ad Soyad | Öğrenci No | Sorumlu Olduğu Kısım |
+| --- | --- | --- |
+| Mustafa Giray Akın | 231101043 | Katalog, soy ağacı ve lisans taraması; Q3, Q4, Q6 ve indeks deneyi |
+| Ömer Ali Sarıcalar | 211101061 | Kullanıcı, abonelik, proje ve moderasyon; Q1, Q2 ve indeksleri |
 
 ## Proje konusu
 
