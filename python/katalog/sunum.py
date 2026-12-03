@@ -1,4 +1,3 @@
-import ast
 import json
 import re
 import subprocess
@@ -16,7 +15,6 @@ bp = Blueprint("sunum", __name__, template_folder="sablonlar", static_folder="st
 
 yerel = threading.local()
 gecmis = []
-kilit = threading.Lock()
 dosyalar = {}
 araliklar = {}
 meta = {}
@@ -57,43 +55,34 @@ def izle(frame, olay, arg):
 
 class Imlec:
     def __init__(self, cur):
-        object.__setattr__(self, "_c", cur)
+        self.cur = cur
     def __getattr__(self, ad):
-        return getattr(self._c, ad)
-    def __setattr__(self, ad, deger):
-        setattr(self._c, ad, deger)
+        return getattr(self.cur, ad)
     def __iter__(self):
-        return iter(self._c)
+        return iter(self.cur)
     def execute(self, sql, *args):
-        t, hata = time.perf_counter(), None
+        bas = time.perf_counter()
         try:
-            self._c.execute(sql, *args)
-            return self
+            self.cur.execute(sql, *args)
         except Exception as e:
-            hata = str(e)
+            sql_yaz(sql, args, bas, str(e), self.cur)
             raise
-        finally:
-            sql_yaz(sql, args[0] if len(args) == 1 and isinstance(args[0], (tuple, list)) else args, t, hata, self._c)
-    def executemany(self, sql, satirlar):
-        t = time.perf_counter()
-        self._c.executemany(sql, satirlar)
-        sql_yaz(sql, ["%d satır" % len(satirlar)], t, None, self._c)
+        sql_yaz(sql, args, bas, None, self.cur)
+        return self
 
 class Baglanti:
     def __init__(self, cn):
-        object.__setattr__(self, "_c", cn)
+        self.cn = cn
     def __getattr__(self, ad):
-        return getattr(self._c, ad)
-    def __setattr__(self, ad, deger):
-        setattr(self._c, ad, deger)
+        return getattr(self.cn, ad)
     def cursor(self):
-        return Imlec(self._c.cursor())
+        return Imlec(self.cn.cursor())
     def commit(self):
         sql_yaz("COMMIT", (), time.perf_counter(), None, None)
-        self._c.commit()
+        self.cn.commit()
     def rollback(self):
         sql_yaz("ROLLBACK", (), time.perf_counter(), None, None)
-        self._c.rollback()
+        self.cn.rollback()
 
 def izli_connect(*args, **kwargs):
     cn = asil_connect(*args, **kwargs)
@@ -132,6 +121,8 @@ def sql_yaz(sql, args, t, hata, cur):
     kayit = getattr(yerel, "kayit", None)
     if kayit is None:
         return
+    if len(args) == 1 and isinstance(args[0], (tuple, list)):
+        args = args[0]
     metin = " ".join(str(sql).split())
     yordam = re.match(r"\s*CALL\s+(\w+)", metin, re.I)
     satir = None
@@ -147,18 +138,23 @@ def sql_yaz(sql, args, t, hata, cur):
 
 def kod_parcasi(yol, ilk, calisan):
     if yol not in araliklar:
-        metin = (KOK/yol).read_text(encoding="utf-8")
-        son = {}
-        for n in ast.walk(ast.parse(metin)):
-            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                for bas in [n.lineno]+[d.lineno for d in n.decorator_list]:
-                    son[bas] = n.end_lineno
-        araliklar[yol] = (metin.splitlines(), son)
-    satirlar, son = araliklar[yol]
+        araliklar[yol] = (KOK/yol).read_text(encoding="utf-8").splitlines()
+    satirlar = araliklar[yol]
     bas = ilk
     while bas > 1 and satirlar[bas-2].lstrip().startswith("@"):
         bas -= 1
-    bit = son.get(ilk, min(ilk+20, len(satirlar)))
+    tanim = ilk
+    while tanim < len(satirlar) and satirlar[tanim-1].lstrip().startswith("@"):
+        tanim += 1
+    girinti = len(satirlar[tanim-1]) - len(satirlar[tanim-1].lstrip())
+    bit = tanim
+    for n in range(tanim+1, len(satirlar)+1):
+        satir = satirlar[n-1]
+        if not satir.strip():
+            continue
+        if len(satir) - len(satir.lstrip()) <= girinti:
+            break
+        bit = n
     return [[n, satirlar[n-1], n in calisan] for n in range(bas, bit+1)]
 
 def basla():
@@ -191,9 +187,8 @@ def bitir(resp):
             "ms":round((time.perf_counter()-kayit["t"])*1000, 1), "sahip":sahip(ilk) if ilk else "",
             "cagri":[{**c, "sahip":sahip(c["dosya"])} for c in kayit["cagri"]], "kod":kod, "sql":kayit["sql"],
             "yonlendirme":resp.headers.get("Location")}
-    with kilit:
-        gecmis.append(ozet)
-        del gecmis[:-12]
+    gecmis.append(ozet)
+    del gecmis[:-12]
     if resp.mimetype == "text/html" and not resp.direct_passthrough and "</body>" in resp.get_data(as_text=True):
         veri = json.dumps(list(reversed(gecmis[-6:])), ensure_ascii=False, default=str).replace("</", "<\\/")
         ek = ('<link rel="stylesheet" href="%s"><div id="sunum-kok"></div><script id="sunum-veri" type="application/json">%s</script>'

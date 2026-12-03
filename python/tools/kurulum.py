@@ -54,7 +54,8 @@ if __name__=="__main__":
     parser.add_argument("--sifirla",action="store_true")
     args=parser.parse_args()
     if not args.dsn:raise SystemExit("KATALOG_ODBC_YONETICI, .env veya --dsn gerekli.")
-    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,63}",args.veritabani):raise SystemExit("Veritabanı adı geçersiz.")
+    if not args.veritabani.isidentifier():
+        raise SystemExit("Veritabanı adı geçersiz.")
     import pyodbc
     cn=pyodbc.connect(args.dsn,autocommit=True)
     try:

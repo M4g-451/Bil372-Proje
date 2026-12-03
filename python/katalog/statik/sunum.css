@@ -1,32 +1,216 @@
-#sunum-ac{position:fixed;right:18px;bottom:18px;z-index:1000;background:var(--primary);color:#fff;border:0;border-radius:999px;padding:.6rem 1rem;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-#sunum-ac:hover{background:var(--primary-hover)}
-#sunum{position:fixed;top:0;right:0;bottom:0;width:min(620px,100vw);z-index:1001;background:var(--bg-soft);border-left:1px solid var(--border);display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.4)}
-#sunum[hidden]{display:none}
-#sunum header{display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem;border-bottom:1px solid var(--border)}
-#sunum header h2{font-size:1rem;flex:1}
-#sunum header button{background:none;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:.25rem .6rem;cursor:pointer}
-#sunum .govde{overflow:auto;padding:.8rem 1rem;flex:1}
-#sunum .istek{border:1px solid var(--border);border-radius:10px;margin-bottom:.8rem;background:var(--card)}
-#sunum .istek>summary{cursor:pointer;padding:.6rem .8rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;list-style:none}
-#sunum .istek>summary::-webkit-details-marker{display:none}
-#sunum .yol{font-family:ui-monospace,Consolas,monospace;font-size:.85rem}
-#sunum .ic{padding:0 .8rem .8rem}
-#sunum h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:.8rem 0 .4rem}
-#sunum .cagri{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;cursor:pointer;padding:.15rem .3rem;border-radius:6px;display:flex;gap:.4rem}
-#sunum .cagri:hover,#sunum .cagri.secili{background:rgba(59,130,246,.18)}
-#sunum .cagri .dosya{color:var(--muted)}
-#sunum .sql{border-left:3px solid var(--border);padding:.35rem .5rem;margin:.35rem 0;font-size:.8rem}
-#sunum .sql.yazma{border-left-color:var(--warning)}
-#sunum .sql.islem{border-left-color:var(--info)}
-#sunum .sql.hatali{border-left-color:var(--danger);background:rgba(239,68,68,.08)}
-#sunum .sql code{display:block;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Consolas,monospace;color:var(--text)}
-#sunum .bilgi{color:var(--muted);font-size:.75rem;margin-top:.2rem;display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
-#sunum .kod{background:#0b1220;border:1px solid var(--border);border-radius:8px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;margin-top:.4rem}
-#sunum .kod div{white-space:pre;padding:0 .5rem}
-#sunum .kod div.calisti{background:rgba(16,185,129,.16)}
-#sunum .kod span{display:inline-block;width:2.6rem;color:var(--muted);user-select:none}
-#sunum .ozet{font-size:.85rem;margin:.3rem 0 .2rem}
-#sunum .tetik{cursor:pointer}
-#sunum pre.govde-kod{white-space:pre-wrap;background:#0b1220;border:1px solid var(--border);border-radius:8px;padding:.5rem;font-size:.75rem;margin-top:.4rem}
-#sunum label.secim{font-size:.75rem;color:var(--muted);display:flex;gap:.3rem;align-items:center;cursor:pointer}
-#sunum .cagri .kez{color:var(--warning)}
+#sunum-ac {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 1000;
+    background: var(--primary);
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    padding: .6rem 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,.35);
+}
+
+#sunum-ac:hover {
+    background: var(--primary-hover);
+}
+
+#sunum {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(620px,100vw);
+    z-index: 1001;
+    background: var(--bg-soft);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -10px 0 30px rgba(0,0,0,.4);
+}
+
+#sunum[hidden] {
+    display: none;
+}
+
+#sunum header {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .8rem 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+#sunum header h2 {
+    font-size: 1rem;
+    flex: 1;
+}
+
+#sunum header button {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: .25rem .6rem;
+    cursor: pointer;
+}
+
+#sunum .govde {
+    overflow: auto;
+    padding: .8rem 1rem;
+    flex: 1;
+}
+
+#sunum .istek {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: .8rem;
+    background: var(--card);
+}
+
+#sunum .istek>summary {
+    cursor: pointer;
+    padding: .6rem .8rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    align-items: center;
+    list-style: none;
+}
+
+#sunum .istek>summary::-webkit-details-marker {
+    display: none;
+}
+
+#sunum .yol {
+    font-family: ui-monospace,Consolas,monospace;
+    font-size: .85rem;
+}
+
+#sunum .ic {
+    padding: 0 .8rem .8rem;
+}
+
+#sunum h3 {
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--muted);
+    margin: .8rem 0 .4rem;
+}
+
+#sunum .cagri {
+    font-family: ui-monospace,Consolas,monospace;
+    font-size: .8rem;
+    cursor: pointer;
+    padding: .15rem .3rem;
+    border-radius: 6px;
+    display: flex;
+    gap: .4rem;
+}
+
+#sunum .cagri:hover,#sunum .cagri.secili {
+    background: rgba(59,130,246,.18);
+}
+
+#sunum .cagri .dosya {
+    color: var(--muted);
+}
+
+#sunum .sql {
+    border-left: 3px solid var(--border);
+    padding: .35rem .5rem;
+    margin: .35rem 0;
+    font-size: .8rem;
+}
+
+#sunum .sql.yazma {
+    border-left-color: var(--warning);
+}
+
+#sunum .sql.islem {
+    border-left-color: var(--info);
+}
+
+#sunum .sql.hatali {
+    border-left-color: var(--danger);
+    background: rgba(239,68,68,.08);
+}
+
+#sunum .sql code {
+    display: block;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: ui-monospace,Consolas,monospace;
+    color: var(--text);
+}
+
+#sunum .bilgi {
+    color: var(--muted);
+    font-size: .75rem;
+    margin-top: .2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+    align-items: center;
+}
+
+#sunum .kod {
+    background: #0b1220;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: auto;
+    font-family: ui-monospace,Consolas,monospace;
+    font-size: .78rem;
+    margin-top: .4rem;
+}
+
+#sunum .kod div {
+    white-space: pre;
+    padding: 0 .5rem;
+}
+
+#sunum .kod div.calisti {
+    background: rgba(16,185,129,.16);
+}
+
+#sunum .kod span {
+    display: inline-block;
+    width: 2.6rem;
+    color: var(--muted);
+    user-select: none;
+}
+
+#sunum .ozet {
+    font-size: .85rem;
+    margin: .3rem 0 .2rem;
+}
+
+#sunum .tetik {
+    cursor: pointer;
+}
+
+#sunum pre.govde-kod {
+    white-space: pre-wrap;
+    background: #0b1220;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .5rem;
+    font-size: .75rem;
+    margin-top: .4rem;
+}
+
+#sunum label.secim {
+    font-size: .75rem;
+    color: var(--muted);
+    display: flex;
+    gap: .3rem;
+    align-items: center;
+    cursor: pointer;
+}
+
+#sunum .cagri .kez {
+    color: var(--warning);
+}

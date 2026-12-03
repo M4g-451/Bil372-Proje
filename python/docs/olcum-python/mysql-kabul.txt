@@ -1,4 +1,4 @@
-Ortam - 2026-12-03 16:07
+Ortam - 2026-12-03 16:26
   MySQL 8.0.46-0ubuntu0.24.04.5 - REPEATABLE-READ - libmyodbc9w.so 09.07.0000 - pyodbc 5.5.0 - Python 3.13.18
 
 [1] Şema, görünümler, tetikleyiciler
@@ -45,13 +45,13 @@ PASS Kontrollü hata: tarama, bulgu, risk ve istek değişmedi - (2, 3, 'uygun',
 PASS Son isteği kapatırken MySQL hatası: bütün yazımlar geri alındı
 PASS Hatasız çalışmada COMMIT: dört değişiklik birlikte yazıldı - (3, 4, 'riskli', 0)
 
-[6] Panel işlemleri MySQL'de (katalog_servisi)
-PASS Panel durum
-PASS Panel tara
-PASS Panel katalog
-PASS Panel detay
-PASS Panel rapor 3-kisit - indeks_haric, indeks_acik
-PASS Panel rapor 5 - indeks_haric, indeks_acik
+[6] Katalog ve tarama sayfalarının kullandığı fonksiyonlar (katalog_servisi)
+PASS Tarama sonucu okunuyor
+PASS Proje durumu riskli
+PASS Katalog araması
+PASS Repo detayı
+PASS Q3-kisit EXPLAIN ANALYZE
+PASS Q5 EXPLAIN ANALYZE
 
 [7] Q3, Q4, Q5 - elle hesaplanan küçük veri
 PASS Q3 MySQL sonucu elle hesaplananla aynı - [(201, 'kucuk/d1', 5), (202, 'kucuk/d2', 5)]

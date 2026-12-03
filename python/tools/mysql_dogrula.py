@@ -10,10 +10,9 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import pyodbc
 from katalog.db import DB,ROOT,connect,init_demo
-from katalog.katalog import sonuc,lisans_duzenle
+from katalog.katalog import sonuc,lisans_duzenle,ara,detay
 from katalog.tarama import tara
 from katalog.senkron import uygula
-from katalog.islemler import calistir
 from tools.kurulum import uygula as betik
 from test_sorgular import BEKLENEN,kucuk_veri,ozet
 
@@ -57,14 +56,14 @@ class Kabul:
         for database,files in ((self.db,["tablolar","01_katalog","02_demo","03_indeks","04_demo_rol"]),(self.sorgu_db,["tablolar","01_katalog","02_demo","03_indeks"])):
             cur.execute("DROP DATABASE IF EXISTS `"+database+"`")
             for name in files:betik(cn,name,database)
-        cur.execute("DROP USER IF EXISTS 'kabul_panel'@'%'")
-        cur.execute("CREATE USER 'kabul_panel'@'%' IDENTIFIED BY '"+self.password+"'")
-        cur.execute("GRANT 'katalog_servisi' TO 'kabul_panel'@'%'")
-        cur.execute("SET DEFAULT ROLE 'katalog_servisi' TO 'kabul_panel'@'%'")
+        cur.execute("DROP USER IF EXISTS 'kabul_servis'@'%'")
+        cur.execute("CREATE USER 'kabul_servis'@'%' IDENTIFIED BY '"+self.password+"'")
+        cur.execute("GRANT 'katalog_servisi' TO 'kabul_servis'@'%'")
+        cur.execute("SET DEFAULT ROLE 'katalog_servisi' TO 'kabul_servis'@'%'")
         cn.close()
 
     def servis(self):
-        return connect(dsn=self.dsn(self.db,"kabul_panel"))
+        return connect(dsn=self.dsn(self.db,"kabul_servis"))
 
     def sema(self):
         yaz("\n[1] Şema, görünümler, tetikleyiciler")
@@ -101,7 +100,9 @@ class Kabul:
         def proje():
             cur.execute("DELETE FROM proje WHERE proje_id=-1")
             kontrol("Proje silinince tarama, bulgu ve istekleri CASCADE ile silinir",
-                    (one("SELECT COUNT(*) FROM tarama WHERE proje_id=-1"),one(f"SELECT COUNT(*) FROM bulgu WHERE tarama_id={sid}"),one("SELECT COUNT(*) FROM tarama_istegi WHERE proje_id=-1"))==(0,0,0))
+                    (one("SELECT COUNT(*) FROM tarama WHERE proje_id=-1"),
+                     one(f"SELECT COUNT(*) FROM bulgu WHERE tarama_id={sid}"),
+                     one("SELECT COUNT(*) FROM tarama_istegi WHERE proje_id=-1"))==(0,0,0))
         dene(proje)
         def yayinci():
             cur.execute("DELETE FROM yayinci WHERE yayinci_id=-1")
@@ -126,7 +127,7 @@ class Kabul:
 
     def rol(self):
         yaz("\n[3] katalog_servisi rolü - izin verilen ve reddedilen işlemler, GRANT ve REVOKE")
-        cn=pyodbc.connect(self.dsn(self.db,"kabul_panel"),autocommit=True)
+        cn=pyodbc.connect(self.dsn(self.db,"kabul_servis"),autocommit=True)
         cur=cn.cursor()
         kontrol("Katalog görünümü okunur",cur.execute("SELECT COUNT(*) FROM v_katalog").fetchone()[0]==4)
         kontrol("Kullanıcının adı okunamaz (sütun yetkisi yok)",hata_kodu(lambda:cur.execute("SELECT ad_soyad FROM kullanici"))==1143)
@@ -184,7 +185,8 @@ class Kabul:
         db=self.servis()
         try:tara(db,-1,-1,fail=True)
         except ValueError:pass
-        kontrol("Kontrollü hata: tarama, bulgu, risk ve istek değişmedi",state()==before,str(before)+" - "+" -> ".join(x["sql"] for x in db.log if x["sql"] in ("START TRANSACTION","COMMIT","ROLLBACK")))
+        islemler=[x["sql"] for x in db.log if x["sql"] in ("START TRANSACTION","COMMIT","ROLLBACK")]
+        kontrol("Kontrollü hata: tarama, bulgu, risk ve istek değişmedi",state()==before,str(before)+" - "+" -> ".join(islemler))
         watch.execute("CREATE TRIGGER kabul_hata BEFORE UPDATE ON tarama_istegi FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Kabul testi'")
         try:
             tara(db,-1,-1)
@@ -199,13 +201,17 @@ class Kabul:
         db.connection.close()
         watch.connection.close()
 
-    def panel(self):
-        yaz("\n[6] Panel işlemleri MySQL'de (katalog_servisi)")
+    def ekranlar(self):
+        yaz("\n[6] Katalog ve tarama sayfalarının kullandığı fonksiyonlar (katalog_servisi)")
         db=self.servis()
-        for p in ({"action":"durum"},{"action":"tara"},{"action":"katalog","q":"demo","gorev":"metin-ozetleme"},{"action":"detay","id":-1},
-                  {"action":"rapor","no":"3-kisit","plan":True},{"action":"rapor","no":"5","plan":True}):
-            r=calistir(db,p,-1,-1)
-            kontrol("Panel "+p["action"]+(" "+p["no"] if "no" in p else ""),r["ok"],r["hata"] or ", ".join(k for k in r["veri"] if k.startswith("indeks")))
+        sid=tara(db,-1,-1)
+        kontrol("Tarama sonucu okunuyor",len(sonuc(db,sid,-1)["bulgular"])==1)
+        kontrol("Proje durumu riskli",db.rows("SELECT risk_durumu FROM proje WHERE proje_id=-1")[0]["risk_durumu"]=="riskli")
+        kontrol("Katalog araması",len(ara(db,"demo",gorev="metin-ozetleme"))>0)
+        kontrol("Repo detayı",detay(db,-1)["repo"]["ad"]=="demo/model-a")
+        for no in ("3-kisit","5"):
+            sorgu=(ROOT/"sql"/(no+".sql")).read_text(encoding="utf-8")
+            kontrol("Q"+no+" EXPLAIN ANALYZE",len(db.rows("EXPLAIN ANALYZE "+sorgu))>0)
         db.connection.close()
 
     def sorgular(self):
@@ -227,11 +233,11 @@ if __name__=="__main__":
     if not args.dsn or "bilProje" in (args.kabul,args.sorgu):raise SystemExit("Yönetici DSN gerekli; denemeler bilProje üzerinde yapılmaz.")
     k=Kabul(args.dsn,args.kabul,args.sorgu)
     k.hazirla()
-    for step in (k.sema,k.kisitlar,k.rol,k.tarama,k.rollback,k.panel,k.sorgular):
+    for step in (k.sema,k.kisitlar,k.rol,k.tarama,k.rollback,k.ekranlar,k.sorgular):
         try:step()
         except Exception as e:kontrol(step.__name__+" beklenmeyen hata",False,repr(e))
     cn=k.admin()
-    cn.cursor().execute("DROP USER IF EXISTS 'kabul_panel'@'%'")
+    cn.cursor().execute("DROP USER IF EXISTS 'kabul_servis'@'%'")
     cn.close()
     passed=sum(l.startswith("PASS") for l in lines)
     failed=sum(l.startswith("FAIL") for l in lines)

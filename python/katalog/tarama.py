@@ -8,7 +8,8 @@ def yollar(db, root):
         if rid in seen:
             continue
         seen.add(rid)
-        r = db.rows("SELECT r.repo_id,r.ad,r.tur,r.gorev_id,r.lisans_kodu,l.ticari_kullanim,l.turev_izni,l.atif_zorunlu FROM repo r JOIN lisans l ON l.lisans_kodu=r.lisans_kodu WHERE r.repo_id=?", (rid,))[0]
+        r = db.rows("""SELECT r.repo_id,r.ad,r.tur,r.gorev_id,r.lisans_kodu,l.ticari_kullanim,l.turev_izni,l.atif_zorunlu
+                       FROM repo r JOIN lisans l ON l.lisans_kodu=r.lisans_kodu WHERE r.repo_id=?""", (rid,))[0]
         path = names + [r["ad"]]
         yield r, role, path
         if r["tur"] == "model":

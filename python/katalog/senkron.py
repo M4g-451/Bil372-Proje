@@ -1,10 +1,10 @@
 import json
-import re
 from urllib.request import Request, urlopen
 from .katalog import degisiklik
 
 def isim(ad):
-    if not isinstance(ad,str) or len(ad)>200 or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*(/[A-Za-z0-9][A-Za-z0-9._-]*)?", ad):
+    ad = str(ad).strip()
+    if not ad or " " in ad or ad.count("/") > 1:
         raise ValueError("Repo adı geçersiz.")
     return ad
 
@@ -14,16 +14,14 @@ def kart_getir(tur, ad):
     endpoint="models" if tur=="model" else "datasets"
     url="https://huggingface.co/api/"+endpoint+"/"+isim(ad)
     with urlopen(Request(url,headers={"Accept":"application/json"}),timeout=15) as response:
-        raw=response.read(4_000_001)
-    if len(raw)>4_000_000: raise ValueError("Kart çok büyük.")
-    return json.loads(raw)
+        return json.load(response)
 
 def uygula(db,tur,ad,kart):
-    isim(ad)
+    ad=isim(ad)
     if tur not in ("model","dataset"): raise ValueError("Tür geçersiz.")
     sha=kart.get("sha")
-    if not isinstance(sha,str) or not re.fullmatch("[a-fA-F0-9]{40}",sha):
-        raise ValueError("Kartta geçerli bir sürüm yok.")
+    if not sha:
+        raise ValueError("Kartta sürüm bilgisi yok.")
     card=kart.get("cardData") or {}
     code=card.get("license")
     if not isinstance(code,str) or not code.strip() or len(code)>50: code="BILINMIYOR"

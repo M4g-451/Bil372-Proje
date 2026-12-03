@@ -47,7 +47,8 @@ def yukle(db,n,dest):
                 when=t+timedelta(seconds=i*3)
                 yield -1000000-i,-4000-i%600,"elle",when,when+timedelta(seconds=1),"dikkat" if i%20 else "riskli"
         batch("INSERT INTO tarama(tarama_id,proje_id,tur,baslangic,bitis,sonuc)",scans())
-        batch("INSERT INTO bulgu(tarama_id,bulgu_no,repo_id,sebep_repo_id,sorun,risk_puani)",((-1000000-i,1,-3000-i%120,-2000-i%20,"atif_gerekli" if i%20 else "dataset_celiskisi",20 if i%20 else 90) for i in range(n)))
+        batch("INSERT INTO bulgu(tarama_id,bulgu_no,repo_id,sebep_repo_id,sorun,risk_puani)",
+              ((-1000000-i,1,-3000-i%120,-2000-i%20,"atif_gerekli" if i%20 else "dataset_celiskisi",20 if i%20 else 90) for i in range(n)))
     dest.mkdir(parents=True,exist_ok=True)
     with open(dest/"yukleme.tsv","w",encoding="utf-8") as f:
         f.write("tablo\tsatir\tsure_sn\n"+"".join(f"{a}\t{b}\t{c:.2f}\n" for a,b,c in times))
@@ -115,7 +116,9 @@ def olc(db,n,dest):
         f.write("sorgu\tsatir\tonce_ms\tsonra_ms\tonce_aralik\tsonra_aralik\tonce_maliyet\tsonra_maliyet\tindeks_kullanildi\n")
         for no in SORGULAR:
             a,b=[r for r in results if r["sorgu"]==no]
-            f.write(f"{no}\t{b['satir']}\t{a['ms']:.1f}\t{b['ms']:.1f}\t{a['en_az']:.1f}-{a['en_cok']:.1f}\t{b['en_az']:.1f}-{b['en_cok']:.1f}\t{a['maliyet']:.0f}\t{b['maliyet']:.0f}\t{'evet' if b['indeks'] else 'hayır'}\n")
+            aralik_a=f"{a['en_az']:.1f}-{a['en_cok']:.1f}"
+            aralik_b=f"{b['en_az']:.1f}-{b['en_cok']:.1f}"
+            f.write(f"{no}\t{b['satir']}\t{a['ms']:.1f}\t{b['ms']:.1f}\t{aralik_a}\t{aralik_b}\t{a['maliyet']:.0f}\t{b['maliyet']:.0f}\t{'evet' if b['indeks'] else 'hayır'}\n")
 
 def ortam(db,dest):
     import pyodbc

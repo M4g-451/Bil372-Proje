@@ -8,7 +8,7 @@ Bu klasörde projenin katalog ve tarama kısmı var. Model ve veri kümelerinin 
 - `mysql/`: MySQL betikleri. tablolar.sql ortak şema, 01_katalog görünümler ve tetikleyiciler, 02_demo A -> B -> C örneği, 03_indeks, 04_demo_rol katalog_servisi rolü
 - `sql/`: Q3, Q4, Q5, indeks deneyi için filtreli Q3 ve SQLite demo şeması
 - `tools/`: kurulum.py (MySQL betiklerini kurar), olcum.py (toplu yükleme ve EXPLAIN ölçümü), mysql_dogrula.py (MySQL'de kısıt, rol ve rollback denemeleri)
-- `docs/`: rapor bölümü, diyagramlar, ölçüm sonuçları, ekran görüntüleri
+- `docs/`: gereksinim örneği (katalog-tarama.md), diyagramlar, ölçüm sonuçları
 
 ## Çalıştırma
 
@@ -25,9 +25,16 @@ Uygulama http://127.0.0.1:5000 adresinde açılıyor, demo kullanıcısı `demo@
 
 uygulama.py, app/ klasöründeki uygulamayı açıp Katalog, Tarama ve Sistem sayfalarını ekliyor. Her sayfanın sağ altındaki "Nasıl çalıştı?" düğmesi o istekte çalışan fonksiyonları ve veritabanına giden SQL'leri gösteriyor.
 
-MySQL olmadan yalnızca tarama tarafını denemek için `python panel.py` (ya da Baslat.cmd) yeterli, aynı modüller SQLite ile çalışıyor.
-
 `python worker.py` otomatik tarama hakkı olan projelerin bekleyen isteklerini işliyor ve HF_WATCH listesindeki Hugging Face kartlarını eşitliyor.
+
+## Karşılaştığım sorunlar
+
+- MySQL bağlantısında autocommit kapalıyken taramadan önceki okumalar kendiliğinden bir transaction açıyordu ve tarama eski veriyi görebiliyordu. Autocommit'i açıp transaction'ı START TRANSACTION, COMMIT ve ROLLBACK ile kendim yönettim (db.py).
+- Temiz bir sunucuda 04_demo_rol.sql içindeki REVOKE, katalog_app hesabı henüz olmadığı için 1269 hatası veriyordu. Hesap önce oluşturuluyor.
+- Hugging Face'ten eklenen bir bağ elle silinip kart tekrar okununca senkron_bag'de anahtar çakışması oluyordu. Artık satır yoksa ekleniyor.
+- 02_demo seed'den önce çalışınca demo kullanıcısının aktif paketi olmadığı için proje limit tetikleyicisine takılıyordu. Kurulum sırası bu yüzden seed'den sonra.
+- Windows'taki MySQL'de local_infile kapalı olduğu için seed'in varsayılan LOAD DATA yöntemi 3948 hatası verdi, `--method batch` ile yüklendi.
+- Demo verisi eksi kimlik kullanıyor, app/ tarafındaki `<int:...>` route'ları eksi sayıyı kabul etmediği için proje sayfası 404 veriyordu. uygulama.py eksi değer kabul eden kopyalarını ekliyor.
 
 ## Testler
 

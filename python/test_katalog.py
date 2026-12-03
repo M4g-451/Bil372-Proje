@@ -1,10 +1,9 @@
 import unittest
 import sqlite3
-from katalog.db import DB,init_demo
+from katalog.db import DB,ROOT,init_demo
 from katalog.tarama import tara
 from katalog.katalog import sonuc,lisans_duzenle,detay,ara,repo_lisansi_degistir,soy_ekle,soy_sil,egitim_verisi_ekle
 from katalog.senkron import uygula
-from katalog.islemler import calistir
 
 class KatalogTesti(unittest.TestCase):
     def setUp(self):
@@ -47,8 +46,9 @@ class KatalogTesti(unittest.TestCase):
         self.assertEqual(len(self.db.rows("SELECT * FROM degisiklik_gecmisi")),n)
     def test_sql_rapor(self):
         for n in ("3","3-kisit","4","5"):
-            result=calistir(self.db,{"action":"rapor","no":n,"plan":True})
-            self.assertTrue(result["ok"],result["hata"])
+            sorgu=(ROOT/"sql"/(n+".sql")).read_text(encoding="utf-8")
+            self.db.rows(sorgu)
+            self.assertTrue(self.db.rows("EXPLAIN QUERY PLAN "+sorgu))
     def test_ic_ice_transaction(self):
         self.db.log.clear()
         with self.assertRaises(ValueError):

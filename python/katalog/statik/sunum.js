@@ -3,7 +3,9 @@
   const kok=document.getElementById("sunum-kok");
   const e=(etiket,sinif,metin)=>{const x=document.createElement(etiket);if(sinif)x.className=sinif;if(metin!=null)x.textContent=metin;return x};
   const rozet=(metin,tur)=>e("span","badge badge-"+(tur||"muted"),metin);
-  const yardimci=new Set(["execute","rows","write","last_id","__init__","connect","rollback","get_connection","_build_connection_string","fetch_all_dicts","fetch_one_dict","db_cursor","inject_session_user","wrapped","giris","kullanici","baglan"]);
+  const yardimci=new Set(["execute","rows","write","last_id","__init__","connect","rollback","get_connection",
+    "_build_connection_string","fetch_all_dicts","fetch_one_dict","db_cursor","inject_session_user","wrapped",
+    "giris","kullanici","baglan"]);
   let hepsi=false;try{hepsi=localStorage.getItem("sunum-hepsi")==="1"}catch(_){}
   let acik=false;try{acik=localStorage.getItem("sunum")==="1"}catch(_){}
   const dugme=e("button",null,"Nasıl çalıştı?");dugme.id="sunum-ac";

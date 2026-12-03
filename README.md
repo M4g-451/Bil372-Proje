@@ -349,5 +349,3 @@ Sağ alttaki "Nasıl çalıştı?" düğmesi son isteklerde hangi Python fonksiy
 
 - `python scripts/test_e2e.py`: üyelik, paket, proje limiti, repo ekleme ve moderasyon kuralları
 - `cd python`, sonra `python -m unittest test_katalog test_sorgular test_birlesik`: tarama kuralları, küçük veride Q3-Q5 sonuçları ve ortak uygulamada proje açıp tarama akışı, sunum paneli, Sistem sayfası ve Hugging Face ekleme (`test_birlesik` `.env` ile MySQL'e bağlanıyor)
-
-Kurulum gerektirmeden yalnız tarama tarafını denemek için `cd python` ve `python panel.py` yeterli, SQLite ile açılıyor.
