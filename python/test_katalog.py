@@ -79,7 +79,7 @@ class KatalogTesti(unittest.TestCase):
         tara(self.db,-1,-1)
         change=repo_lisansi_degistir(self.db,-3,"DEMO-ACIK","admin")
         req=self.db.rows("SELECT proje_id,repo_id,aciklama FROM tarama_istegi WHERE degisiklik_id=?",(change,))
-        self.assertEqual(req,[{"proje_id":-1,"repo_id":-3,"aciklama":"lisans_kodu: DEMO-NC → DEMO-ACIK"}])
+        self.assertEqual(req,[{"proje_id":-1,"repo_id":-3,"aciklama":"lisans_kodu: DEMO-NC -> DEMO-ACIK"}])
         self.assertEqual(sonuc(self.db,tara(self.db,-1,-1),-1)["tarama"]["sonuc"],"uygun")
         with self.assertRaises(sqlite3.IntegrityError):soy_ekle(self.db,-2,-1,"admin")
         self.assertEqual(len(self.db.rows("SELECT * FROM degisiklik_gecmisi")),1)

@@ -60,6 +60,6 @@ if __name__=="__main__":
     try:
         if args.sifirla:cn.cursor().execute("DROP DATABASE IF EXISTS `"+args.veritabani+"`")
         for name in args.dosyalar:
-            print(name+".sql →",args.veritabani)
+            print(name+".sql ->",args.veritabani)
             uygula(cn,name,args.veritabani)
     finally:cn.close()

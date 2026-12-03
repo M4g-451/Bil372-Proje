@@ -11,7 +11,7 @@ function add(p,t,x,c){const n=node(t,x,c);p.append(n);return n}
 function button(p,t,fn,c,requires=false){const b=add(p,"button",t,c);b.type="button";b.disabled=requires&&(!ready||busy);b.onclick=fn;return b}
 function select(p,t,choices,val,change){const lab=add(p,"label",t),s=add(lab,"select");for(const [k,v] of choices){const opt=add(s,"option",v);opt.value=k}s.value=val;if(change)s.onchange=()=>change(s.value);return s}
 function box(p,t,c=""){const n=add(p,"section",null,"box "+c);if(t)add(n,"h2",t);return n}
-function table(p,rows){if(!rows.length){add(p,"p","Bu örnekte koşulu karşılayan kayıt yok.","empty");return}const keys=Object.keys(rows[0]),t=add(p,"table"),h=add(t,"tr");for(const k of keys)add(h,"th",k.replaceAll("_"," "));for(const r of rows){let line=add(t,"tr");for(const k of keys)add(line,"td",r[k]??"—")}}
+function table(p,rows){if(!rows.length){add(p,"p","Bu örnekte koşulu karşılayan kayıt yok.","empty");return}const keys=Object.keys(rows[0]),t=add(p,"table"),h=add(t,"tr");for(const k of keys)add(h,"th",k.replaceAll("_"," "));for(const r of rows){let line=add(t,"tr");for(const k of keys)add(line,"td",r[k]??"-")}}
 function initWorker(){worker=new Worker("browser-worker.js");worker.onmessage=e=>{const a=pending.get(e.data.id);if(a){pending.delete(e.data.id);e.data.error?a[1](Error(e.data.error)):a[0](e.data.result)}};worker.onerror=e=>{for(const [,a] of pending)a[1](Error(e.message||"Python işçisi başlatılamadı."));pending.clear()}}
 async function call(payload,init=false){if(local){const r=await fetch("/islem",{method:"POST",headers:{"Content-Type":"application/json","X-Panel":token},body:JSON.stringify(payload)});const out=await r.json();if(!r.ok)throw Error(out.hata||String(r.status));return out}
 return new Promise((ok,bad)=>{const id=++seq;pending.set(id,[ok,bad]);worker.postMessage(init?{init:true,id,files,payload}:{id,payload})})}
@@ -29,7 +29,7 @@ const r=await call(data);state=r.durum;nodes=state.zincir;conditions=state.kosul
 if(["tara","sonuc","rollback"].includes(data.action)){scanTrace=r;scanAction=data;comparison=previousStatus;}
 if(!r.ok){if(data.action==="rollback"){result={rollback:true,ok:r.sql.some(e=>e.sql==="ROLLBACK")&&state.tarama_adedi===before.tarama_adedi&&state.bulgu_adedi===before.bulgu_adedi&&state.bekleyen===before.bekleyen&&state.proje.risk_durumu===before.proje.risk_durumu};tab="SQL günlüğü"}else msg=r.hata}
 else switch(data.action){case "tara": case "sonuc":scan=r.veri;result={scan};tab="Çalışan kod";file=data.action==="tara"?"katalog/tarama.py":"katalog/katalog.py";break;
-case "senaryo": result=null;msg="Koşullar kaydedildi. Yeni sonuç için Tara’ya bas.";break;
+case "senaryo": result=null;msg="Koşullar kaydedildi. Yeni sonuç için Tara'ya bas.";break;
 case "katalog":catalog=r.veri.kayitlar;options=r.veri.secenekler||options;details=null;tab="Çalışan kod";file="katalog/katalog.py";break;
 case "detay":case "esitle":details=r.veri;tab="Çalışan kod";break;
 case "rapor":report=r.veri;tab="Dosyalar";file="sql/"+data.no+".sql";break;
@@ -77,10 +77,10 @@ function drawScan(w) {
   if (result?.rollback) {
     add(c,"small","Geri alma deneyi");add(c,"h2",result.ok?"Yarım tarama kaydedilmedi":"Geri alma kontrolü başarısız");
     add(c,"p","Yazma işleminin sonunda bir hata oluşturuldu. Tarama ve bulgu sayısını önceki değerlerle karşılaştırabilirsin.");
-    add(c,"p","Tarama: "+before.tarama_adedi+" → "+state.tarama_adedi+"   ·   Bulgu: "+before.bulgu_adedi+" → "+state.bulgu_adedi);
+    add(c,"p","Tarama: "+before.tarama_adedi+" -> "+state.tarama_adedi+" | Bulgu: "+before.bulgu_adedi+" -> "+state.bulgu_adedi);
   } else if(current) {
     const t=current.tarama, findings=current.bulgular;
-    add(c,"small",(saved?"Geçmiş tarama":"Tarama sonucu")+" #"+t.tarama_id+" · "+labels[t.sonuc]);
+    add(c,"small",(saved?"Geçmiş tarama":"Tarama sonucu")+" #"+t.tarama_id+" - "+labels[t.sonuc]);
     const restricted=findings.find(f=>f.sorun==="dataset_celiskisi");
     const title=restricted?"Eğitim verisi ticari kullanıma kapalı.":t.sonuc==="uygun"?"Taranan kaynaklarda engel bulunmadı.":t.sonuc==="dikkat"?"Bazı koşullar ayrıca incelenmeli.":"Bir lisans kısıtı bulundu.";
     add(c,"h2",title);
@@ -89,13 +89,13 @@ function drawScan(w) {
       add(c,"p",demo?"Özetleme modelinin kendi lisansı ticari kullanıma izin veriyor. Ancak dayandığı temel model, ticari kullanımı kısıtlı metinlerle eğitilmiş.":displayName(restricted.eklenen)+" için tarama, eğitim verisinde bir kısıt buldu: "+displayName(restricted.kaynak)+".");
     } else if(!findings.length) add(c,"p","Bu taramada model, ata model ve eğitim verisi için değerlendirilen koşullar hiçbir bulgu üretmedi.");
     for(const f of findings) {
-      if(f!==restricted)add(c,"p",(labels[f.sorun]||f.sorun)+" · "+displayName(f.kaynak));
+      if(f!==restricted)add(c,"p",(labels[f.sorun]||f.sorun)+" - "+displayName(f.kaynak));
       if(f.alternatif)add(c,"small","Aynı görevde önerilen model: "+displayName(f.alternatif));
       if(saved&&f.kaynak_yolu)add(c,"small",f.kaynak_yolu);
     }
     if(current.atiflar.length)add(c,"small","Atıf isteyen kaynaklar: "+current.atiflar.map(displayName).join(", "));
   } else {
-    add(c,"h2",!ready?"Örnek proje açılıyor…":busy?"Lisanslar taranıyor…":"Proje taramaya hazır");
+    add(c,"h2",!ready?"Örnek proje açılıyor...":busy?"Lisanslar taranıyor...":"Proje taramaya hazır");
     add(c,"p","Tarama, projedeki kaynakların lisans koşullarını kullanım amacıyla karşılaştırır.");
   }
   if(comparison && current && !saved) {
@@ -110,7 +110,7 @@ function drawScan(w) {
     add(name,"p",human||n.role,"small");
     add(li,"span",n.ticari==null?"Ticari izin belirsiz":n.ticari?"Ticari izin var":"Ticari izin yok",n.ticari?"allowed":"limited");
   }
-  if(!nodes.length)add(graph,"p",ready?"Projede kaynak bulunmuyor.":"Kaynaklar yükleniyor…","small");
+  if(!nodes.length)add(graph,"p",ready?"Projede kaynak bulunmuyor.":"Kaynaklar yükleniyor...","small");
   if(!mysql&&ready) {
     const exp=box(w,"İzin değişirse ne olur?","experiment");
     add(exp,"p","Eğitim metinlerinin ticari kullanım iznini değiştirip aynı projeyi yeniden tara. İki tarama da geçmişte kalır.");
@@ -129,7 +129,7 @@ function drawScan(w) {
   }
 }
 function drawCatalog(w){const c=box(w);const f=add(c,"div",null,"formgrid"),l=add(f,"label","Repo adı"),q=add(l,"input");q.value=search;q.placeholder="Model veya veri kümesi";const k=select(f,"Tür",[["","Tümü"],["model","Model"],["dataset","Veri kümesi"]],kind);const g=select(f,"Görev",[["","Tümü"],...options.gorevler.map(x=>[x,x])],task);const li=select(f,"Lisans",[["","Tümü"],...options.lisanslar.map(x=>[x.lisans_kodu,x.lisans_kodu])],lic);const find=()=>{search=q.value;kind=k.value;task=g.value;lic=li.value;act({action:"katalog",q:search,tur:kind,gorev:task,lisans:lic})};q.onkeydown=e=>{if(e.key==="Enter")find()};button(f,"Ara",find,"primary",true);
- for(const r of catalog){const a=add(c,"div",null,"item"),b=add(a,"div");add(b,"strong",r.ad);add(b,"div",r.lisans_kodu+" · "+r.tur,"small");button(a,"İncele",()=>act({action:"detay",id:r.repo_id}),"",true)}
+ for(const r of catalog){const a=add(c,"div",null,"item"),b=add(a,"div");add(b,"strong",r.ad);add(b,"div",r.lisans_kodu+" - "+r.tur,"small");button(a,"İncele",()=>act({action:"detay",id:r.repo_id}),"",true)}
  if(details){const d=box(w,details.repo.ad);add(d,"p",details.repo.lisans_kodu,"small");for(const path of details.yollar)add(d,"p",path.join(" → "),"path");table(d,details.ozellikler);if(details.gecmis.length)table(d,details.gecmis)}
  if(mysql){const d=box(w,"Hub eşitleme"),r=add(d,"div",null,"formgrid"),name=add(r,"input");name.placeholder="distilbert/distilbert-base-uncased";const t=select(r,"Tür",[["model","Model"],["dataset","Veri kümesi"]],"model");button(r,"Kartı güncelle",()=>act({action:"esitle",ad:name.value,tur:t.value}),"",true)}}
 function render(){const n=$("nav");n.replaceChildren();for(const t of ["Tarama","Bölümüm","Katalog","Geçmiş","Raporlar","Testler"]){
@@ -141,8 +141,8 @@ function render(){const n=$("nav");n.replaceChildren();for(const t of ["Tarama",
  $("sub").textContent=pane==="Tarama"&&!mysql?"Bir metin özetleme uygulaması geliştiriyoruz. Seçtiğimiz modelin ve eğitiminde kullanılan verilerin lisanslarını birlikte kontrol ediyoruz.":sub[pane];
  $("inspect-title").textContent=pane==="Tarama"?"Python bu kararı nasıl verdi?":"Kod ve sorgular";
  const note=$("notice");note.hidden=!msg;note.textContent=msg;const w=$("workspace");w.replaceChildren();
- if(pane==="Bölümüm")showResponsibilities(w);else if(pane==="Tarama")drawScan(w);else if(pane==="Katalog")drawCatalog(w);else if(pane==="Geçmiş"){const c=box(w,"Son taramalar");for(const t of state?.taramalar||[]){const r=add(c,"div",null,"item");add(r,"strong","#"+t.tarama_id+" · "+labels[t.sonuc]);add(r,"small",t.bitis);button(r,"Aç",()=>{pane="Tarama";act({action:"sonuc",id:t.tarama_id})},"",true)}if(!state?.taramalar?.length)add(c,"p","Henüz tamamlanan tarama yok.","empty")}
- else if(pane==="Raporlar"){const c=box(w,"Analitik sorgu");const row=add(c,"div",null,"formgrid");const pick=select(row,"Sorgu",[["3","Etkilenen veri kümeleri"],["3-kisit","Ticari kullanım kısıtları"],["4","Yayıncı oranları"],["5","Son taramalar"]],runArgs?.no||"5");button(row,"Çalıştır",()=>act({action:"rapor",no:pick.value,plan:true}),"primary",true);if(report){table(box(w,"Sonuç"),report.satirlar);const d=box(w,"Yürütme planı");for(const [key,data]of Object.entries(report))if(key!=="satirlar"){add(d,"small",key);for(const entry of data)add(d,"pre",entry.detail||Object.values(entry).join(" · "))}}}
+ if(pane==="Bölümüm")showResponsibilities(w);else if(pane==="Tarama")drawScan(w);else if(pane==="Katalog")drawCatalog(w);else if(pane==="Geçmiş"){const c=box(w,"Son taramalar");for(const t of state?.taramalar||[]){const r=add(c,"div",null,"item");add(r,"strong","#"+t.tarama_id+" - "+labels[t.sonuc]);add(r,"small",t.bitis);button(r,"Aç",()=>{pane="Tarama";act({action:"sonuc",id:t.tarama_id})},"",true)}if(!state?.taramalar?.length)add(c,"p","Henüz tamamlanan tarama yok.","empty")}
+ else if(pane==="Raporlar"){const c=box(w,"Analitik sorgu");const row=add(c,"div",null,"formgrid");const pick=select(row,"Sorgu",[["3","Etkilenen veri kümeleri"],["3-kisit","Ticari kullanım kısıtları"],["4","Yayıncı oranları"],["5","Son taramalar"]],runArgs?.no||"5");button(row,"Çalıştır",()=>act({action:"rapor",no:pick.value,plan:true}),"primary",true);if(report){table(box(w,"Sonuç"),report.satirlar);const d=box(w,"Yürütme planı");for(const [key,data]of Object.entries(report))if(key!=="satirlar"){add(d,"small",key);for(const entry of data)add(d,"pre",entry.detail||Object.values(entry).join(" - "))}}}
  else{const c=box(w,"Kabul testleri");add(c,"p","Her test kendi geçici veritabanını açar.","desc");button(c,"Testleri çalıştır",()=>act({action:"test"}),"primary",true);if(tests){const d=box(w,tests.basarili?"Testler geçti":"Test sonucu",tests.basarili?"good":"risk");add(d,"pre",tests.testler)}}drawCode()}
 const methodLabels={tara:"Projeyi ve taramayı aç",yollar:"Soy zincirini oku",degerlendir:"Lisans koşullarını değerlendir",alternatif:"Uygun alternatif ara",sonuc:"Kaydedilen sonucu oku",ara:"Kataloğu ara",detay:"Repo detayını oku",lisans_duzenle:"Lisansı güncelle",degisiklik:"Etkilenen projeleri bul"};
 function steps(){const seen=new Set(),groups=[];for(const x of (last?.iz||[])){if(!methodLabels[x[1]])continue;const key=x[0]+":"+x[1];if(!seen.has(key)){seen.add(key);groups.push({name:methodLabels[x[1]],file:"katalog/"+x[0],line:x[2],method:x[1]})}}return groups}
@@ -158,7 +158,7 @@ function drawCode(){const tabs=$("tabs"),v=$("viewer");tabs.replaceChildren();v.
  const prev=button(row,"Önceki",()=>{step--;drawCode()});prev.disabled=!step;const pick=select(row,"",gs.map((x,i)=>[String(i),(i+1)+". "+x.name]),String(step),val=>{step=Number(val);drawCode()});pick.setAttribute("aria-label","İşlem adımı");const next=button(row,"Sonraki",()=>{step++;drawCode()});next.disabled=step===gs.length-1;
  add(ctrl,"small",marked.size+" farklı Python satırı yürütüldü.")}else{shown="katalog/tarama.py";at=(files[shown]||"").split("\n").findIndex(s=>s.startsWith("def tara("))+1;add(ctrl,"p","Bir tarama çalıştığında yürütülen fonksiyonları buradan izleyebilirsin.","small")}}
  const wrap=add(v,"div",null,"codewrap");add(wrap,"div",shown,"filemeta");const listing=add(wrap,"div",null,"listing");let target=null;
- (files[shown]||"Kaynak yükleniyor…").split("\n").forEach((line,i)=>{const r=add(listing,"div",null,"line"+(marked.has(i+1)?" hit":""));add(r,"span",String(i+1),"num");colorLine(add(r,"span",null,"src"),line||" ");if(i+1===at){target=r;if(marked.size)r.classList.add("focus")}});if(target)listing.scrollTop=Math.max(0,target.offsetTop-listing.offsetTop-20)}
+ (files[shown]||"Kaynak yükleniyor...").split("\n").forEach((line,i)=>{const r=add(listing,"div",null,"line"+(marked.has(i+1)?" hit":""));add(r,"span",String(i+1),"num");colorLine(add(r,"span",null,"src"),line||" ");if(i+1===at){target=r;if(marked.size)r.classList.add("focus")}});if(target)listing.scrollTop=Math.max(0,target.offsetTop-listing.offsetTop-20)}
 function drawRule(view){
   const checks=last.ticari_kontroller;
   const cause=scan?.bulgular.find(f=>["dataset_celiskisi","ticari_yasak","belirsiz_lisans"].includes(f.sorun));
@@ -166,11 +166,11 @@ function drawRule(view){
   const header=add(view,"div",null,"ruleintro");
   add(header,"h3",displayName(record.ad));
   const flag=record.izin==null?"bilinmiyor":record.izin?"var":"yok";
-  add(header,"p","Python’un okuduğu ticari izin: "+flag+". "+(record.bulgu?"Bu kontrolde kaydedilen bulgu: "+(labels[record.bulgu]||record.bulgu)+".":"Bu kontrol bir bulgu üretmedi."));
+  add(header,"p","Python'un okuduğu ticari izin: "+flag+". "+(record.bulgu?"Bu kontrolde kaydedilen bulgu: "+(labels[record.bulgu]||record.bulgu)+".":"Bu kontrol bir bulgu üretmedi."));
   const name="katalog/tarama.py", lines=files[name].split("\n");
   const start=lines.findIndex(l=>l.startsWith("def ticari_bulgu("));
   const wrap=add(view,"div",null,"codewrap");
-  add(wrap,"div",name+" · ticari_bulgu","filemeta");
+  add(wrap,"div",name+" - ticari_bulgu","filemeta");
   const listing=add(wrap,"div",null,"listing");
   const ran=new Set(record.satirlar);
   for(let i=start;i>=0 && i<lines.length && lines[i].trim();i++){
@@ -182,5 +182,5 @@ function drawRule(view){
   add(footer,"p",explanation);
   button(footer,"Taramanın tüm adımlarını gör",()=>{tab="İşlem adımları";drawCode()});
 }
-async function boot(){render();try{files=await (await fetch("sources.json")).json();if(!local)initWorker();const r=await call({action:"durum"},true);if(!r.ok)throw Error(r.hata);state=r.durum;mysql=r.mysql;nodes=state.zincir||[];conditions=state.kosullar||{amac:state.proje.kullanim_amaci,izin:"hayir",atif:false};ready=true;if(pane==="Katalog")await act({action:"katalog"});$("engine").textContent=mysql?"Python · MySQL / ODBC":"Python · SQLite";$("download").disabled=false;render();if(!local&&pane==="Tarama")await act({action:"tara"})}catch(e){msg="Panel açılamadı: "+(e.message||e);$("engine").textContent="Başlatma hatası";render()}}
+async function boot(){render();try{files=await (await fetch("sources.json")).json();if(!local)initWorker();const r=await call({action:"durum"},true);if(!r.ok)throw Error(r.hata);state=r.durum;mysql=r.mysql;nodes=state.zincir||[];conditions=state.kosullar||{amac:state.proje.kullanim_amaci,izin:"hayir",atif:false};ready=true;if(pane==="Katalog")await act({action:"katalog"});$("engine").textContent=mysql?"Python - MySQL / ODBC":"Python - SQLite";$("download").disabled=false;render();if(!local&&pane==="Tarama")await act({action:"tara"})}catch(e){msg="Panel açılamadı: "+(e.message||e);$("engine").textContent="Başlatma hatası";render()}}
 $("download").disabled=true;$("download").onclick=()=>{const a=document.createElement("a");a.href="Bil372-Python.zip";a.download="Bil372-Python.zip";a.click()};boot();

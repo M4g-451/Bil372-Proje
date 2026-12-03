@@ -16,10 +16,10 @@
 
 | Sorgu | Satır | İndeks yok | İndeks var | Maliyet | Not |
 | --- | ---: | ---: | ---: | --- | --- |
-| Q3 tüm bulgular | 20 | 2.502 ms | 2.660 ms | 93.315 → 93.315 | Plan değişmedi. |
-| Q3 filtreli | 1 | 1.133 ms | 83,6 ms | 47.943 → 35.626 | Yeni indeks kullanıldı, 250.000 yerine 12.500 bulgu okunuyor. |
-| Q4 yayıncılar | 3 | 1.457 ms | 1.222 ms | 87.881 → 82.817 | İndeks kullanılmadı, fark ölçüm oynaklığı. |
-| Q5 son taramalar | 2 | 968 ms | 790 ms | 10.758 → 10.758 | İndeks kullanılmadı, fark ölçüm oynaklığı. |
+| Q3 tüm bulgular | 20 | 2.502 ms | 2.660 ms | 93.315 -> 93.315 | Plan değişmedi. |
+| Q3 filtreli | 1 | 1.133 ms | 83,6 ms | 47.943 -> 35.626 | Yeni indeks kullanıldı, 250.000 yerine 12.500 bulgu okunuyor. |
+| Q4 yayıncılar | 3 | 1.457 ms | 1.222 ms | 87.881 -> 82.817 | İndeks kullanılmadı, fark ölçüm oynaklığı. |
+| Q5 son taramalar | 2 | 968 ms | 790 ms | 10.758 -> 10.758 | İndeks kullanılmadı, fark ölçüm oynaklığı. |
 
 Her sorgunun indeksten önceki ve sonraki sonucu aynı çıktı. olcum.py ayrıca beklenen sonucu Python'da kendisi hesaplayıp karşılaştırıyor, fark olsaydı hata verip duracaktı. Ham planlar 3-kisit-once-plan.txt, 3-kisit-sonra-gercek.txt gibi dosyalarda.
 
@@ -27,10 +27,10 @@ Her sorgunun indeksten önceki ve sonraki sonucu aynı çıktı. olcum.py ayrıc
 
 | Sorgu | Eski (8.0.41) | Yeni (8.0.46) | Sonuç |
 | --- | --- | --- | --- |
-| Q3 tüm bulgular | 2.088 → 2.069 ms | 2.502 → 2.660 ms | 20 veri kümesi, her biri 30 proje |
-| Q3 filtreli | 627 → 73,7 ms | 1.133 → 83,6 ms | 1 veri kümesi, 30 proje |
-| Q4 | 787 → 776 ms | 1.457 → 1.222 ms | Üç yayıncı, %20 |
-| Q5 | 551 → 553 ms | 968 → 790 ms | 570 atıf, 30 eğitim verisi kısıtı |
+| Q3 tüm bulgular | 2.088 -> 2.069 ms | 2.502 -> 2.660 ms | 20 veri kümesi, her biri 30 proje |
+| Q3 filtreli | 627 -> 73,7 ms | 1.133 -> 83,6 ms | 1 veri kümesi, 30 proje |
+| Q4 | 787 -> 776 ms | 1.457 -> 1.222 ms | Üç yayıncı, %20 |
+| Q5 | 551 -> 553 ms | 968 -> 790 ms | 570 atıf, 30 eğitim verisi kısıtı |
 
 Eski ölçüm 9 çekirdekli bir makinede üçer tekrarla, yeni ölçüm 2 çekirdekli makinede beşer tekrarla alındı, bu yüzden milisaniyeleri doğrudan karşılaştırmak doğru olmaz. İkisinde de aynı şey oluyor: filtreli Q3'te indeks seçiliyor ve sorgu belirgin şekilde hızlanıyor (eskisinde yaklaşık 8,5 kat, yenisinde yaklaşık 13 kat), diğer üç sorguda bir şey değişmiyor. Filtreli Q3'ün indeksli maliyeti ikisinde de 35.626.
 

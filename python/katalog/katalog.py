@@ -54,7 +54,7 @@ def degisiklik(db, rid, field, before, after, reason, actor, oneri_id=None):
         return None
     db.write("INSERT INTO degisiklik_gecmisi(repo_id,oneri_id,alan,eski_deger,yeni_deger,kaynak) VALUES(?,?,?,?,?,?)",(rid,oneri_id,field,before,after,actor))
     change=db.last_id()
-    text=(field+": "+(before or "-")+" → "+(after or "-"))[:255]
+    text=(field+": "+(before or "-")+" -> "+(after or "-"))[:255]
     for pid in etkilenen_projeler(db,rid):
         db.write("INSERT INTO tarama_istegi(proje_id,repo_id,degisiklik_id,sebep,aciklama,olusturan) VALUES(?,?,?,?,?,'uygulama')",(pid,rid,change,reason,text))
     return change

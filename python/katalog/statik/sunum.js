@@ -8,7 +8,7 @@
   let acik=false;try{acik=localStorage.getItem("sunum")==="1"}catch(_){}
   const dugme=e("button",null,"Nasıl çalıştı?");dugme.id="sunum-ac";
   const panel=e("aside");panel.id="sunum";panel.hidden=!acik;
-  const ust=e("header");ust.append(e("h2",null,"Sunum paneli · son istekler"));
+  const ust=e("header");ust.append(e("h2",null,"Sunum paneli - son istekler"));
   const sayfa=e("a",null,"Sistem sayfası");sayfa.href="/sunum";ust.append(sayfa);
   const secim=e("label","secim");const kutucuk=e("input");kutucuk.type="checkbox";kutucuk.checked=hepsi;
   secim.append(kutucuk,document.createTextNode("yardımcılar"));ust.append(secim);
@@ -33,7 +33,7 @@
       if(son&&son.fonk===c.fonk&&son.dosya===c.dosya&&son.derinlik===c.derinlik)son.kez++;else cagrilar.push({...c,kez:1})});
     let ozet=new Set(cagrilar.map(c=>c.dosya+c.fonk)).size+" fonksiyon, "+k.sql.length+" SQL ("+yazma+" yazma)";
     if(tetik.length)ozet+=", tetikleyici: "+tetik.join(", ");
-    if(k.yonlendirme)ozet+=" → "+k.yonlendirme+" sayfasına yönlendirdi";
+    if(k.yonlendirme)ozet+=" -> "+k.yonlendirme+" sayfasına yönlendirdi";
     ic.append(e("p","ozet",ozet));
     if(hata)ic.append(e("p","ozet","Veritabanı işlemi durdurdu: "+hata.hata));
     if(cagrilar.length){
@@ -50,7 +50,7 @@
           kodAlani.innerHTML="";if(!p)return;
           const blok=e("div","kod");
           p.satirlar.forEach(([no,metin,calisti])=>{const d=e("div",calisti?"calisti":"");d.append(e("span",null,no),document.createTextNode(metin));blok.append(d)});
-          kodAlani.append(e("div","bilgi",p.dosya+" · yeşil satırlar bu istekte çalıştı"),blok);
+          kodAlani.append(e("div","bilgi",p.dosya+": yeşil satırlar bu istekte çalıştı"),blok);
         };
         ic.append(s);
       });

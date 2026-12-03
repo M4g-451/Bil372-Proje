@@ -1,0 +1,29 @@
+digraph EER {
+ graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep=0.5,ranksep=0.6];
+ node [fontname="DejaVu Sans",fontsize=11,shape=box,color="#246854"];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#51655c",dir=none];
+ kullanici[label="KULLANICI\nkullanici_id · email · ad_soyad\nmeslek · kayit_tarihi"];
+ mod_isa[shape=circle,label="o",width=.35,fixedsize=true];
+ moderator[label="MODERATOR\nuzmanlik · atanma_tarihi"];
+ paket[label="PAKET\npaket_id · ad · tur · proje_limiti\notomatik_tarama · aylik_fiyat"];
+ abonelik[shape=diamond,label="ABONELİK\nbaslangic · bitis"];
+ log[label="KULLANICI_LOG\nlog_id · islem · tarih"];
+ proje[label="PROJE\nproje_id · ad · kullanim_amaci\nrisk_durumu · olusturma_tarihi"];
+ proje_repo[shape=diamond,label="kullanır\neklenme_tarihi"];
+ repo[label="REPO\n(katalog tarafı)",style=dashed];
+ tarama[label="TARAMA\n(katalog tarafı)",style=dashed];
+ oneri[label="ÖNERİ\noneri_id · tur · aciklama\ndurum · tarih"];
+ degisiklik[label="DEĞİŞİKLİK_GEÇMİŞİ\ndegisiklik_id · alan · eski_deger\nyeni_deger · kaynak · tarih"];
+ istek[label="TARAMA_İSTEĞİ\nistek_id · sebep · aciklama\nolusturan · tarih · durum"];
+ paket -> abonelik [label="N"]; abonelik -> kullanici [label="M"];
+ kullanici -> mod_isa [label="kısmi"]; mod_isa -> moderator;
+ kullanici -> log [label="yapar 1 : N"];
+ kullanici -> proje [label="sahip 1 : N"];
+ kullanici -> oneri [label="önerir 1 : N"]; moderator -> oneri [label="karar verir 0..1 : N"];
+ proje -> proje_repo [label="M"]; proje_repo -> repo [label="N"];
+ repo -> log [label="ilgili 0..1 : N",constraint=false];
+ oneri -> repo [label="hedef N : 1"];
+ oneri -> degisiklik [label="kaynak 0..1 : N"]; repo -> degisiklik [label="1 : N"];
+ proje -> istek [label="1 : N"]; degisiklik -> istek [label="doğurur 0..1 : N"]; repo -> istek [label="1 : N"];
+ proje -> tarama [label="1 : N"]; tarama -> istek [label="kapatır 0..1 : N",constraint=false];
+}

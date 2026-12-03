@@ -1,21 +1,45 @@
-# BİL372 · Python katalog ve tarama
+# Katalog ve lisans taraması
 
-**Hızlı bakış.** Kişisel panelin solunda senaryo, sağında çalışan Python satırları, SQL kayıtları ve dosyaların tamamı bulunur. Tarayıcı önizlemesi aynı Python modüllerini Pyodide ve geçici SQLite ile çalıştırır. Açılışta örnek tarama bir kez çalışır. Yenileme bu denemeyi sıfırlar. Yerel panel kayıtları kisisel-demo.sqlite dosyasında saklar.
+Bu klasörde projenin katalog ve tarama kısmı var. Model ve veri kümelerinin lisanslarını, soy ağacını ve eğitim verilerini tutuyoruz. Bir proje tarandığında projedeki modellerin atalarına ve eğitim verilerine de bakılıyor, oradan gelen lisans sorunları bulgu olarak kaydediliyor.
 
-**Windows.** ZIP’i çıkarıp Baslat.cmd dosyasını açın. Yerel deneme Python 3.9+ standart kütüphanesini kullanır. İsterseniz python panel.py komutu da aynı paneli açar. Kaynaklar yalnızca kişisel panel için listelenen dosyalardır. Bilgisayardaki diğer dosyalar sunulmaz.
+## Klasörler
 
-**Ders veritabanı.** MySQL 8 için mysql/ klasöründe tablolar.sql ve 01–04 numaralı betikler bulunur. Workbench’te sırayla çalıştırabilir ya da python tools/kurulum.py komutunu kullanabilirsiniz. Betik bağlantıyı KATALOG_ODBC_YONETICI ya da ana klasördeki .env dosyasının DB_ ayarlarından kurar. Ortak veritabanında önce scripts/setup_db.py ve scripts/seed_and_bulk_load.py, sonra kurulum.py --dosyalar 01_katalog 02_demo 03_indeks 04_demo_rol çalışır; 02_demo ücretsiz paketin önceden yüklenmiş olmasını bekler. Kurulu ortak veritabanı varsa demo verisini tekrar yüklemeyin. Diyagramların DOT kaynakları docs/diyagram, önceki MySQL ölçümleri docs/olcum klasöründe. 04_demo_rol.sql katalog_app hesabını yoksa rastgele parolayla açar, parolayı bir kez ekrana yazar ve hesabın eski yetkilerini kaldırır. İki projeyi ortaklaştırırken kendi servis rolünüzü kullanın.
+- `katalog/`: tarama (tarama.py), katalog sorguları (katalog.py), Hugging Face eşitleme (senkron.py), veritabanı bağlantısı (db.py), web sayfaları (web.py, sablonlar/) ve sunum paneli (sunum.py, statik/)
+- `mysql/`: MySQL betikleri. tablolar.sql ortak şema, 01_katalog görünümler ve tetikleyiciler, 02_demo A -> B -> C örneği, 03_indeks, 04_demo_rol katalog_servisi rolü
+- `sql/`: Q3, Q4, Q5, indeks deneyi için filtreli Q3 ve SQLite demo şeması
+- `tools/`: kurulum.py (MySQL betiklerini kurar), olcum.py (toplu yükleme ve EXPLAIN ölçümü), mysql_dogrula.py (MySQL'de kısıt, rol ve rollback denemeleri)
+- `docs/`: rapor bölümü, diyagramlar, ölçüm sonuçları, ekran görüntüleri
 
-MySQL Connector/ODBC (Unicode) sürücüsü ve pip install -r requirements-mysql.txt gereklidir. KATALOG_ODBC değerini süreç ortamında sürücünüze uygun ODBC bağlantı dizgesi olarak ayarlayın. Örnek biçim (9.x sürücüsünde adı MySQL ODBC 9.7 Unicode Driver gibi olur): DRIVER={MySQL ODBC 8.0 Unicode Driver};SERVER=localhost;DATABASE=bilProje;UID=katalog_app;PWD=... . Sürücü adı bilgisayarda yüklü adla eşleşmeli. KATALOG_OWNER ile KATALOG_PROJE varsayılan olarak yerel demo kimliği -1’i kullanır. Paneli açınca başlıkta gerçek bağlantı türünü görün. Yerel panel yalnızca loopback üzerinden kişisel inceleme içindir.
+## Çalıştırma
 
-**Ortak uygulama.** Giriş, paketler, projelerim ve moderasyon ekranları ana klasördeki app/ uygulamasında. python uygulama.py aynı uygulamayı açıp katalog/web.py içindeki Katalog ve Tarama sayfalarını ekler, menüye bu iki bağlantıyı koyar. Tarama sayfası oturumdaki kullanıcının projelerini listeler. Tara düğmesi tara(db, proje_id, kullanici_id) fonksiyonunu çağırır, aynı transaction içinde her repo için kullanici_log tablosuna tarama_baslatma yazar ve sonuç sayfasına gider. Başka kullanıcının projesi veya taraması “bulunamadı” hatası verir. Bağlantı .env dosyasındaki DB_ ayarlarından kurulur; KATALOG_ODBC tanımlıysa (örneğin katalog_app hesabı) o kullanılır. Moderatör onayı app/ tarafındaki sp_oneri_degerlendir yordamıyla yapılıyor ve yeniden tarama isteğini o açıyor. Proje sayfasına “Bu projeyi tara” kutusu, katalog sayfasına Hugging Face'ten ekleme formu (senkron.kart_getir ve senkron.uygula) eklendi. Demo verisinin eksi kimlikli projesi app/ sayfalarında da açılabilsin diye uygulama.py tam sayı parametreli route'ların eksi değer kabul eden bir kopyasını ekliyor.
+Ana klasörde `.env` dosyası hazırlandıktan sonra (DB_DRIVER ve DB_PASSWORD):
 
-**Sunum paneli.** katalog/sunum.py her istekte sys.settrace ile app/ ve katalog/ içindeki çalışan fonksiyonları ve satırları, pyodbc bağlantısını saran küçük bir sınıfla da giden SQL'leri, süreleri, etkilenen satırları ve hataları kaydeder. information_schema'dan okunan tetikleyici ve saklı yordam bilgisiyle her yazma işleminin hangi tetikleyiciyi çalıştırdığını işaretler. Son istekler sayfaya eklenen “Nasıl çalıştı?” panelinde görünür (katalog/statik). /sunum sayfası tablo sayılarını, tetikleyicileri, Q1–Q5'i ve testleri çalıştırır.
+```
+python scripts\setup_db.py --reset
+python scripts\seed_and_bulk_load.py --method batch
+python python\tools\kurulum.py --dosyalar 01_katalog 02_demo 03_indeks 04_demo_rol
+python python\uygulama.py
+```
 
-**Arka plan.** python worker.py bir turda izleme listesindeki açık Hub kartlarını eşitler ve otomatik tarama hakkı olan projelerin bekleyen isteklerini işler. Periyodik kullanım için bu komutu zamanlayıcıdan çağırın. HF_WATCH örneği: model:distilbert/distilbert-base-uncased. Kart alınamazsa eski katalog bilgisi saklanır. Tarama yalnızca katalogda kayıtlı ilişkiler hakkında sonuç verir.
+Uygulama http://127.0.0.1:5000 adresinde açılıyor, demo kullanıcısı `demo@example.invalid`. 02_demo, ücretsiz paketin yüklenmiş olmasını beklediği için seed'den sonra çalıştırılmalı.
 
-**Ölçüm ve rapor.** Ana sorgular sql/3.sql, 4.sql ve ortak 5.sql. 3-kisit.sql seçici indeks gösterimidir. Tarama ve bulgu tablolarını toplu yükleyen Python betiği tools/olcum.py içindedir. Python/ODBC ile yapılan son ölçüm docs/olcum-python, önceki Java/JDBC ölçümü docs/olcum klasöründe. Filtreli sorgu son ölçümde 1.133 → 83,6 ms, öncekinde 627 → 73,7 ms oldu. Paneldeki SQLite süreleri bu ölçümün yerine geçmez. MySQL modunda Raporlar sekmesi gerçek EXPLAIN ANALYZE çalıştırır; indeks yoksa tek plan gösterir. Rapor bölümüm docs/son-rapor-katalog.md, gereksinim örneğim docs/katalog-tarama.md, çizimler docs/diyagram içinde. Eski ve yeni ölçümün karşılaştırması docs/olcum-karsilastirma.md, iş bölümündeki adımların kontrolü docs/teslim-kontrolu.md, bu güncellemede değişenler docs/degisiklikler.md dosyasında.
+uygulama.py, app/ klasöründeki uygulamayı açıp Katalog, Tarama ve Sistem sayfalarını ekliyor. Her sayfanın sağ altındaki "Nasıl çalıştı?" düğmesi o istekte çalışan fonksiyonları ve veritabanına giden SQL'leri gösteriyor.
 
-**Deneme.** python -m unittest -v test_katalog test_sorgular komutu her test için ayrı bellek veritabanı kurar. test_sorgular küçük bir veride Q3, Q4 ve Q5’i elle hesaplanmış sonuçlarla karşılaştırır. Aynı testler panelde “Testleri çalıştır” ile de yürütülür. MySQL tarafı için python tools/mysql_dogrula.py bilKabul ve bilSorgu adlı ayrı veritabanları kurar; kısıtları, servis rolünü, taramayı ve geri almayı ODBC ile dener. Son çıktısı docs/olcum-python/mysql-kabul.txt. python -m unittest test_birlesik ortak uygulamada üye olma, ticari proje açma, demo/model-a ekleme, tarama, amacı akademik yapıp yeniden tarama, başka kullanıcının sonucu görememesi, sunum panelinin kaydettiği kod ve SQL, proje limiti hatası, Sistem sayfası ve sorgular, eksi kimlikli demo projesi ve Hugging Face ekleme (sahte kartla) için yedi test içerir; MySQL ve .env gerekir.
+MySQL olmadan yalnızca tarama tarafını denemek için `python panel.py` (ya da Baslat.cmd) yeterli, aynı modüller SQLite ile çalışıyor.
 
-**Python ile toplu yükleme.** Orijinal şema, 01_katalog ve 02_demo uygulanmış ayrı bir ölçüm veritabanında, yazma yetkili bir ODBC hesabıyla python tools/olcum.py yukle çalıştırın. Ardından indeks oluşturabilen hesapla python tools/olcum.py olc komutunu kullanın. Ana işlemler 1.000 satırlık çoklu INSERT ile yazılır. Ölçüm öncesinde 03_indeks.sql çalıştırılmamalıdır.
+`python worker.py` otomatik tarama hakkı olan projelerin bekleyen isteklerini işliyor ve HF_WATCH listesindeki Hugging Face kartlarını eşitliyor.
+
+## Testler
+
+```
+cd python
+python -m unittest -v test_katalog test_sorgular
+python -m unittest -v test_birlesik
+python tools\mysql_dogrula.py
+```
+
+İlk ikisi SQLite'ta çalışıyor. test_birlesik için MySQL ve .env gerekiyor. mysql_dogrula.py yönetici bağlantısını KATALOG_ODBC_YONETICI'den alıyor ve ayrı deneme veritabanları (bilKabul, bilSorgu) kuruyor, son çıktısı docs/olcum-python/mysql-kabul.txt.
+
+## Ölçüm
+
+Tarama ve bulgu tablolarına 250.000'er satır tools/olcum.py ile ayrı bir veritabanına (bilOlcum) yükleniyor. Komutlar ve sonuçlar docs/olcum-karsilastirma.md dosyasında, ham planlar docs/olcum-python klasöründe. docs/olcum klasöründe projenin önceki Java/JDBC sürümüyle alınan ölçüm duruyor.

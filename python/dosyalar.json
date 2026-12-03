@@ -2,7 +2,6 @@
   "Baslat.cmd",
   "README.md",
   "browser-worker.js",
-  "docs/degisiklikler.md",
   "docs/diyagram/iliskisel.dot",
   "docs/diyagram/katalog-eer.dot",
   "docs/katalog-tarama.md",
@@ -65,7 +64,6 @@
   "docs/olcum/servis-rolu.txt",
   "docs/olcum/son-yukleme.tsv",
   "docs/son-rapor-katalog.md",
-  "docs/teslim-kontrolu.md",
   "katalog/__init__.py",
   "katalog/db.py",
   "katalog/islemler.py",
@@ -102,7 +100,6 @@
   "tools/kurulum.py",
   "tools/mysql_dogrula.py",
   "tools/olcum.py",
-  "tools/onceki_paketi_aktar.py",
   "uygulama.py",
   "worker.py",
   "dosyalar.json"

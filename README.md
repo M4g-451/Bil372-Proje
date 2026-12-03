@@ -337,17 +337,17 @@ python python/uygulama.py
 
 `.env` içinde `DB_DRIVER`, `DB_USER` ve `DB_PASSWORD` kendi MySQL kurulumuna göre düzenlenmeli. Sunucuda `LOAD DATA LOCAL INFILE` kapalıysa yükleme `python scripts/seed_and_bulk_load.py --method batch` ile yapılabilir. Katalog betikleri örnek veriden sonra çalıştırılmalı, çünkü demo kullanıcısına ücretsiz paket tetikleyiciyle atanıyor.
 
-Uygulama http://127.0.0.1:5000 adresinde açılıyor. Menüdeki Katalog, Tarama ve Sistem sayfaları ile proje sayfasındaki **Bu projeyi tara** kutusu `python/` tarafından, diğer sayfalar `app/` tarafından geliyor. `python run.py` yalnız kullanıcı ve proje ekranlarını açıyor.
+Uygulama http://127.0.0.1:5000 adresinde açılıyor. Menüdeki Katalog, Tarama ve Sistem sayfaları ile proje sayfasındaki "Bu projeyi tara" kutusu `python/` tarafından, diğer sayfalar `app/` tarafından geliyor. `python run.py` yalnız kullanıcı ve proje ekranlarını açıyor.
 
-Demo akışı: Projelerim'de ticari amaçlı bir proje aç, `demo/model-a` reposunu ekle, proje sayfasında **Bu projeyi tara**'ya bas. Model A'nın temel modeli B, ticari kullanımı kısıtlı C verisiyle eğitildiği için sonuç riskli çıkıyor ve `demo/alternatif` öneriliyor. Projenin amacı akademik yapılıp tekrar taranınca sonuç uygun oluyor. Katalog sayfasından Hugging Face'teki bir model adı yazılıp (örneğin `distilbert/distilbert-base-uncased`, internet gerekir) kataloğa eklenebiliyor; bu model projeye eklenip taranınca eğitim verilerinin lisansı katalogda bilinmediği için sonuç dikkat çıkıyor.
+Demo akışı: Projelerim'de ticari amaçlı bir proje aç, `demo/model-a` reposunu ekle, proje sayfasında "Bu projeyi tara"'ya bas. Model A'nın temel modeli B, ticari kullanımı kısıtlı C verisiyle eğitildiği için sonuç riskli çıkıyor ve `demo/alternatif` öneriliyor. Projenin amacı akademik yapılıp tekrar taranınca sonuç uygun oluyor. Katalog sayfasından Hugging Face'teki bir model adı yazılıp (örneğin `distilbert/distilbert-base-uncased`, internet gerekir) kataloğa eklenebiliyor; bu model projeye eklenip taranınca eğitim verilerinin lisansı katalogda bilinmediği için sonuç dikkat çıkıyor.
 
 ### Sunumda
 
-Sağ alttaki **Nasıl çalıştı?** düğmesi son isteklerde hangi Python fonksiyonlarının çalıştığını (tıklanınca kodu açılıyor, çalışan satırlar yeşil), hangi SQL'lerin veritabanına gittiğini ve hangi saklı yordam, görünüm ve tetikleyicilerin devreye girdiğini gösteriyor. Veritabanı bir işlemi reddederse (örneğin proje limiti) hata mesajı da orada görünüyor. Menüdeki **Sistem** sayfası tablo sayılarını ve tetikleyicileri listeliyor, Q1–Q5'i istenirse EXPLAIN ANALYZE ile çalıştırıyor ve iki tarafın testlerini tek düğmeyle çalıştırıyor.
+Sağ alttaki "Nasıl çalıştı?" düğmesi son isteklerde hangi Python fonksiyonlarının çalıştığını (tıklanınca kodu açılıyor, çalışan satırlar yeşil), hangi SQL'lerin veritabanına gittiğini ve hangi saklı yordam, görünüm ve tetikleyicilerin devreye girdiğini gösteriyor. Veritabanı bir işlemi reddederse (örneğin proje limiti) hata mesajı da orada görünüyor. Menüdeki Sistem sayfası tablo sayılarını ve tetikleyicileri listeliyor, Q1-Q5'i istenirse EXPLAIN ANALYZE ile çalıştırıyor ve iki tarafın testlerini tek düğmeyle çalıştırıyor.
 
 ### Testler
 
 - `python scripts/test_e2e.py`: üyelik, paket, proje limiti, repo ekleme ve moderasyon kuralları
-- `cd python`, sonra `python -m unittest test_katalog test_sorgular test_birlesik`: tarama kuralları, küçük veride Q3–Q5 sonuçları ve ortak uygulamada proje açıp tarama akışı, sunum paneli, Sistem sayfası ve Hugging Face ekleme (`test_birlesik` `.env` ile MySQL'e bağlanıyor)
+- `cd python`, sonra `python -m unittest test_katalog test_sorgular test_birlesik`: tarama kuralları, küçük veride Q3-Q5 sonuçları ve ortak uygulamada proje açıp tarama akışı, sunum paneli, Sistem sayfası ve Hugging Face ekleme (`test_birlesik` `.env` ile MySQL'e bağlanıyor)
 
 Kurulum gerektirmeden yalnız tarama tarafını denemek için `cd python` ve `python panel.py` yeterli, SQLite ile açılıyor.

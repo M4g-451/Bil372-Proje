@@ -23,7 +23,7 @@ def yaz(text=""):
     print(text,flush=True)
 
 def kontrol(name,ok,detail=""):
-    yaz(("PASS " if ok else "FAIL ")+name+(" · "+str(detail) if detail!="" else ""))
+    yaz(("PASS " if ok else "FAIL ")+name+(" - "+str(detail) if detail!="" else ""))
 
 def hata_kodu(f):
     try:
@@ -52,8 +52,8 @@ class Kabul:
         cn=self.admin()
         cur=cn.cursor()
         v=cur.execute("SELECT VERSION(),@@transaction_isolation").fetchone()
-        yaz("Ortam · "+datetime.now().strftime("%Y-%m-%d %H:%M"))
-        yaz("  MySQL "+v[0]+" · "+v[1]+" · "+cn.getinfo(pyodbc.SQL_DRIVER_NAME)+" "+cn.getinfo(pyodbc.SQL_DRIVER_VER)+" · pyodbc "+pyodbc.version+" · Python "+platform.python_version())
+        yaz("Ortam - "+datetime.now().strftime("%Y-%m-%d %H:%M"))
+        yaz("  MySQL "+v[0]+" - "+v[1]+" - "+cn.getinfo(pyodbc.SQL_DRIVER_NAME)+" "+cn.getinfo(pyodbc.SQL_DRIVER_VER)+" - pyodbc "+pyodbc.version+" - Python "+platform.python_version())
         for database,files in ((self.db,["tablolar","01_katalog","02_demo","03_indeks","04_demo_rol"]),(self.sorgu_db,["tablolar","01_katalog","02_demo","03_indeks"])):
             cur.execute("DROP DATABASE IF EXISTS `"+database+"`")
             for name in files:betik(cn,name,database)
@@ -96,8 +96,8 @@ class Kabul:
             try:f()
             finally:cur.execute("ROLLBACK")
         kontrol("Projede kullanılan repo silinemez (proje_repo RESTRICT)",hata_kodu(lambda:cur.execute("DELETE FROM repo WHERE repo_id=-1"))==1451)
-        kontrol("Kullanılan lisans silinemez (repo → lisans RESTRICT)",hata_kodu(lambda:cur.execute("DELETE FROM lisans WHERE lisans_kodu='DEMO-NC'"))==1451)
-        kontrol("Bulgunun sebep reposu silinemez (bulgu → repo RESTRICT)",hata_kodu(lambda:cur.execute("DELETE FROM repo WHERE repo_id=-3"))==1451)
+        kontrol("Kullanılan lisans silinemez (repo -> lisans RESTRICT)",hata_kodu(lambda:cur.execute("DELETE FROM lisans WHERE lisans_kodu='DEMO-NC'"))==1451)
+        kontrol("Bulgunun sebep reposu silinemez (bulgu -> repo RESTRICT)",hata_kodu(lambda:cur.execute("DELETE FROM repo WHERE repo_id=-3"))==1451)
         def proje():
             cur.execute("DELETE FROM proje WHERE proje_id=-1")
             kontrol("Proje silinince tarama, bulgu ve istekleri CASCADE ile silinir",
@@ -115,7 +115,7 @@ class Kabul:
             cur.execute("DELETE FROM repo WHERE repo_id=-4")
             kontrol("Alternatif silinince bulgu kalır, alternatif SET NULL",one(f"SELECT COUNT(*) FROM bulgu WHERE tarama_id={sid} AND alternatif_repo_id IS NULL")==1)
         dene(alternatif)
-        kontrol("risk_puani 0–100 (CHECK)",hata_kodu(lambda:cur.execute(f"UPDATE bulgu SET risk_puani=101 WHERE tarama_id={sid}"))==3819)
+        kontrol("risk_puani 0-100 (CHECK)",hata_kodu(lambda:cur.execute(f"UPDATE bulgu SET risk_puani=101 WHERE tarama_id={sid}"))==3819)
         kontrol("Soy döngüsü reddedilir",hata_kodu(lambda:cur.execute("INSERT INTO soy_agaci VALUES(-2,-1,'merge')"))==1644)
         kontrol("Dataset model alt türüne eklenemez",hata_kodu(lambda:cur.execute("INSERT INTO model(repo_id) VALUES(-3)"))==1644)
         kontrol("Repo türü değiştirilemez",hata_kodu(lambda:cur.execute("UPDATE repo SET tur='dataset' WHERE repo_id=-1"))==1644)
@@ -125,7 +125,7 @@ class Kabul:
         cn.close()
 
     def rol(self):
-        yaz("\n[3] katalog_servisi rolü · izin verilen ve reddedilen işlemler, GRANT ve REVOKE")
+        yaz("\n[3] katalog_servisi rolü - izin verilen ve reddedilen işlemler, GRANT ve REVOKE")
         cn=pyodbc.connect(self.dsn(self.db,"kabul_panel"),autocommit=True)
         cur=cn.cursor()
         kontrol("Katalog görünümü okunur",cur.execute("SELECT COUNT(*) FROM v_katalog").fetchone()[0]==4)
@@ -144,11 +144,11 @@ class Kabul:
         cn.close()
 
     def tarama(self):
-        yaz("\n[4] Tarama akışı · Python → pyodbc → MySQL (katalog_servisi)")
+        yaz("\n[4] Tarama akışı - Python -> pyodbc -> MySQL (katalog_servisi)")
         db=self.servis()
         first=sonuc(db,tara(db,-1,-1),-1)
         f=first["bulgular"]
-        kontrol("A → B → C: sonuç riskli, sebep C",first["tarama"]["sonuc"]=="riskli" and len(f)==1 and f[0]["kaynak"]=="demo/dataset-c",f[0]["kaynak_yolu"] if f else "")
+        kontrol("A -> B -> C: sonuç riskli, sebep C",first["tarama"]["sonuc"]=="riskli" and len(f)==1 and f[0]["kaynak"]=="demo/dataset-c",f[0]["kaynak_yolu"] if f else "")
         kontrol("Alternatif önerisi",f and f[0]["alternatif"]=="demo/alternatif")
         kontrol("Bekleyen istek taramayla kapandı",not db.rows("SELECT 1 FROM tarama_istegi WHERE proje_id=-1 AND durum='bekliyor'"))
         for name,g in (("projeyi tarayamaz",lambda:tara(db,-1,-2)),("sonucu göremez",lambda:sonuc(db,first["tarama"]["tarama_id"],-2))):
@@ -171,7 +171,7 @@ class Kabul:
         db.connection.close()
 
     def rollback(self):
-        yaz("\n[5] Transaction · sonuç ayrı bağlantıdan okunur")
+        yaz("\n[5] Transaction - sonuç ayrı bağlantıdan okunur")
         watch=self.admin(self.db).cursor()
         def state():
             return (watch.execute("SELECT COUNT(*) FROM tarama WHERE proje_id=-1").fetchone()[0],
@@ -184,7 +184,7 @@ class Kabul:
         db=self.servis()
         try:tara(db,-1,-1,fail=True)
         except ValueError:pass
-        kontrol("Kontrollü hata: tarama, bulgu, risk ve istek değişmedi",state()==before,str(before)+" · "+" → ".join(x["sql"] for x in db.log if x["sql"] in ("START TRANSACTION","COMMIT","ROLLBACK")))
+        kontrol("Kontrollü hata: tarama, bulgu, risk ve istek değişmedi",state()==before,str(before)+" - "+" -> ".join(x["sql"] for x in db.log if x["sql"] in ("START TRANSACTION","COMMIT","ROLLBACK")))
         watch.execute("CREATE TRIGGER kabul_hata BEFORE UPDATE ON tarama_istegi FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Kabul testi'")
         try:
             tara(db,-1,-1)
@@ -209,7 +209,7 @@ class Kabul:
         db.connection.close()
 
     def sorgular(self):
-        yaz("\n[7] Q3, Q4, Q5 · elle hesaplanan küçük veri")
+        yaz("\n[7] Q3, Q4, Q5 - elle hesaplanan küçük veri")
         db=connect(dsn=self.dsn(self.sorgu_db))
         kucuk_veri(db)
         for no,expected in BEKLENEN.items():
