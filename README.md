@@ -308,60 +308,70 @@ PK birincil anahtar, FK yabancı anahtar. Parantez içinde silme kuralı yazıyo
 
 MySQL 8 gerekiyor. `tablolar.sql` dosyasını MySQL Workbench'te açıp çalıştırmak yeterli.
 
-## Güncel durum (Aralık 2026)
+## Güncel durum (Aralık 2026 — Son Teslim)
 
-Uygulama Python ve Flask ile yazıldı, MySQL 8'e ODBC ile (pyodbc ve MySQL Connector/ODBC) bağlanıyor. Kullanıcı, paket, proje ve moderasyon kısmı `app/`, `sql/`, `scripts/` ve `docs/` klasörlerinde, katalog ve lisans taraması kısmı `python/` klasöründe.
+Uygulama Python ve Flask ile **3 katmanlı mimari** olarak yazıldı, MySQL 8'e (InnoDB) ORM kullanmadan doğrudan ODBC (`pyodbc` ve MySQL Connector/ODBC) ile bağlanıyor. İki taraf **`python/uygulama.py`** üzerinde tek bir web uygulamasında birleştirildi.
+
+Kurulum tamamlandığında veritabanında (`bilProje`) **22 tablo** (20 ana tablo + 2 yardımcı tablo: `katalog_kilit`, `senkron_bag`), **5 görünüm** (`vw_kullanici_proje_ozeti`, `vw_moderator_oneri_kuyrugu`, `v_katalog`, `v_tarama_bulgusu`, `WITH RECURSIVE` kullanan `v_soy_zinciri`), **12 tetikleyici**, **5 saklı yordam** ve **4 rol** (`rol_kullanici`, `rol_moderator`, `rol_admin`, `katalog_servisi`) yer alır.
+
+### Depo Yapısı ve Katmanlar
 
 | Klasör | İçerik |
 | --- | --- |
-| `app/` | 3 katmanlı Flask + saf `pyodbc` uygulaması (ORM yok): giriş/üye ol, paketler, projelerim, moderasyon |
-| `sql/` | ÖAS veritabanı nesneleri (`öas_02_triggers.sql` .. `öas_07_indeksler.sql`): tetikleyiciler, görünümler, saklı yordamlar, roller (`rol_kullanici`, `rol_moderator`, `rol_admin`), Q1, Q2 ve indeksleri |
-| `scripts/` | Veritabanı kurulumu (`setup_db.py`), örnek veri ve 300.000 satırlık `kullanici_log` yüklemesi (`seed_and_bulk_load.py`), Q1 ve Q2 `EXPLAIN ANALYZE` ölçümü (`benchmark_explain.py`), uçtan uca ve rollback testi (`test_e2e.py`) |
-| `docs/` | ÖAS final raporu (`öas_son_rapor_kullanici_proje.md`), EER & 1NF–BCNF normalizasyon (`öas_eer_diyagrami_ve_normalizasyon.md`), Graphviz diyagramlar (`docs/diyagram/oas_eer.{dot,svg,pdf}`, `oas_iliskisel.{dot,svg,pdf}`), 5 canlı ekran görüntüsü (`docs/ekranlar/`), Q1–Q2 indeks raporu (`öas_indeks_performans_raporu.md`) ve teslim kontrolü (`öas_teslim_kontrolu.md`) |
-| `python/katalog/` | Katalog, soy ağacı, Hugging Face senkronu, lisans taraması, uygulamadaki Katalog ve Tarama sayfaları |
-| `python/mysql/` | Katalog eklemeleri (görünümler, tetikleyiciler), demo verisi, indeks, katalog servis rolü ve `WITH RECURSIVE` ile soy zinciri görünümü |
-| `python/sql/` | Q3, Q4, Q5, Q6 ve indeks deneyi için filtreli Q3 |
-| `python/tools/` | Katalog betiklerinin kurulumu, 250.000'er satırlık tarama ve bulgu yüklemesi, ölçüm, MySQL'de kabul denemeleri |
-| `python/docs/` | Katalog ve tarama bölümünün diyagramları (`katalog-eer.{dot,svg,pdf}`, `iliskisel.{dot,svg,pdf}`), gereksinim belgesi ve ölçüm sonuçları |
+| `app/` | Kullanıcı tarafı 3 katmanlı Flask uygulaması (`routes/templates/static` → `services` → `dal`): Giriş/Üye Ol, Paketler & Abonelik, Projelerim, Moderasyon |
+| `sql/` | ÖAS veritabanı nesneleri (`öas_02_triggers.sql` .. `öas_07_indeksler.sql`): 5 tetikleyici, 2 görünüm, 5 transaction/rollback güvenli saklı yordam, 3 kullanıcı rolü, Q1–Q2 ve 5 indeks |
+| `scripts/` | Veritabanı kurulumu (`setup_db.py`), örnek veri + `kullanici_log` 300.000 satır yüklemesi (`seed_and_bulk_load.py`), Q1–Q2 `EXPLAIN ANALYZE` ölçümü (`benchmark_explain.py`), uçtan uca ve rollback testi (`test_e2e.py`) |
+| `docs/` | ÖAS rapor ve normalizasyon dokümanları (`öas_son_rapor_kullanici_proje.md`, `öas_eer_diyagrami_ve_normalizasyon.md`), Graphviz diyagramlar (`docs/diyagram/oas_eer.{dot,svg,pdf}`, `oas_iliskisel.{dot,svg,pdf}`), ekran görüntüleri (`docs/ekranlar/`), Q1–Q2 indeks raporu (`öas_indeks_performans_raporu.md`) |
+| `python/katalog/` | Katalog, soy ağacı, Hugging Face senkronu, lisans taraması (`tarama.py`, `katalog.py`, `senkron.py`, `db.py`), web sayfaları (`web.py`, `sablonlar/`) ve sunum paneli (`sunum.py`, `statik/`) |
+| `python/mysql/` | Katalog eklemeleri (`01_katalog.sql`), A → B → C demo verisi (`02_demo.sql`), `ix_bulgu_sorun_kaynak` indeksi (`03_indeks.sql`), `katalog_servisi` rolü (`04_demo_rol.sql`) ve `v_soy_zinciri` görünümü (`05_soy_zinciri.sql`) |
+| `python/sql/` | Q3, filtreli Q3 (`3-kisit.sql`), Q4, ortak Q5 ve `WITH RECURSIVE` kullanan Q6 |
+| `python/tools/` | Katalog kurulumu (`kurulum.py`), `bilOlcum` için 250.000'er satırlık tarama/bulgu yüklemesi ve ölçüm (`olcum.py`), MySQL kabul testleri (`mysql_dogrula.py`) |
+| `python/docs/` | Katalog EER ve ilişkisel şema (`katalog-eer.{dot,svg,pdf}`, `iliskisel.{dot,svg,pdf}`), gereksinim belgesi ve `olcum-python` ölçüm çıktıları |
 
-### Çalıştırma
+### Kurulum ve Çalıştırma
 
-```
+```powershell
 pip install -r requirements.txt
 copy .env.example .env
-python scripts/setup_db.py --reset
-python scripts/seed_and_bulk_load.py
-python python/tools/kurulum.py --dosyalar 01_katalog 02_demo 03_indeks 04_demo_rol 05_soy_zinciri
-python python/uygulama.py
+python scripts\setup_db.py --reset
+python scripts\seed_and_bulk_load.py --method batch
+python python\tools\kurulum.py --dosyalar 01_katalog 02_demo 03_indeks 04_demo_rol 05_soy_zinciri
+python python\uygulama.py
 ```
 
-`.env` içinde `DB_DRIVER`, `DB_USER` ve `DB_PASSWORD` kendi MySQL kurulumuna göre düzenlenmeli. Sunucuda `LOAD DATA LOCAL INFILE` kapalıysa yükleme `python scripts/seed_and_bulk_load.py --method batch` ile yapılabilir. Katalog betikleri örnek veriden sonra çalıştırılmalı, çünkü demo kullanıcısına ücretsiz paket tetikleyiciyle atanıyor.
+- `.env` dosyasında `DB_DRIVER` (bilgisayarda kurulu MySQL Connector/ODBC sürücü adı), `DB_USER` ve `DB_PASSWORD` düzenlenmelidir.
+- MySQL sunucuda `local_infile=1` açıksa 300.000 satırlık `kullanici_log` yüklemesi `python scripts\seed_and_bulk_load.py --method csv` ile (`LOAD DATA LOCAL INFILE`, ~3,42 sn) yapılabilir; kapalıysa `--method batch` (`pyodbc fast_executemany`) kullanılır.
+- Katalog betikleri (`02_demo`) ücretsiz paketin hazır olmasını beklediği için `seed_and_bulk_load.py` sonrasında çalıştırılmalıdır.
+- Uygulama **http://127.0.0.1:5000** adresinde açılır (`python run.py` yalnızca kullanıcı/proje tarafını, `python python\uygulama.py` ise birleşik uygulamayı açar).
 
-Uygulama http://127.0.0.1:5000 adresinde açılıyor. Menüdeki Katalog, Tarama ve Sistem sayfaları ile proje sayfasındaki "Bu projeyi tara" kutusu `python/` tarafından, diğer sayfalar `app/` tarafından geliyor. `python run.py` yalnız kullanıcı ve proje ekranlarını açıyor.
+### Menüler ve Demo Akışı
 
-**Demo hesapları (şifresiz e-posta girişi):** `ogrenci@bil372.edu.tr` (Ücretsiz · limit 3), `gelistirici@bil372.edu.tr` (Standart · limit 15), `moderator@bil372.edu.tr` (Moderatör · Sınırsız), `demo@example.invalid` (A → B → C demo örneği).
+**Demo hesapları:** `demo@example.invalid` (A → B → C örneği), `ogrenci@bil372.edu.tr` (Ücretsiz · limit 3), `gelistirici@bil372.edu.tr` (Standart · limit 15), `moderator@bil372.edu.tr` (Moderatör · Sınırsız).
 
-Demo akışı:
-1. `ogrenci@bil372.edu.tr` ile giriş yapıp 4. proje denemesinde `trg_proje_limit_kontrol` (SQLSTATE 45000) engelini, Paketler sayfasında Standart pakete geçişi (`sp_paket_satin_al` + `trg_tek_aktif_abonelik`) ve Moderasyon kuyruğunda öneri onayını (`vw_moderator_oneri_kuyrugu`, `sp_oneri_degerlendir`) göster.
-2. Projelerim'de ticari amaçlı bir proje aç, `demo/model-a` reposunu ekle, proje sayfasında "Bu projeyi tara"'ya bas. Model A'nın temel modeli B, ticari kullanımı kısıtlı C verisiyle eğitildiği için sonuç riskli çıkıyor ve `demo/alternatif` öneriliyor. Projenin amacı akademik yapılıp tekrar taranınca sonuç uygun oluyor (ve amaç değişimi `trg_proje_amac_degisimi` ile otomatik `tarama_istegi` açıyor).
-3. Katalog sayfasından Hugging Face'teki bir model adı yazılıp (örneğin `distilbert/distilbert-base-uncased`, internet gerekir) kataloğa eklenebiliyor; bu model projeye eklenip taranınca eğitim verilerinin lisansı katalogda bilinmediği için sonuç dikkat çıkıyor.
+1. `demo@example.invalid` hesabıyla giriş yapıp **"Model seçimi"** ticari projesinde `demo/model-a` için **"Bu projeyi tara"** düğmesine basılır: `demo/model-a → demo/model-b → demo/dataset-c` zinciri nedeniyle sonuç **`riskli`** çıkar ve `demo/alternatif` önerilir.
+2. Projenin kullanım amacı `akademik` yapıldığında `trg_proje_amac_degisimi` yeni tarama isteği açar; yeniden taramada sonuç **`uygun`** olur.
+3. Ücretsiz pakette 4. proje denemesi `trg_proje_limit_kontrol` (`SQLSTATE 45000`) tarafından engellenir; `Standart` pakete geçilip (`sp_paket_satin_al`, `trg_tek_aktif_abonelik`) 4. proje açıldıktan sonra Ücretsiz'e dönüldüğünde mevcut projeler silinmez ama yenisi açılamaz.
+4. Kullanıcı lisans düzeltme önerisi gönderir; moderatör `vw_moderator_oneri_kuyrugu` kuyruğundan `sp_oneri_degerlendir` ile tek transaction içinde onaylar (lisans güncellenir, `degisiklik_gecmisi` yazılır, etkilenen projelere tarama isteği açılır).
+5. **Katalog** ekranından Hugging Face'ten canlı model eklenebilir (ör. `distilbert/distilbert-base-uncased`) ve **Sistem** sayfasından tablo sayıları, tetikleyiciler, Q1–Q6 `EXPLAIN ANALYZE` planları ve testler çalıştırılabilir. Sağ alttaki **"Nasıl çalıştı?"** paneli her istekte çalışan Python fonksiyonlarını ve MySQL sorgularını gösterir.
 
-### Sunumda
+### Analitik Sorgular ve İndeks Performans Özeti
 
-Sağ alttaki "Nasıl çalıştı?" düğmesi son isteklerde hangi Python fonksiyonlarının çalıştığını (tıklanınca kodu açılıyor, çalışan satırlar yeşil), hangi SQL'lerin veritabanına gittiğini ve hangi saklı yordam, görünüm ve tetikleyicilerin devreye girdiğini gösteriyor. Veritabanı bir işlemi reddederse (örneğin proje limiti) hata mesajı da orada görünüyor. Menüdeki Sistem sayfası tablo sayılarını ve tetikleyicileri listeliyor, Q1-Q5'i istenirse EXPLAIN ANALYZE ile çalıştırıyor ve iki tarafın testlerini tek düğmeyle çalıştırıyor.
+| Sorgu | Ortam | İndekssiz | İndeksli | Sonuç |
+| --- | --- | ---: | ---: | --- |
+| **Q1** (Proje kullanımı & 300.000 `kullanici_log`) | Windows, MySQL 8.4.9 | `1.537 ms` | **`411 ms`** | **~3,7x hızlanma** (kapsayan indeks) |
+| **Q2** (Bekleyen tarama istekleri & paketler) | Windows, MySQL 8.4.9 | `173 ms` | `188 ms` | Aralık taraması; ana maliyet alt sorguda |
+| **Q3 — Tüm bulgular** (250.000 tarama/bulgu) | Ubuntu, MySQL 8.0.46 | `2.502 ms` | `2.660 ms` | Tüm bulgular okunduğu için plan aynı |
+| **Q3 — Ticari kısıt filtresi (`dataset_celiskisi`)** | Ubuntu, MySQL 8.0.46 | `1.133 ms` | **`83,6 ms`** | **~13,6x hızlanma** (`ix_bulgu_sorun_kaynak`) |
+| **Q4** (Yayıncı yüksek risk oranları) | Ubuntu, MySQL 8.0.46 | `1.457 ms` | `1.222 ms` | Plan değişmedi |
+| **Q5** (Ortak — Ticari projelerin son taramaları) | Ubuntu, MySQL 8.0.46 | `968 ms` | `790 ms` | Plan değişmedi |
 
-### Diyagramlar, Ölçümler ve Raporlar
-
-- **Kullanıcı, Abonelik, Proje ve Moderasyon (ÖAS):**
-  - Final Raporu (ekran görüntüleri dahil): `docs/öas_son_rapor_kullanici_proje.md`
-  - EER & İlişkisel Şema (Graphviz PDF/SVG/DOT): `docs/diyagram/oas_eer.pdf`, `docs/diyagram/oas_iliskisel.pdf`, `docs/öas_eer_diyagrami_ve_normalizasyon.md`
-  - Q1–Q2 İndeks Performans Raporu (`kullanici_log` 300.000 satır, Q1: `1537,33 ms → 410,80 ms` · 3,74x): `docs/öas_indeks_performans_raporu.md` (`python scripts/benchmark_explain.py`)
-  - Web Ekran Görüntüleri: `docs/ekranlar/oas_01_giris.png` .. `oas_05_moderasyon.jpg`
-- **Katalog ve Lisans Taraması:**
-  - EER & İlişkisel Şema (Graphviz PDF/SVG/DOT): `python/docs/diyagram/katalog-eer.pdf`, `python/docs/diyagram/iliskisel.pdf`
-  - Q3–Q5 Ölçüm Karşılaştırması (`tarama` ve `bulgu` 250.000'er satır, filtreli Q3: ~13x hızlanma): `python/docs/olcum-karsilastirma.md`
+*(Q6: `WITH RECURSIVE` ile ticari projelerin soy zinciri kaynak analizi — `python/sql/6.sql`, Sistem sayfasında planıyla çalıştırılabilir.)*
 
 ### Testler
 
-- `python scripts/test_e2e.py`: üyelik, otomatik ücretsiz paket, paket yükseltme/düşürme, ek hizmet limit koruması, proje limiti (`SQLSTATE 45000`), repo ekleme PK engeli, amaç değişimi tetikleyicisi ve moderasyon `ROLLBACK` testi (8/8).
-- `cd python`, sonra `python -m unittest test_katalog test_sorgular test_birlesik`: tarama kuralları, soy zinciri görünümü, küçük veride Q3-Q6 sonuçları ve ortak uygulamada proje açıp tarama akışı, sunum paneli, Sistem sayfası ve Hugging Face ekleme (hepsi `.env` ile MySQL'e bağlanıyor, `test_katalog` ve `test_sorgular` kendi `bilTest` veritabanını kuruyor).
+| Test Komutu | Kapsam | Sonuç |
+| --- | --- | --- |
+| `python scripts\test_e2e.py` | Paket ve abonelik kuralları, proje limiti, amaç değişimi tetikleyicisi, moderasyon `ROLLBACK` testi | **8 / 8** |
+| `cd python && python -m unittest -v test_katalog test_sorgular` | Tarama kuralları, `v_soy_zinciri`, küçük veride Q3–Q6 doğrulaması (`bilTest`) | **15 / 15** |
+| `cd python && python -m unittest -v test_birlesik` | Birleşik uygulamada tarama akışı, erişim engeli, sunum paneli, Sistem sayfası | **7 / 7** |
+| `python python\tools\mysql_dogrula.py` | Rol yetkileri (`GRANT`/`REVOKE`), transaction `ROLLBACK`, kısıt doğrulamaları | **45 / 45** |
