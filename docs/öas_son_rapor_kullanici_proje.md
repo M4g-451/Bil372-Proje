@@ -25,7 +25,7 @@ Bu bölüm, B2C kullanıcıların (öğrenciler, bağımsız geliştiriciler ve 
 
 ## 3. EER modelinden tablolara
 
-Kullanıcı, abonelik, proje ve moderasyon tasarımı ortak `tablolar.sql` şemasıyla birebir uyumludur (diyagramlar `docs/öas_eer_diyagrami_ve_normalizasyon.md` içindedir):
+Kullanıcı, abonelik, proje ve moderasyon tasarımı ortak `tablolar.sql` şemasıyla birebir uyumludur (yüksek çözünürlüklü Graphviz çizimleri `docs/diyagram/öas_eer.pdf` ve `docs/diyagram/öas_iliskisel.pdf`, ayrıntılı normalizasyon analizi ise `docs/öas_eer_diyagrami_ve_normalizasyon.md` içindedir):
 
 - **Alt sınıf / Özelleşme (Partial Specialization):** Her moderatör aynı zamanda bir kullanıcıdır (`moderator.kullanici_id` hem PK hem FK’dir ve `kullanici` tablosuna `ON DELETE CASCADE` ile bağlıdır). Her kullanıcı moderatör olmadığı için `uzmanlik` ve `atanma_tarihi` alanları `kullanici` tablosunda boş (`NULL`) bırakılmak yerine alt sınıf tablosuna ayrılmıştır.
 - **Çoktan çoğa ilişkisel varlıklar:** Bir kullanıcı aynı paketi farklı tarihlerde yeniden alabileceği için `abonelik` tablosunun birincil anahtarı `(kullanici_id, paket_id, baslangic)` üçlüsüdür. Bir projede kullanılan model ve veri kümeleri `proje_repo(proje_id, repo_id)` ile tutulur; aynı reponun aynı projeye iki kez eklenmesi doğrudan birincil anahtarla engellenir.
