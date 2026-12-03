@@ -54,4 +54,4 @@ Testlerin hepsi MySQL'de çalışıyor. test_katalog ve test_sorgular her testte
 
 ## Ölçüm
 
-Tarama ve bulgu tablolarına 250.000'er satır tools/olcum.py ile ayrı bir veritabanına (bilOlcum) yükleniyor. Komutlar ve sonuçlar docs/olcum-karsilastirma.md dosyasında, ham planlar docs/olcum-python klasöründe. docs/olcum klasöründe projenin önceki Java/JDBC sürümüyle alınan ölçüm duruyor.
+Tarama ve bulgu tablolarına 250.000'er satır tools/olcum.py ile ayrı bir veritabanına (bilOlcum) yükleniyor, bağlantı .env'den alınıyor. Komutlar ve sonuçlar docs/olcum-karsilastirma.md dosyasında, ham planlar docs/olcum-python klasöründe. docs/olcum klasöründe projenin önceki Java/JDBC sürümüyle alınan ölçüm duruyor.

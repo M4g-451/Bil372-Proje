@@ -10,7 +10,7 @@ from datetime import datetime,timedelta
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from katalog.db import connect,ROOT
+from katalog.db import connect,env_dsn,ROOT
 
 SORGULAR=("3","3-kisit","4","5")
 TEKRAR=5
@@ -87,7 +87,7 @@ def sure(plan):
 def olc(db,n,dest):
     if db.rows("SELECT DATABASE() AS ad")[0]["ad"]=="bilProje":raise ValueError("Ölçüm ayrı bir veritabanında yapılır.")
     if db.rows("SHOW INDEX FROM bulgu WHERE Key_name='ix_bulgu_sorun_kaynak'"):
-        raise ValueError("Ölçüm kopyasını 03_indeks.sql uygulanmadan hazırlayın.")
+        db.write("DROP INDEX ix_bulgu_sorun_kaynak ON bulgu")
     dest.mkdir(parents=True,exist_ok=True)
     expected=beklenen(n)
     before,results={},[]
@@ -133,11 +133,11 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description="MySQL: ayrı ölçüm veritabanında toplu yükleme ve fiziksel indeks karşılaştırması.")
     parser.add_argument("islem",choices=["yukle","olc"])
     parser.add_argument("--adet",type=int,default=250000)
-    parser.add_argument("--cikti",type=Path,default=Path("docs/olcum-python"))
+    parser.add_argument("--veritabani",default="bilOlcum")
+    parser.add_argument("--cikti",type=Path,default=ROOT/"docs"/"olcum-python")
     args=parser.parse_args()
-    db=connect()
+    db=connect(os.environ.get("KATALOG_ODBC") or env_dsn(args.veritabani))
     try:
-        if not db.mysql:raise SystemExit("KATALOG_ODBC ile ayrı MySQL ölçüm kopyasını seçin.")
         args.cikti.mkdir(parents=True,exist_ok=True)
         ortam(db,args.cikti)
         if args.islem=="yukle":yukle(db,args.adet,args.cikti)

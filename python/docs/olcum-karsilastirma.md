@@ -21,12 +21,12 @@ docs/olcum klasöründe projenin önceki Java/JDBC sürümüyle MySQL 8.0.41'de 
 
 ## Tekrar ölçmek için
 
+Proje klasöründe, bağlantı .env dosyasından alınıyor:
+
 ```
-set KATALOG_ODBC_YONETICI=DRIVER={MySQL ODBC 9.7 Unicode Driver};SERVER=localhost;UID=root;PWD=...;CHARSET=utf8mb4
-python tools/kurulum.py --veritabani bilOlcum --dosyalar tablolar 01_katalog 02_demo --sifirla
-set KATALOG_ODBC=DRIVER={MySQL ODBC 9.7 Unicode Driver};SERVER=localhost;DATABASE=bilOlcum;UID=root;PWD=...;CHARSET=utf8mb4
-python tools/olcum.py yukle
-python tools/olcum.py olc
+python python\tools\kurulum.py --veritabani bilOlcum --dosyalar tablolar 01_katalog 02_demo --sifirla
+python python\tools\olcum.py yukle
+python python\tools\olcum.py olc --cikti olcum-deneme
 ```
 
-03_indeks.sql ölçümden önce kurulmamalı, indeksi olc adımı kendisi ekliyor. Sürücü adı kurulu ODBC sürümüne göre değişiyor.
+olc adımı indeks varsa önce kaldırıyor, sorguları indekssiz ölçüyor, sonra indeksi kurup tekrar ölçüyor. Bu yüzden arka arkaya çalıştırılabiliyor. Ekrana her sorgu için satır sayısı, süre ve maliyet yazılıyor, planlar --cikti klasörüne kaydediliyor. --cikti verilmezse sonuçlar docs/olcum-python klasörünün üzerine yazılır.
