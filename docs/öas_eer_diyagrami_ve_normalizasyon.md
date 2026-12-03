@@ -3,14 +3,14 @@
 Bu belge, ÖAS sorumluluk alanı (**Kullanıcı, Abonelik, Proje ve Moderasyon**) için ortak `tablolar.sql` (`bilProje`) şemasına %100 uyumlu olarak ve ekip arkadaşının `python/docs/diyagram/` çizimleriyle aynı Graphviz stilinde hazırlanmıştır.
 
 ### Yüksek Çözünürlüklü Çıktılar (`docs/diyagram/`)
-- **ÖAS EER Diyagramı:** `docs/diyagram/öas_eer.dot` · `docs/diyagram/öas_eer.svg` · `docs/diyagram/öas_eer.pdf`
-- **ÖAS İlişkisel Şema:** `docs/diyagram/öas_iliskisel.dot` · `docs/diyagram/öas_iliskisel.svg` · `docs/diyagram/öas_iliskisel.pdf`
+- **ÖAS EER Diyagramı:** `docs/diyagram/oas_eer.dot` · `docs/diyagram/oas_eer.svg` · `docs/diyagram/oas_eer.pdf`
+- **ÖAS İlişkisel Şema:** `docs/diyagram/oas_iliskisel.dot` · `docs/diyagram/oas_iliskisel.svg` · `docs/diyagram/oas_iliskisel.pdf`
 
 ---
 
 ## 1. ÖAS EER Diyagramı (Kullanıcı, Abonelik, Proje ve Moderasyon)
 
-![ÖAS EER Diyagramı](diyagram/öas_eer.svg)
+![ÖAS EER Diyagramı](diyagram/oas_eer.svg)
 
 **EER Tasarım Kararları:**
 - **Kısmi Alt Sınıf (`IS-A`, üçgen `kısmi`):** Her moderatör aynı zamanda bir kullanıcıdır (`MODERATÖR ⊆ KULLANICI`), ancak her kullanıcı moderatör olmak zorunda değildir. `uzmanlik` ve `atanma_tarihi` yalnızca moderatörlerde dolu olduğu için ayrı alt sınıf tablosuna alınmıştır.
@@ -21,7 +21,7 @@ Bu belge, ÖAS sorumluluk alanı (**Kullanıcı, Abonelik, Proje ve Moderasyon**
 
 ## 2. ÖAS İlişkisel Şema Diyagramı
 
-![ÖAS İlişkisel Şema](diyagram/öas_iliskisel.svg)
+![ÖAS İlişkisel Şema](diyagram/oas_iliskisel.svg)
 
 ---
 

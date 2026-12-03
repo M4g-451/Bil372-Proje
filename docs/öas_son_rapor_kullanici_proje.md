@@ -25,11 +25,15 @@ Bu bölüm, B2C kullanıcıların (öğrenciler, bağımsız geliştiriciler ve 
 
 ## 3. EER modelinden tablolara
 
-Kullanıcı, abonelik, proje ve moderasyon tasarımı ortak `tablolar.sql` şemasıyla birebir uyumludur (yüksek çözünürlüklü Graphviz çizimleri `docs/diyagram/öas_eer.pdf` ve `docs/diyagram/öas_iliskisel.pdf`, ayrıntılı normalizasyon analizi ise `docs/öas_eer_diyagrami_ve_normalizasyon.md` içindedir):
+Kullanıcı, abonelik, proje ve moderasyon tasarımı ortak `tablolar.sql` şemasıyla birebir uyumludur (yüksek çözünürlüklü PDF çizimleri `docs/diyagram/oas_eer.pdf` ve `docs/diyagram/oas_iliskisel.pdf` dosyalarındadır):
 
 - **Alt sınıf / Özelleşme (Partial Specialization):** Her moderatör aynı zamanda bir kullanıcıdır (`moderator.kullanici_id` hem PK hem FK’dir ve `kullanici` tablosuna `ON DELETE CASCADE` ile bağlıdır). Her kullanıcı moderatör olmadığı için `uzmanlik` ve `atanma_tarihi` alanları `kullanici` tablosunda boş (`NULL`) bırakılmak yerine alt sınıf tablosuna ayrılmıştır.
 - **Çoktan çoğa ilişkisel varlıklar:** Bir kullanıcı aynı paketi farklı tarihlerde yeniden alabileceği için `abonelik` tablosunun birincil anahtarı `(kullanici_id, paket_id, baslangic)` üçlüsüdür. Bir projede kullanılan model ve veri kümeleri `proje_repo(proje_id, repo_id)` ile tutulur; aynı reponun aynı projeye iki kez eklenmesi doğrudan birincil anahtarla engellenir.
 - **İşlem ve izleme tabloları:** Kullanıcı etkileşimleri `kullanici_log`, düzeltme önerileri `oneri`, onaylanan değişiklikler `degisiklik_gecmisi`, yeniden tarama gereksinimi ise `tarama_istegi` tablosunda tutulur. Projede ayrıca türetilmiş bir `"yeniden_taranmali"` sütunu bulunmaz; `durum = 'bekliyor'` olan bir tarama isteğinin varlığı projenin yeniden taranması gerektiğini ifade eder.
+
+![ÖAS EER Diyagramı — Kullanıcı, Abonelik, Proje ve Moderasyon](diyagram/oas_eer.svg)
+
+![ÖAS İlişkisel Şema Diyagramı](diyagram/oas_iliskisel.svg)
 
 ## 4. Anahtar ve fonksiyonel bağımlılıklar
 
@@ -53,6 +57,8 @@ Kullanıcı, abonelik, proje ve moderasyon tasarımı ortak `tablolar.sql` şema
 **2NF.** Bileşik birincil anahtara sahip iki tabloda (`abonelik` ve `proje_repo`) anahtar dışı sütunların tamamı bileşik anahtarın tüm parçalarına tam bağımlıdır: `abonelik.bitis` yalnızca `(kullanici_id, paket_id, baslangic)` birlikte bilindiğinde, `proje_repo.eklenme_tarihi` ise `(proje_id, repo_id)` birlikte bilindiğinde belirlenir.
 
 **3NF ve BCNF.** Geçişli bağımlılık (transitive dependency) bulunmamaktadır. Kullanıcının proje limiti `kullanici` veya `abonelik` tablosunda kopyalanmamış, yalnızca `paket` tablosunda tutulmuştur (aksi halde `kullanici_id → paket_id → proje_limiti` geçişli bağımlılığı oluşurdu). Benzer biçimde moderatöre özgü alanlar `moderator` alt sınıfına ayrılmıştır. Tüm önemsiz olmayan fonksiyonel bağımlılıkların sol tarafı süper anahtar olduğundan tüm kullanıcı, abonelik, proje ve moderasyon tabloları **BCNF** (ve dolayısıyla 3NF) koşulunu sağlar.
+
+**Önlenen anomaliler.** Yeni bir paket henüz abonesi yokken bağımsız tanımlanabilir (ekleme anomalisi yok); paket limiti veya fiyatı değiştiğinde yalnızca `paket` tablosundaki tek satır güncellenir (güncelleme anomalisi yok); bir kullanıcı silinse bile `oneri` kayıtlarında `SET NULL` ile katalog değişiklik kanıtı korunur (silme anomalisi yok).
 
 ## 5. Fiziksel uygulama ve bütünlük
 
@@ -97,12 +103,27 @@ Uygulama Python (Flask) ile **3 katmanlı mimari** olarak geliştirilmiştir ve 
 
 ## 6. Web ekranları ve demo adımları
 
-Uygulama `http://127.0.0.1:5000` adresinde çalışır ve iş bölümündeki dört ekranı sunar:
+Uygulama `http://127.0.0.1:5000` adresinde çalışır ve iş bölümündeki dört ana ekranı sunar:
 
-1. **Giriş / Üye Ol (`/login`, `/register`):** Demo hesaplarıyla (`ogrenci@bil372.edu.tr`, `gelistirici@bil372.edu.tr`, `moderator@bil372.edu.tr`) tek tıkla giriş yapılabilir veya yeni üye kaydı açılarak `Ücretsiz` paketin otomatik atanması gösterilebilir.
-2. **Projelerim (`/projelerim` ve `/projelerim/<id>`):** `vw_kullanici_proje_ozeti` üzerinden kota çubuğu gösterilir. Öğrenci hesabında (başlangıçta 2/3 proje) 3. proje açılır, 4. proje denemesinde `trg_proje_limit_kontrol` uyarısı ekranda gösterilir. Proje detayında Hugging Face repoları eklenip çıkarılır (aynı repo 2. kez eklenince PK hatası yakalanır) ve kullanım amacı `akademik` → `ticari` yapıldığında otomatik oluşan `tarama_istegi` anında tabloda listelenir.
-3. **Paketler & Abonelik (`/paketler`):** Aktif abonelik ve geçmiş listelenir; `Standart` pakete geçilip 4. proje açılır, `Ücretsiz` pakete geri dönüldüğünde mevcut projelerin silinmediği ancak limit altına inene kadar yeni proje açılamadığı gösterilir. `Otomatik Tarama` (`ek_hizmet`) eklendiğinde proje limitinin değişmediği doğrulanır.
-4. **Moderasyon (`/moderasyon`):** Normal kullanıcı yeni düzeltme önerisi gönderir; moderatör hesabına geçildiğinde `vw_moderator_oneri_kuyrugu` kuyruğunda görünür. Yeni lisans seçilerek onaylandığında `degisiklik_gecmisi` tablosu ve ilgili projelerin `tarama_istegi` kayıtları tek transaction içinde güncellenir.
+**Giriş ve Üye Ol (`/login`, `/register`).** Ortak `bilProje` şemasıyla uyumlu e-posta tabanlı rol oturumu açılır; demo hesaplarıyla (`ogrenci@bil372.edu.tr`, `gelistirici@bil372.edu.tr`, `moderator@bil372.edu.tr`) tek tıkla giriş yapılabilir veya yeni üye kaydı açılarak `trg_yeni_kullanici_ucretsiz_paket` ile `Ücretsiz` paketin otomatik atanması gösterilir.
+
+![Giriş ekranı ve rol bazlı hızlı demo hesapları](ekranlar/oas_01_giris.png)
+
+**Projelerim ve paket limiti tetikleyicisi (`/projelerim`).** `vw_kullanici_proje_ozeti` görünümünden kullanıcının aktif paketi ve kota çubuğu (`3 / 3 · Limit Dolu`) okunur. Ücretsiz paketteki öğrenci 4. projeyi açmaya çalıştığında `trg_proje_limit_kontrol` tetikleyicisi (`SQLSTATE 45000`, MySQL hata kodu `1644`) işlemi `pyodbc` (`SQLExecDirectW`) düzeyinde durdurur ve uyarı doğrudan ekranda gösterilir.
+
+![Ücretsiz pakette 4. proje denemesinde trg_proje_limit_kontrol uyarısı ve bekleyen tarama istekleri](ekranlar/oas_02_proje_limit.png)
+
+**Paketler ve abonelik yönetimi (`/paketler`).** Kullanıcı `Ücretsiz` (3 proje), `Standart` (15 proje), `Sınırsız` abonelikleri veya `Otomatik Tarama` (`ek_hizmet`) arasında geçiş yapar. `Standart` pakete geçildiğinde `sp_paket_satin_al` önceki `Ücretsiz` aboneliği kapatıp (`Sona Erdi`) yeni aboneliği tek transaction içinde başlatır (`Aktif`); böylece `trg_tek_aktif_abonelik` kuralı korunur ve proje kotası anında `3 / 15` olarak güncellenir.
+
+![Standart pakete geçiş sonrası aktif abonelik kartları ve abonelik geçmişi tablosu](ekranlar/oas_03_paketler.png)
+
+**Proje detayı, repo ekleme ve amaç değişimi tetikleyicisi (`/projelerim/<id>`).** Projeye eklenen Hugging Face model ve veri kümeleri lisans ve ticari izin durumlarıyla listelenir (`proje_repo` bileşik PK aynı reponun tekrar eklenmesini engeller). Projenin kullanım amacı `akademik → kisisel → ticari` şeklinde güncellendiğinde `trg_proje_amac_degisimi` tetikleyicisi projedeki her repo için otomatik olarak `olusturan: trigger` ve `durum: bekliyor` kaydı üretir; repo eklendiğinde ise `sp_projeye_repo_ekle` üzerinden `olusturan: uygulama` kaydı açılır.
+
+![Proje detayında ekli repo listesi ve trg_proje_amac_degisimi ile oluşan tarama istekleri](ekranlar/oas_04_proje_detay.jpg)
+
+**Moderasyon ve öneri kuyruğu (`/moderasyon`).** Moderatör hesabıyla (`Dr. Selin Kaya · moderator`) giriş yapıldığında `vw_moderator_oneri_kuyrugu` görünümündeki bekleyen düzeltme önerileri bekleme süreleriyle birlikte listelenir. Bir öneri `sp_oneri_degerlendir` saklı yordamıyla onaylandığında veya reddedildiğinde işlem tek transaction içinde tamamlanır; yeni lisans seçildiyse `repo`, `degisiklik_gecmisi` ve etkilenen projelerin `tarama_istegi` kayıtları atomik olarak güncellenir.
+
+![Moderatör öneri kuyruğu (vw_moderator_oneri_kuyrugu) ve öneri onay bildirimi](ekranlar/oas_05_moderasyon.jpg)
 
 ## 7. Sonuç ve grup demosundaki geçiş
 
@@ -110,7 +131,12 @@ Bu modülde oluşturulan her proje (`proje_id`) ve projeye eklenen her model/dat
 
 ## 8. Kaynaklar
 
-- Ekip deposu tasarım belgeleri ve fiziksel şema: `README.md`, `tablolar.sql`, `docs/öas_eer_diyagrami_ve_normalizasyon.md`.
-- MySQL 8.4 Reference Manual — Triggers, Stored Programs, Views, Roles & Privileges (`GRANT`/`REVOKE`), Transactions (`START TRANSACTION` / `COMMIT` / `ROLLBACK`), `EXPLAIN ANALYZE` ve `LOAD DATA INFILE`. https://dev.mysql.com/doc/refman/8.4/en/
+- R. Elmasri ve S. B. Navathe, *Fundamentals of Database Systems* (7. Baskı), Pearson — EER modelleme (özelleşme/alt sınıf), fonksiyonel bağımlılıklar ve normalizasyon (1NF, 2NF, 3NF, BCNF).
+- Ekip deposu tasarım belgeleri ve fiziksel şema: `README.md`, `tablolar.sql`, `docs/öas_eer_diyagrami_ve_normalizasyon.md`, `docs/diyagram/oas_eer.pdf`, `docs/diyagram/oas_iliskisel.pdf`.
+- MySQL 8.4 Reference Manual — Triggers, Stored Programs ve Views. https://dev.mysql.com/doc/refman/8.4/en/stored-objects.html
+- MySQL 8.4 Reference Manual — `START TRANSACTION`, `COMMIT` / `ROLLBACK` ve Roller (`CREATE ROLE`, `GRANT`, `REVOKE`). https://dev.mysql.com/doc/refman/8.4/en/commit.html ve https://dev.mysql.com/doc/refman/8.4/en/roles.html
+- MySQL 8.4 Reference Manual — `EXPLAIN ANALYZE`, indeks optimizasyonu ve `LOAD DATA INFILE`. https://dev.mysql.com/doc/refman/8.4/en/explain.html ve https://dev.mysql.com/doc/refman/8.4/en/load-data.html
 - MySQL Connector/ODBC Developer Guide ve `pyodbc` dokümantasyonu. https://dev.mysql.com/doc/connector-odbc/en/ ve https://github.com/mkleehammer/pyodbc/wiki
-- Flask Web Framework dokümantasyonu. https://flask.palletsprojects.com/
+- Flask Web Framework dokümantasyonu (3 katmanlı web mimarisi). https://flask.palletsprojects.com/
+- Hugging Face Hub — Model ve Dataset kartları lisans metadata alanları. https://huggingface.co/docs/hub/model-cards
+- Graphviz — DOT dili ile EER ve ilişkisel şema çizimi. https://graphviz.org/documentation/
